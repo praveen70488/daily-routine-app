@@ -43,6 +43,7 @@
         h('span.bar-val', null, pct + '%')))));
   }
 
+  /* v1.2 render (kept for reference)
   function render(root) {
     const st = DR.store, s = st.streaks(), today = st.dayScore(st.today());
     root.replaceChildren(
@@ -54,6 +55,70 @@
         tile('Last 30 days', st.avgPct(30) + '%', 'average'),
         tile('100% days', String(s.perfect), 'since ' + DR.fmtDate(st.S().startDate, { day: 'numeric', month: 'short', year: 'numeric' }))),
       heatmap(), bars());
+  }
+
+  */
+
+  // ---------- v1.3 ----------
+  const pctTxt = (v) => (v == null ? '—' : v + '%');
+  function delta(cur, prev) {
+    if (cur == null || prev == null) return null;
+    const d = cur - prev;
+    return h('span.delta' + (d > 0 ? '.up' : d < 0 ? '.down' : ''), null, (d > 0 ? '▲ ' : d < 0 ? '▼ ' : '') + Math.abs(d) + ' pts vs last week');
+  }
+  const card = (title, ...body) => h('section.card', null, h('h2.card-title', null, title), body);
+
+  function trend() { // daily % for the last 30 days as columns
+    const st = DR.store, keys = st.rangeKeys(30);
+    if (!keys.length) return null;
+    const goal = st.S().goalPercent;
+    return card('Daily % — last 30 days',
+      h('div.cols', { role: 'img', 'aria-label': 'Daily completion, last 30 days', style: { '--goal': goal + '%' } },
+        keys.map((k) => { const sc = st.dayScore(k);
+          return h('span.col' + (sc.pct >= goal ? '.met' : ''), { title: `${DR.fmtDate(k, { weekday: 'short', day: 'numeric', month: 'short' })}: ${sc.pct}%`,
+            style: { blockSize: Math.max(sc.pct, 2) + '%' }, onclick: () => { DR.views.today.setDate(k); location.hash = '#today'; } }); }),
+        h('span.goal-line', { 'aria-hidden': 'true' })),
+      h('p.muted.small', null, `Line = daily goal (${goal}%). Darker bars met the goal. Tap a bar to open that day.`));
+  }
+  function listBars(rows) {
+    return h('ul.bars', null, rows.map((r) => h('li', { title: `${r.label}: ${pctTxt(r.pct)}` },
+      h('span.bar-label', null, r.label),
+      h('span.bar-track', null, h('span.bar-fill', { style: { inlineSize: (r.pct || 0) + '%' } })),
+      h('span.bar-val', null, pctTxt(r.pct)))));
+  }
+  function render(root) {
+    const st = DR.store, s = st.streaks(), today = st.dayScore(st.today());
+    const wk = st.weekCompare(), tot = st.totals();
+    const pick = h('select', { 'aria-label': 'Range', onchange: (e) => { range = Number(e.target.value); DR.app.render(); } },
+      [7, 30, 90, 365].map((d) => h('option', { value: d, selected: d === range }, `Last ${d} days`)));
+    const names = DR.weekdayNames('short');
+    const items = st.allItems().filter((i) => i.active).map((i) => ({ label: i.text, pct: st.itemRate(i, range) })).sort((a, b) => a.pct - b.pct);
+    const counts = st.allItems().filter((i) => i.active && i.type === 'count');
+    const top = items.slice().reverse().slice(0, 3), low = items.slice(0, 3);
+
+    root.replaceChildren(
+      h('div.tiles', null,
+        tile('Today', today.pct + '%', `${today.done}/${today.total} done`),
+        tile('Streak', String(s.cur), `best ${s.best} · goal ${st.S().goalPercent}%`),
+        tile('This week', pctTxt(wk.cur), delta(wk.cur, wk.prev) || 'average so far'),
+        tile('This month', pctTxt(st.monthAvg()), 'average'),
+        tile('Last 30 days', st.avgPct(30) + '%', 'average'),
+        tile('100% days', String(s.perfect), `of ${tot.tracked} tracked`),
+        tile('Active days', String(tot.active), `${tot.zero} missed fully`),
+        tile('Total ticks', String(tot.ticks), 'since ' + DR.fmtDate(st.S().startDate, { day: 'numeric', month: 'short' }))),
+      trend(),
+      heatmap(),
+      h('div.card-head.range-bar', null, h('h2.card-title', null, 'Breakdown'), pick),
+      h('div.two-col', null,
+        card('By section', listBars(st.sections().filter((x) => x.items.some((i) => i.active)).map((x) => ({ label: (x.icon ? x.icon + ' ' : '') + x.name, pct: st.sectionRate(x, range) })))),
+        card('By weekday', listBars(st.weekdayAvg(range).map((w) => ({ label: names[w.dow], pct: w.pct }))))),
+      h('div.two-col', null,
+        card('Strongest', listBars(top)),
+        card('Needs attention', listBars(low))),
+      counts.length ? card('Number goals', h('ul.plain', null, counts.map((c) => { const x = st.countSummary(c, range);
+        return h('li', null, h('b', null, c.text), h('span.muted', null, ` — avg ${x.avg} ${c.unit || ''}/day · target met ${x.met} of ${x.days} days`)); }))) : null,
+      h('details.card.all-items', null, h('summary', null, h('h2.card-title', null, `All items (${items.length})`)),
+        h('p.muted.small', null, 'Lowest first.'), listBars(items)));
   }
 
   DR.views.stats = { title: 'Stats', render };

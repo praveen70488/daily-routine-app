@@ -7,6 +7,8 @@
   const C = DR.CONFIG;
   const listeners = new Set();
   let data, local;
+  let demo = false; // v1.3: demo mode uses its own storage key, real data is untouched
+  const dataKey = () => (demo ? C.DEMO_KEY : C.STORAGE_KEY);
 
   // ---------- load / save ----------
   function readJSON(key) {
@@ -22,13 +24,49 @@
     };
   }
   function load() {
-    data = normalize(readJSON(C.STORAGE_KEY));
+    demo = localStorage.getItem(C.DEMO_FLAG_KEY) === '1';
+    if (demo && !readJSON(C.DEMO_KEY)) localStorage.setItem(C.DEMO_KEY, JSON.stringify(makeDemo()));
+    // data = normalize(readJSON(C.STORAGE_KEY));  (v1.2)
+    data = normalize(readJSON(dataKey()));
     const l = readJSON(C.LOCAL_KEY) || {};
     local = Object.assign(DR.clone(DR.LOCAL_DEFAULTS), l);
     local.sync = Object.assign(DR.clone(DR.LOCAL_DEFAULTS.sync), l.sync || {});
+    local.ui = Object.assign(DR.clone(DR.LOCAL_DEFAULTS.ui), l.ui || {});
     if (!data.settings.startDate) { data.settings.startDate = DR.todayKey(data.settings.dayStartHour); persist(); }
   }
-  function persist() { localStorage.setItem(C.STORAGE_KEY, JSON.stringify(data)); }
+  // function persist() { localStorage.setItem(C.STORAGE_KEY, JSON.stringify(data)); }  (v1.2)
+  function persist() { localStorage.setItem(dataKey(), JSON.stringify(data)); }
+
+  // ---------- demo mode ----------
+  // Sample ticks for the last DEMO_DAYS days, generated from a seeded random so it looks the same each time.
+  function makeDemo() {
+    let seed = 20260101;
+    const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+    const settings = Object.assign(DR.clone(DR.DEFAULT_SETTINGS), { updatedAt: 0 });
+    const t = DR.todayKey(settings.dayStartHour);
+    settings.startDate = DR.addDays(t, -(C.DEMO_DAYS - 1));
+    const routine = DR.clone(DR.DEFAULT_ROUTINE);
+    const items = routine.sections.flatMap((s) => s.items);
+    const logs = {};
+    for (let i = C.DEMO_DAYS - 1; i >= 0; i--) {
+      const k = DR.addDays(t, -i), dow = DR.parseKey(k).getDay();
+      const base = 0.55 + 0.35 * (1 - i / C.DEMO_DAYS) - (dow === 0 || dow === 6 ? 0.15 : 0); // improving, weaker weekends
+      const v = {};
+      for (const it of items) {
+        if (it.freq === 'weekly') { if (dow === 0 && rnd() < 0.8) v[it.id] = true; continue; }
+        if (it.type === 'count') { v[it.id] = Math.round((1 + rnd() * 3) * 2) / 2; continue; }
+        if (rnd() < base + (rnd() - 0.5) * 0.2) v[it.id] = true;
+      }
+      if (i === 0) for (const id of Object.keys(v).slice(Math.ceil(Object.keys(v).length / 2))) delete v[id]; // today half done
+      logs[k] = { v, note: '', u: 1 };
+    }
+    return { schema: C.SCHEMA_VERSION, settings, routine, logs };
+  }
+  function setDemo(on) {
+    if (on) { localStorage.setItem(C.DEMO_FLAG_KEY, '1'); localStorage.setItem(C.DEMO_KEY, JSON.stringify(makeDemo())); }
+    else { localStorage.removeItem(C.DEMO_FLAG_KEY); localStorage.removeItem(C.DEMO_KEY); }
+    load(); changed('import');
+  }
   function persistLocal() { localStorage.setItem(C.LOCAL_KEY, JSON.stringify(local)); }
 
   // reason: 'log' | 'routine' | 'settings' | 'sync' | 'import'
@@ -127,6 +165,58 @@
     return tot ? Math.round((ok / tot) * 100) : 0;
   }
 
+  // ---------- more stats (v1.3) ----------
+  function rangeKeys(days, endKey) { // last N tracked days ending at endKey (default today)
+    const t = endKey || today(), out = [];
+    for (let i = days - 1; i >= 0; i--) { const k = DR.addDays(t, -i); if (k >= S().startDate) out.push(k); }
+    return out;
+  }
+  function avgOf(keys) {
+    let sum = 0, n = 0;
+    for (const k of keys) { const s = dayScore(k); if (s.total) { sum += s.pct; n++; } }
+    return n ? Math.round(sum / n) : null;
+  }
+  function weekCompare() { // this week so far vs last full week
+    const t = today(), ws = DR.weekStartKey(t, S().weekStart);
+    const cur = [], prev = [];
+    for (let k = ws; k <= t; k = DR.addDays(k, 1)) if (k >= S().startDate) cur.push(k);
+    for (let i = 7; i >= 1; i--) { const k = DR.addDays(ws, -i); if (k >= S().startDate) prev.push(k); }
+    return { cur: avgOf(cur), prev: avgOf(prev) };
+  }
+  function monthAvg() {
+    const t = today(), keys = [];
+    for (let k = t.slice(0, 8) + '01'; k <= t; k = DR.addDays(k, 1)) if (k >= S().startDate) keys.push(k);
+    return avgOf(keys);
+  }
+  function weekdayAvg(days) { // [{dow, pct}] in week order
+    const sums = Array(7).fill(0), ns = Array(7).fill(0);
+    for (const k of rangeKeys(days)) { const s = dayScore(k); if (!s.total) continue; const d = DR.parseKey(k).getDay(); sums[d] += s.pct; ns[d]++; }
+    return [...Array(7)].map((_, i) => { const d = (S().weekStart + i) % 7; return { dow: d, pct: ns[d] ? Math.round(sums[d] / ns[d]) : null }; });
+  }
+  function sectionRate(sec, days) {
+    let tot = 0, ok = 0;
+    for (const k of rangeKeys(days)) for (const i of sec.items) {
+      const it = Object.assign({ section: sec }, i);
+      if (it.freq === 'weekly' || !isScheduled(k, it)) continue; tot++; if (isDone(k, it)) ok++;
+    }
+    return tot ? Math.round((ok / tot) * 100) : null;
+  }
+  function countSummary(item, days) { // for number items: average per day and days the target was met
+    const keys = rangeKeys(days).filter((k) => isScheduled(k, item));
+    let sum = 0, met = 0;
+    for (const k of keys) { const v = Number(val(k, item.id) || 0); sum += v; if (v >= Number(item.target || 1)) met++; }
+    return { avg: keys.length ? DR.round(sum / keys.length, 1) : 0, met, days: keys.length };
+  }
+  function totals() {
+    const t = today(); let tracked = 0, active = 0, zero = 0, ticks = 0;
+    for (let k = S().startDate; k <= t; k = DR.addDays(k, 1)) {
+      tracked++;
+      const e = data.logs[k]; const n = e ? Object.keys(e.v).length : 0;
+      ticks += n; if (n) active++; else if (k !== t) zero++;
+    }
+    return { tracked, active, zero, ticks };
+  }
+
   // ---------- merge (used by GitHub sync) ----------
   // Newer wins: settings and routine by updatedAt, each day's log by its own u.
   function merge(a, b) {
@@ -157,6 +247,7 @@
     changed('settings');
   }
   function clearAll() {
+    if (demo) return setDemo(false); // in demo, "delete all" just leaves the demo
     localStorage.removeItem(C.STORAGE_KEY); localStorage.removeItem(C.LOCAL_KEY); load(); changed('import');
   }
 
@@ -164,6 +255,7 @@
     load, persistLocal, onChange, changed, get data() { return data; }, get local() { return local; },
     S, sections, allItems, findItem, today, setSetting, routineChanged,
     entry, val, setVal, setNote, isDone, isDoneVal, isScheduled, weeklyDoneOn, dayScore, meetsGoal,
-    streaks, avgPct, itemRate, merge, replaceData, exportJSON, importJSON, resetRoutine, resetSettings, clearAll,
+    streaks, avgPct, itemRate, rangeKeys, avgOf, weekCompare, monthAvg, weekdayAvg, sectionRate, countSummary, totals,
+    get demo() { return demo; }, setDemo, merge, replaceData, exportJSON, importJSON, resetRoutine, resetSettings, clearAll,
   };
 })();

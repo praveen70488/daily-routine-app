@@ -7,7 +7,8 @@
   DR.CONFIG = {
     // APP_VERSION: '1.0',
     // APP_VERSION: '1.1',
-    APP_VERSION: '1.2',
+    // APP_VERSION: '1.2',
+    APP_VERSION: '1.3',
     SCHEMA_VERSION: 1,
     STORAGE_KEY: 'dr.data.v1',        // synced data: settings, routine, logs
     LOCAL_KEY: 'dr.local.v1',          // device-only: sync config, token, PIN hash
@@ -16,6 +17,10 @@
     GITHUB_API: 'https://api.github.com',
     SYNC_DEBOUNCE_MS: 3000,
     MAX_IMPORT_BYTES: 5 * 1024 * 1024,
+    MAX_RANGE_DAYS: 92,               // Grid → Custom range limit
+    DEMO_KEY: 'dr.demo.v1',           // demo data (separate from real data)
+    DEMO_FLAG_KEY: 'dr.demo.on',
+    DEMO_DAYS: 60,                    // days of sample ticks in demo mode
   };
   DR.CONFIG.GUIDE_URL = 'docs/Guide-v' + DR.CONFIG.APP_VERSION + '.html';
 
@@ -34,6 +39,7 @@
     },
     pinHash: '',
     pinSalt: '',
+    ui: { gridMode: 'month', rangeStart: '', rangeEnd: '' }, // Grid tab choices on this device
   };
 
   // Synced settings defaults.

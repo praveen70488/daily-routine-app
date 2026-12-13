@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Daily Routine — User Guide v1.2</title>
+<title>Daily Routine — User Guide v1.3</title>
 <style>
   :root { color-scheme: light dark; --accent: #2370cd; --bg: light-dark(#fff, #121418); --side: light-dark(#f3f5f9, #1a1d23);
     --text: light-dark(#16191e, #e7eaf0); --muted: light-dark(#5b6472, #9aa3b2); --line: light-dark(#dfe3ea, #2f3440); --note: light-dark(#fff7e6, #2b2414); }
@@ -46,7 +46,7 @@
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="toc">☰ Menu</button>
 <nav id="toc" aria-label="Guide sections">
   <h2>Daily Routine</h2>
-  <p>User Guide v1.2</p>
+  <p>User Guide v1.3</p>
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-lang="en" aria-pressed="true">English</button>
     <button type="button" data-lang="hi" aria-pressed="false">Hinglish</button>
@@ -105,10 +105,12 @@
   </thead>
   <tbody>
   <tr><td>Today</td><td class="en">Checklist for the day, grouped by time blocks (Morning, Exercise, Breakfast…). Progress ring, "Now" highlight, number items (e.g. water in litres), daily note. Use ‹ › or the date box to see other days.</td><td class="hi">Din ki checklist, time blocks ke hisaab se (Morning, Exercise, Breakfast…). Progress ring, "Now" highlight, number wale items (jaise paani litre mein), daily note. ‹ › ya date box se dusre din dekho.</td></tr>
-  <tr><td>Month</td><td class="en">Excel-style grid: items × dates. Tap a cell to tick. Bottom row shows Day %. Export CSV (opens in Excel).</td><td class="hi">Excel jaisa grid: items × dates. Cell tap karo to tick. Neeche Day % row. CSV export (Excel mein khulta hai).</td></tr>
-  <tr><td>Stats</td><td class="en">Current and best streak, today %, 7-day and 30-day average, 100% days, 12-week heatmap, completion % of each item.</td><td class="hi">Current aur best streak, aaj ka %, 7 aur 30 din ka average, 100% wale din, 12 hafte ka heatmap, har item ka completion %.</td></tr>
-  <tr><td>Settings</td><td class="en">Edit everything: routine, goal, theme, PIN, reminders, GitHub sync, backup.</td><td class="hi">Sab kuch edit karo: routine, goal, theme, PIN, reminders, GitHub sync, backup.</td></tr>
-  <tr><td>Help</td><td class="en">This guide, inside the app (works offline too). Also in Settings → About &amp; help, with an "Open in new tab" option.</td><td class="hi">Yahi guide, app ke andar (offline bhi chalti hai). Settings → About &amp; help mein bhi hai, "Open in new tab" option ke saath.</td></tr>
+  <tr><td>Grid</td><td class="en">Excel-style grid: items (grouped by section) × dates. Choose <b>Week</b>, <b>Month</b> or <b>Custom</b> (pick From and To dates, up to 92 days). Tap a cell to tick. Bottom row shows Day %. Export CSV (opens in Excel).</td><td class="hi">Excel jaisa grid: items (section-wise) × dates. <b>Week</b>, <b>Month</b> ya <b>Custom</b> chuno (From aur To date, 92 din tak). Cell tap karo to tick. Neeche Day % row. CSV export (Excel mein khulta hai).</td></tr>
+  <tr><td>Stats</td><td class="en">Today %, streak (current and best), this week vs last week, this month, last 30 days, 100% days, active and fully missed days, total ticks, 30-day trend chart with goal line, 12-week heatmap, and for a chosen range: by section, by weekday, strongest and weakest items, number goals (e.g. average water per day), all items.</td><td class="hi">Aaj ka %, streak (current aur best), is hafte vs pichla hafta, is mahine, last 30 din, 100% wale din, active aur poore miss hue din, total ticks, goal line ke saath 30 din ka trend chart, 12 hafte ka heatmap, aur chune hue range ke liye: section-wise, weekday-wise, sabse strong aur weak items, number goals (jaise roz ka average paani), saare items.</td></tr>
+  <tr><td>Routine</td><td class="en">Edit sections and items (name, time, tick or number, repeat days, on/off, order) and download calendar reminders.</td><td class="hi">Sections aur items edit karo (naam, time, tick ya number, repeat din, on/off, order) aur calendar reminders download karo.</td></tr>
+  <tr><td>Settings</td><td class="en">General (title, motto, start date, goal), appearance, demo mode, PIN, GitHub sync, backup and reset.</td><td class="hi">General (title, motto, start date, goal), appearance, demo mode, PIN, GitHub sync, backup aur reset.</td></tr>
+  <tr><td>☀️ / 🌙 &nbsp; ?</td><td class="en">Top bar: one tap to switch light/dark theme; <b>?</b> opens this guide inside the app.</td><td class="hi">Top bar: ek tap mein light/dark theme; <b>?</b> se ye guide app ke andar khulti hai.</td></tr>
+  <tr><td>Demo</td><td class="en">Settings → Demo mode → <b>Start demo</b>: the app fills with 60 days of sample ticks so you can see Today, Grid and Stats without entering anything. Your real data is kept aside and comes back when you tap <b>Exit demo</b>. Sync is paused during the demo.</td><td class="hi">Settings → Demo mode → <b>Start demo</b>: app 60 din ke sample ticks se bhar jaata hai, taaki bina kuch bhare Today, Grid aur Stats dekh sako. Aapka asli data alag safe rehta hai aur <b>Exit demo</b> dabane par wapas aa jaata hai. Demo ke dauran sync ruka rehta hai.</td></tr>
   </tbody>
 </table>
 
@@ -241,7 +243,7 @@
     <li>Open <b>Today</b>. The current time block has a <b>Now</b> badge.</li>
     <li>Tick items as you finish them. For number items (water), tap <b>+</b> / <b>−</b>.</li>
     <li>Weekly items (face pack) count once per week; the app shows the day you did it.</li>
-    <li>Forgot to tick yesterday? Use <b>‹</b> or the date box, or tap the cell in <b>Month</b>.</li>
+    <li>Forgot to tick yesterday? Use <b>‹</b> or the date box, or tap the cell in <b>Grid</b> (Week view is easiest on a phone).</li>
     <li>Check <b>Stats</b> for streaks. A day counts toward the streak when it reaches the <b>Daily goal %</b> (default 80%, change it in Settings).</li>
   </ol>
 </div>
@@ -250,7 +252,7 @@
     <li><b>Today</b> kholo. Abhi jo time block chal raha hai uspar <b>Now</b> badge hoga.</li>
     <li>Kaam khatam hote hi tick karo. Number wale items (paani) ke liye <b>+</b> / <b>−</b> dabao.</li>
     <li>Weekly items (face pack) hafte mein ek baar count hote hain; app dikhata hai kis din kiya.</li>
-    <li>Kal tick karna bhool gaye? <b>‹</b> ya date box use karo, ya <b>Month</b> mein cell tap karo.</li>
+    <li>Kal tick karna bhool gaye? <b>‹</b> ya date box use karo, ya <b>Grid</b> mein cell tap karo (phone par Week view sabse aasaan).</li>
     <li>Streak ke liye <b>Stats</b> dekho. Din streak mein tab count hota hai jab wo <b>Daily goal %</b> tak pahunche (default 80%, Settings mein badlo).</li>
   </ol>
 </div>
@@ -268,10 +270,11 @@
   <tr><td>Day starts at (hour)</td><td class="en">If you sleep after midnight, set 2–3 so late-night ticks count for the previous day.</td><td class="hi">Raat 12 ke baad sote ho to 2–3 rakho, taaki late night ke ticks pichle din mein count hon.</td><td>0</td></tr>
   <tr><td>Daily goal %</td><td class="en">Minimum % for a streak day.</td><td class="hi">Streak wale din ke liye minimum %.</td><td>80</td></tr>
   <tr><td>Theme / Accent / Text size</td><td class="en">Look of the app. Theme is per device.</td><td class="hi">App ka look. Theme har device par alag.</td><td>System / blue / 100%</td></tr>
-  <tr><td>Routine</td><td class="en">Add, rename, reorder (↑ ↓), delete sections and items. Each item: text, time, type (tick or number with target/unit/step), repeat (every day, selected weekdays, once a week), active on/off.</td><td class="hi">Sections aur items add, rename, upar-neeche (↑ ↓), delete karo. Har item: text, time, type (tick ya number with target/unit/step), repeat (roz, chune hue din, hafte mein ek baar), active on/off.</td><td class="en">Your Excel routine</td><td class="hi">Aapki Excel routine</td></tr>
-  <tr><td>Reminders</td><td class="en">Alert minutes before + calendar file download.</td><td class="hi">Kitne minute pehle alert + calendar file download.</td><td>5</td></tr>
+  <tr><td>Routine (tab)</td><td class="en">Add, rename, reorder (↑ ↓), delete sections and items. Each item: text, time, type (tick or number with target/unit/step), repeat (every day, selected weekdays, once a week), active on/off.</td><td class="hi">Sections aur items add, rename, upar-neeche (↑ ↓), delete karo. Har item: text, time, type (tick ya number with target/unit/step), repeat (roz, chune hue din, hafte mein ek baar), active on/off.</td><td class="en">Your Excel routine</td><td class="hi">Aapki Excel routine</td></tr>
+  <tr><td>Reminders (Routine tab)</td><td class="en">Alert minutes before + calendar file download.</td><td class="hi">Kitne minute pehle alert + calendar file download.</td><td>5</td></tr>
   <tr><td>PIN lock</td><td class="en">4–8 digit PIN on this device; auto-lock minutes.</td><td class="hi">Is device par 4–8 digit PIN; auto-lock minutes.</td><td class="en">Off / 5</td><td class="hi">Off / 5</td></tr>
   <tr><td>GitHub sync</td><td class="en">See section 5.</td><td class="hi">Section 5 dekho.</td><td>Off</td></tr>
+  <tr><td>Demo mode</td><td class="en">Show 60 days of sample data; real data kept aside.</td><td class="hi">60 din ka sample data dikhata hai; asli data alag safe.</td><td>Off</td></tr>
   <tr><td>Backup &amp; reset</td><td class="en">Download/restore a .json backup, reset routine or settings, delete all data on this device.</td><td class="hi">.json backup download/restore, routine ya settings reset, is device ka saara data delete.</td><td>—</td></tr>
   </tbody>
 </table>
@@ -281,7 +284,7 @@
 <div class="en">
   <p>Phones do not let web apps ring alarms reliably, so the app uses your phone calendar instead:</p>
   <ol>
-    <li>Settings → <b>Reminders</b> → set <b>Alert minutes before</b>.</li>
+    <li><b>Routine</b> tab → <b>Reminders</b> → set <b>Alert minutes before</b>.</li>
     <li>Tap <b>Download calendar reminders (.ics)</b>.</li>
     <li>Open the downloaded file: Android → choose Google Calendar → Import/Save; iPhone → tap the file → <b>Add All</b>; Windows/Mac → opens Outlook/Calendar → Add.</li>
   </ol>
@@ -290,7 +293,7 @@
 <div class="hi">
   <p>Phone web apps ko reliable alarm bajane nahi dete, isliye app aapke phone calendar ka use karta hai:</p>
   <ol>
-    <li>Settings → <b>Reminders</b> → <b>Alert minutes before</b> set karo.</li>
+    <li><b>Routine</b> tab → <b>Reminders</b> → <b>Alert minutes before</b> set karo.</li>
     <li><b>Download calendar reminders (.ics)</b> dabao.</li>
     <li>Download hui file kholo: Android → Google Calendar chuno → Import/Save; iPhone → file tap karo → <b>Add All</b>; Windows/Mac → Outlook/Calendar khulega → Add.</li>
   </ol>
@@ -303,14 +306,14 @@
   <ul>
     <li><b>Backup:</b> Settings → Backup &amp; reset → <b>Download backup (.json)</b>. Keep it in Google Drive / email. Do this weekly if you don't use sync.</li>
     <li><b>Restore:</b> <b>Restore from backup</b> → choose the file → confirm. It replaces the data on this device.</li>
-    <li><b>Excel:</b> Month → <b>Export CSV</b> opens in Excel or Google Sheets.</li>
+    <li><b>Excel:</b> Grid → <b>Export CSV</b> (for the week, month or custom range shown) opens in Excel or Google Sheets.</li>
   </ul>
 </div>
 <div class="hi">
   <ul>
     <li><b>Backup:</b> Settings → Backup &amp; reset → <b>Download backup (.json)</b>. Google Drive / email mein rakh lo. Sync use nahi karte to har hafte karo.</li>
     <li><b>Restore:</b> <b>Restore from backup</b> → file chuno → confirm. Is device ka data replace ho jaayega.</li>
-    <li><b>Excel:</b> Month → <b>Export CSV</b> Excel ya Google Sheets mein khulta hai.</li>
+    <li><b>Excel:</b> Grid → <b>Export CSV</b> (jo week, month ya custom range dikh raha hai) Excel ya Google Sheets mein khulta hai.</li>
   </ul>
 </div>
 
@@ -381,7 +384,7 @@
     <li>Default values sirf <code>js/config.js</code> mein hain.</li>
   </ul>
 </div>
-<p class="muted footer">Daily Routine · Guide v1.2</p>
+<p class="muted footer">Daily Routine · Guide v1.3</p>
 </main>
 
 <script>

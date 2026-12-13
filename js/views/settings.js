@@ -3,7 +3,8 @@
 (function () {
   const DR = window.DR;
   const { h } = DR;
-  const open = new Set(['general']); // which groups are expanded (kept across re-renders)
+  // const open = new Set(['general']);  (v1.2)
+  const open = new Set(['general', 'routine', 'remind']); // which groups are expanded (kept across re-renders)
 
   // Field edits save without re-rendering (keeps focus); structure changes re-render.
   const quiet = (fn) => { DR.app.skipRender = true; fn(); };
@@ -47,7 +48,8 @@
   function appearance() {
     const cur = localStorage.getItem(DR.CONFIG.THEME_KEY) || 'system';
     const sysDark = matchMedia('(prefers-color-scheme: dark)').matches;
-    const theme = h('select', { onchange: (e) => DR.app.setTheme(e.target.value) },
+    // const theme = h('select', { onchange: (e) => DR.app.setTheme(e.target.value) },  (v1.2)
+    const theme = h('select', { onchange: (e) => { DR.app.setTheme(e.target.value); DR.app.updateThemeBtn(); } },
       [['system', `System (currently ${sysDark ? 'dark' : 'light'})`], ['light', 'Light'], ['dark', 'Dark']]
         .map(([v, t]) => h('option', { value: v, selected: v === cur }, t)));
     return group('look', 'Appearance',
@@ -221,6 +223,16 @@
         danger('Delete all data', 'Delete ALL data on this device?', 'Routine, ticks, settings, PIN and sync setup on this device will be erased. Download a backup first. (Data in your GitHub repo is not deleted.)', () => DR.store.clearAll())));
   }
 
+  // ---------- Demo (v1.3) ----------
+  function demoGroup() {
+    const on = DR.store.demo;
+    return group('demo', 'Demo mode',
+      h('p.muted', null, on
+        ? 'Demo is ON: you are seeing sample data. Your real data is safe and comes back when you exit.'
+        : `See how Today, Grid and Stats look with ${DR.CONFIG.DEMO_DAYS} days of sample ticks. Your real data is not changed and sync is paused during the demo.`),
+      h('button.btn' + (on ? '.ghost' : ''), { type: 'button', onclick: () => DR.app.setDemo(!on) }, on ? 'Exit demo' : 'Start demo'));
+  }
+
   function about() {
     return group('about', 'About & help',
       h('p', null, `Daily Routine v${DR.CONFIG.APP_VERSION}`),
@@ -231,8 +243,11 @@
   }
 
   function render(root) {
-    root.replaceChildren(general(), appearance(), routine(), reminders(), security(), sync(), dataGroup(), about());
+    // root.replaceChildren(general(), appearance(), routine(), reminders(), security(), sync(), dataGroup(), about());  (v1.2)
+    root.replaceChildren(general(), appearance(), demoGroup(), security(), sync(), dataGroup(), about());
   }
 
   DR.views.settings = { title: 'Settings', render };
+  // v1.3: routine editor + reminders moved to their own tab
+  DR.views.routine = { title: 'Routine', render: (root) => root.replaceChildren(routine(), reminders()) };
 })();

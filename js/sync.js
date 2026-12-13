@@ -6,7 +6,8 @@
   let busy = false, pending = false, sha = '';
 
   const cfg = () => DR.store.local.sync;
-  const ready = () => { const s = cfg(); return s.enabled && s.owner && s.repo && s.token && s.path; };
+  // const ready = () => { const s = cfg(); return s.enabled && s.owner && s.repo && s.token && s.path; };
+  const ready = () => { const s = cfg(); return !DR.store.demo && s.enabled && s.owner && s.repo && s.token && s.path; }; // never sync demo data
 
   function url() {
     const s = cfg();

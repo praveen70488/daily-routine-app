@@ -29,15 +29,25 @@
         <p id="app-motto" class="muted"></p>
       </div>
     </div>
-    <span class="sync-dot" title="Syncing…" aria-hidden="true"></span>
+    <div class="top-actions">
+      <span class="sync-dot" title="Syncing…" aria-hidden="true"></span>
+      <button id="theme-btn" class="icon-btn" type="button" aria-label="Switch theme"><span aria-hidden="true">🌙</span></button>
+      <a class="icon-btn" href="#help" data-route="help" aria-label="Help"><span aria-hidden="true">?</span></a>
+    </div>
   </header>
+  <div id="demo-bar" class="demo-bar" hidden>
+    <span><b>Demo</b> · sample data, your real data is safe</span>
+    <button id="demo-exit" class="btn small" type="button">Exit demo</button>
+  </div>
 
   <nav class="nav" aria-label="Main">
     <a href="#today" data-route="today"><span aria-hidden="true">☑</span><span>Today</span></a>
-    <a href="#month" data-route="month"><span aria-hidden="true">▦</span><span>Month</span></a>
+    <!-- <a href="#month" data-route="month"><span aria-hidden="true">▦</span><span>Month</span></a> -->
+    <a href="#month" data-route="month"><span aria-hidden="true">▦</span><span>Grid</span></a>
     <a href="#stats" data-route="stats"><span aria-hidden="true">📈</span><span>Stats</span></a>
+    <a href="#routine" data-route="routine"><span aria-hidden="true">📝</span><span>Routine</span></a>
     <a href="#settings" data-route="settings"><span aria-hidden="true">⚙</span><span>Settings</span></a>
-    <a href="#help" data-route="help"><span aria-hidden="true">❓</span><span>Help</span></a>
+    <!-- <a href="#help" data-route="help"><span aria-hidden="true">❓</span><span>Help</span></a>  (v1.1–v1.2; Help is now the ? button in the top bar) -->
   </nav>
 
   <main id="view" tabindex="-1"></main>
