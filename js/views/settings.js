@@ -224,7 +224,10 @@
   function about() {
     return group('about', 'About & help',
       h('p', null, `Daily Routine v${DR.CONFIG.APP_VERSION}`),
-      h('p', null, h('a', { href: DR.CONFIG.GUIDE_URL, target: '_blank', rel: 'noopener' }, 'Open the user guide (English / Hinglish)')));
+      // h('p', null, h('a', { href: DR.CONFIG.GUIDE_URL, target: '_blank', rel: 'noopener' }, 'Open the user guide (English / Hinglish)')));
+      h('div.btn-row', null,
+        h('a.btn', { href: '#help' }, 'Open user guide here'),
+        h('a.btn.ghost', { href: DR.CONFIG.GUIDE_URL, target: '_blank', rel: 'noopener' }, 'Open in new tab')));
   }
 
   function render(root) {

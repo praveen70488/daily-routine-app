@@ -1,4 +1,4 @@
-# CODEMAP — Daily Routine v1.0
+# CODEMAP — Daily Routine v1.1
 
 Rule: read this first, open only the files related to the change, and update this file when the structure changes.
 No build step: plain HTML/CSS/JS, classic scripts sharing one global `DR`. Load order is in `index.html`.
@@ -14,17 +14,18 @@ No build step: plain HTML/CSS/JS, classic scripts sharing one global `DR`. Load 
 - `store.js` (169) — state in localStorage. `load/persist`, `onChange`, getters (`S`, `sections`, `allItems`), writes (`setSetting`, `routineChanged`, `setVal`, `setNote`), logic (`isScheduled`, `isDone`, `weeklyDoneOn`, `dayScore`, `meetsGoal`), stats (`streaks`, `avgPct`, `itemRate`), `merge` (sync), backup (`exportJSON/importJSON`, resets, `clearAll`).
 - `sync.js` (121) — GitHub Contents API: `getRemote`, `putRemote`, `syncNow` (pull → merge → push, 409 retry), debounced auto-sync, `test()` (checks repo private + write).
 - `lock.js` (51) — PIN (salted SHA-256, device-only), lock screen, auto-lock on return from background.
-- `app.js` (62) — init order, hash router (`#today #month #stats #settings`), `setTheme`, `applyLook` (accent, text size), `applyTitle`, SW registration. `DR.app.skipRender` lets Settings save fields without re-rendering.
+- `app.js` (62) — init order, hash router (`#today #month #stats #settings #help`), `setTheme`, `applyLook` (accent, text size), `applyTitle`, SW registration. `DR.app.skipRender` lets Settings save fields without re-rendering.
 - `views/today.js` (96) — date nav, progress ring, sections with items (tick / number counter), "Now" highlight, daily note.
 - `views/month.js` (79) — sticky grid items × days, tap to toggle, number dialog, Day % row, `exportCSV`.
 - `views/stats.js` (60) — stat tiles, 12-week heatmap (accent-based bins), per-item bars with range select.
-- `views/settings.js` (235) — groups: General, Appearance, Routine editor (`itemEditor`, `routine`), Reminders (`buildICS`), PIN, GitHub sync, Backup & reset, About.
+- `views/help.js` (20) — Help tab: guide (`DR.CONFIG.GUIDE_URL`) in an iframe + "Open in new tab". Not re-rendered on data changes.
+- `views/settings.js` (238) — groups: General, Appearance, Routine editor (`itemEditor`, `routine`), Reminders (`buildICS`), PIN, GitHub sync, Backup & reset, About.
 
 ## css/app.css (252)
 Tokens at top (`light-dark()`, `--accent` from Settings). Then: top bar & nav, building blocks, Today, Month grid, Stats, Settings, dialogs/toasts/lock, print.
 
 ## docs/
-- `Guide-v1.0.html` — user guide, English/Hinglish toggle. Rename with each version.
+- `Guide-v1.1.html` — user guide, English/Hinglish toggle. Shown in the Help tab and cached for offline. Rename with each version (`GUIDE_URL` follows `APP_VERSION`).
 
 ## Data shapes
 - `dr.data.v1` (synced): `{schema, settings, routine:{sections:[{id,name,time,icon,items:[{id,text,time,type,target,unit,step,freq,days,active,since}]}],updatedAt}, logs:{'YYYY-MM-DD':{v:{itemId:true|number},note,u}}}`
@@ -37,6 +38,9 @@ Tokens at top (`light-dark()`, `--accent` from Settings). Then: top bar & nav, b
 - Scoring / streak rules → `store.js` `dayScore`, `meetsGoal`, `streaks`.
 - Sync behaviour → `sync.js`; merge rules → `store.js` `merge`.
 - Release → bump `APP_VERSION` in `config.js`, rename guide file, update this header.
+
+## Test status (v1.1)
+- v1.1 Help tab: Quick test (see below). Earlier v1.0 results still apply.
 
 ## Test status (v1.0)
 - All JS: syntax-checked (`node --check`).

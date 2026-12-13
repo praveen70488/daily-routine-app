@@ -1,8 +1,8 @@
-# Daily Routine v1.0
+# Daily Routine v1.1
 
 A mobile-friendly web app (PWA) to track a daily routine: checklist by time blocks, Excel-like month grid, streaks and stats. Works on desktop, Android and iPhone, offline too. Everything is editable in Settings. Optional sync to a **private** GitHub repo.
 
-- **User guide (English + Hinglish):** [`docs/Guide-v1.0.html`](docs/Guide-v1.0.html). After hosting, open `https://<your-username>.github.io/daily-routine-app/docs/Guide-v1.0.html`.
+- **User guide (English + Hinglish):** inside the app (**Help** tab, or Settings → About & help), or [`docs/Guide-v1.1.html`](docs/Guide-v1.1.html).
 - **Developers:** read [`CODEMAP.md`](CODEMAP.md) first.
 
 ## Quick start

@@ -1,7 +1,8 @@
 /* app.js — start-up, hash router (#today #month #stats #settings), theme/look, service worker. */
 (function () {
   const DR = window.DR;
-  const ROUTES = ['today', 'month', 'stats', 'settings'];
+  // const ROUTES = ['today', 'month', 'stats', 'settings'];
+  const ROUTES = ['today', 'month', 'stats', 'settings', 'help'];
   const route = () => { const r = location.hash.slice(1); return ROUTES.includes(r) ? r : 'today'; };
 
   function render() {

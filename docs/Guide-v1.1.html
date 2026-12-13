@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Daily Routine — User Guide v1.0</title>
+<title>Daily Routine — User Guide v1.1</title>
 <style>
   :root { color-scheme: light dark; --accent: #2370cd; --bg: light-dark(#fff, #121418); --side: light-dark(#f3f5f9, #1a1d23);
     --text: light-dark(#16191e, #e7eaf0); --muted: light-dark(#5b6472, #9aa3b2); --line: light-dark(#dfe3ea, #2f3440); --note: light-dark(#fff7e6, #2b2414); }
@@ -26,12 +26,14 @@
   table { border-collapse: collapse; width: 100%; font-size: .92rem; } th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
   th { background: var(--side); }
   .menu-btn { display: none; }
+  .lang.top { display: none; }
   body:not(.hi) .hi, body.hi .en { display: none !important; }
   @media (max-width: 860px) {
     .menu-btn { display: block; position: fixed; top: 10px; left: 10px; z-index: 20; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-weight: 600; }
     nav { transform: translateX(-100%); transition: transform .2s; z-index: 15; width: 80vw; max-width: 300px; padding-top: 60px; }
     body.menu-open nav { transform: none; box-shadow: 0 0 40px rgb(0 0 0 / .3); }
     main { margin-left: 0; padding-top: 64px; }
+    .lang.top { display: flex; position: fixed; top: 10px; right: 10px; z-index: 20; width: 200px; margin: 0; }
   }
 </style>
 </head>
@@ -39,7 +41,7 @@
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="toc">☰ Menu</button>
 <nav id="toc" aria-label="Guide sections">
   <h2>Daily Routine</h2>
-  <p>User Guide v1.0</p>
+  <p>User Guide v1.1</p>
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-lang="en" aria-pressed="true">English</button>
     <button type="button" data-lang="hi" aria-pressed="false">Hinglish</button>
@@ -61,6 +63,10 @@
 </nav>
 
 <main>
+<div class="lang top" role="group" aria-label="Language">
+  <button type="button" data-lang="en" aria-pressed="true">English</button>
+  <button type="button" data-lang="hi" aria-pressed="false">Hinglish</button>
+</div>
 <h1>Daily Routine — User Guide</h1>
 <p class="en">A simple step-by-step guide to set up, host, share and use the Daily Routine web app.</p>
 <p class="hi">Daily Routine web app ko setup, host, share aur use karne ki simple step-by-step guide.</p>
@@ -94,6 +100,7 @@
   <tr><td>Month</td><td class="en">Excel-style grid: items × dates. Tap a cell to tick. Bottom row shows Day %. Export CSV (opens in Excel).</td><td class="hi">Excel jaisa grid: items × dates. Cell tap karo to tick. Neeche Day % row. CSV export (Excel mein khulta hai).</td></tr>
   <tr><td>Stats</td><td class="en">Current and best streak, today %, 7-day and 30-day average, 100% days, 12-week heatmap, completion % of each item.</td><td class="hi">Current aur best streak, aaj ka %, 7 aur 30 din ka average, 100% wale din, 12 hafte ka heatmap, har item ka completion %.</td></tr>
   <tr><td>Settings</td><td class="en">Edit everything: routine, goal, theme, PIN, reminders, GitHub sync, backup.</td><td class="hi">Sab kuch edit karo: routine, goal, theme, PIN, reminders, GitHub sync, backup.</td></tr>
+  <tr><td>Help</td><td class="en">This guide, inside the app (works offline too). Also in Settings → About &amp; help, with an "Open in new tab" option.</td><td class="hi">Yahi guide, app ke andar (offline bhi chalti hai). Settings → About &amp; help mein bhi hai, "Open in new tab" option ke saath.</td></tr>
 </table>
 
 <!-- 3 -->
@@ -345,7 +352,7 @@
   <ul>
     <li>Read <code>CODEMAP.md</code> first; it says which file does what, so you open only what you need.</li>
     <li>No build step: plain HTML, CSS and JavaScript. Edit, commit, push — GitHub Pages updates in a minute.</li>
-    <li>On each release, change <code>APP_VERSION</code> in <code>js/config.js</code> (this also refreshes the offline cache) and rename the guide file to the new version.</li>
+    <li>On each release, change <code>APP_VERSION</code> in <code>js/config.js</code> (this also refreshes the offline cache) and rename the guide file to the new version. The Help tab and Settings link pick up the new guide name automatically.</li>
     <li>Default values live only in <code>js/config.js</code>.</li>
   </ul>
 </div>
@@ -353,11 +360,11 @@
   <ul>
     <li>Pehle <code>CODEMAP.md</code> padho; usme likha hai kaunsi file kya karti hai, taaki sirf zaroori file kholo.</li>
     <li>Koi build step nahi: plain HTML, CSS aur JavaScript. Edit, commit, push — GitHub Pages ek minute mein update ho jaata hai.</li>
-    <li>Har release par <code>js/config.js</code> mein <code>APP_VERSION</code> badlo (isse offline cache bhi refresh hota hai) aur guide file ka naam naye version par karo.</li>
+    <li>Har release par <code>js/config.js</code> mein <code>APP_VERSION</code> badlo (isse offline cache bhi refresh hota hai) aur guide file ka naam naye version par karo. Help tab aur Settings link naya guide naam khud le lete hain.</li>
     <li>Default values sirf <code>js/config.js</code> mein hain.</li>
   </ul>
 </div>
-<p class="muted" style="margin-top:3em">Daily Routine · Guide v1.0</p>
+<p class="muted" style="margin-top:3em">Daily Routine · Guide v1.1</p>
 </main>
 
 <script>
