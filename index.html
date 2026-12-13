@@ -60,8 +60,8 @@
     <h1 id="dlg-confirm-title">Are you sure?</h1>
     <p id="dlg-confirm-msg"></p>
     <form method="dialog" class="btn-row end">
-      <button class="btn ghost" value="cancel" autofocus>Cancel</button>
-      <button class="btn danger-solid" value="ok" id="dlg-confirm-ok">OK</button>
+      <button class="btn ghost" type="submit" value="cancel" autofocus>Cancel</button>
+      <button class="btn danger-solid" type="submit" value="ok" id="dlg-confirm-ok">OK</button>
     </form>
   </dialog>
   <dialog id="dlg-number" aria-labelledby="dlg-number-title" closedby="any">
@@ -71,7 +71,7 @@
         <input id="dlg-number-input" type="number" min="0" inputmode="decimal" autofocus></label>
       <div class="btn-row end">
         <button class="btn ghost" type="button" onclick="this.closest('dialog').close()">Cancel</button>
-        <button class="btn" value="ok">Save</button>
+        <button class="btn" type="submit" value="ok">Save</button>
       </div>
     </form>
   </dialog>

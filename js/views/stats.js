@@ -25,7 +25,7 @@
     }
     const legend = h('div.heat-legend', null, h('span', null, '0%'),
       [0, 1, 2, 3, 4].map((b) => h('span.heat-cell.b' + b, { 'aria-hidden': 'true' })), h('span', null, '100%'));
-    return h('section.card', null, h('h3', null, 'Last 12 weeks'), grid, legend);
+    return h('section.card', null, h('h2.card-title', null, 'Last 12 weeks'), grid, legend);
   }
 
   function bars() {
@@ -35,7 +35,7 @@
     const pick = h('select', { 'aria-label': 'Range', onchange: (e) => { range = Number(e.target.value); DR.app.render(); } },
       [7, 30, 90, 365].map((d) => h('option', { value: d, selected: d === range }, `Last ${d} days`)));
     return h('section.card', null,
-      h('div.card-head', null, h('h3', null, 'Each item'), pick),
+      h('div.card-head', null, h('h2.card-title', null, 'Each item'), pick),
       h('p.muted', null, 'Lowest first, so you see what needs attention.'),
       h('ul.bars', null, items.map(({ it, pct }) => h('li', { title: `${it.text}: ${pct}%` },
         h('span.bar-label', null, it.text),

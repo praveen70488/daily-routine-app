@@ -4,10 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Daily Routine — User Guide v1.1</title>
+<title>Daily Routine — User Guide v1.2</title>
 <style>
   :root { color-scheme: light dark; --accent: #2370cd; --bg: light-dark(#fff, #121418); --side: light-dark(#f3f5f9, #1a1d23);
     --text: light-dark(#16191e, #e7eaf0); --muted: light-dark(#5b6472, #9aa3b2); --line: light-dark(#dfe3ea, #2f3440); --note: light-dark(#fff7e6, #2b2414); }
+  @supports not (color: light-dark(#000, #fff)) {
+    :root { --bg: #fff; --side: #f3f5f9; --text: #16191e; --muted: #5b6472; --line: #dfe3ea; --note: #fff7e6; }
+    @media (prefers-color-scheme: dark) { :root { --bg: #121418; --side: #1a1d23; --text: #e7eaf0; --muted: #9aa3b2; --line: #2f3440; --note: #2b2414; } }
+  }
   * { box-sizing: border-box; }
   body { margin: 0; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
   nav { position: fixed; inset: 0 auto 0 0; width: 260px; overflow-y: auto; background: var(--side); border-right: 1px solid var(--line); padding: 20px 14px; }
@@ -26,6 +30,7 @@
   table { border-collapse: collapse; width: 100%; font-size: .92rem; } th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
   th { background: var(--side); }
   .menu-btn { display: none; }
+  .footer { margin-top: 3em; }
   .lang.top { display: none; }
   body:not(.hi) .hi, body.hi .en { display: none !important; }
   @media (max-width: 860px) {
@@ -41,7 +46,7 @@
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="toc">☰ Menu</button>
 <nav id="toc" aria-label="Guide sections">
   <h2>Daily Routine</h2>
-  <p>User Guide v1.1</p>
+  <p>User Guide v1.2</p>
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-lang="en" aria-pressed="true">English</button>
     <button type="button" data-lang="hi" aria-pressed="false">Hinglish</button>
@@ -95,12 +100,16 @@
 <!-- 2 -->
 <h2 id="features">2. Features</h2>
 <table>
-  <tr><th class="en">Screen</th><th class="hi">Screen</th><th class="en">What it does</th><th class="hi">Kya karta hai</th></tr>
+  <thead>
+  <tr><th scope="col" class="en">Screen</th><th scope="col" class="hi">Screen</th><th scope="col" class="en">What it does</th><th scope="col" class="hi">Kya karta hai</th></tr>
+  </thead>
+  <tbody>
   <tr><td>Today</td><td class="en">Checklist for the day, grouped by time blocks (Morning, Exercise, Breakfast…). Progress ring, "Now" highlight, number items (e.g. water in litres), daily note. Use ‹ › or the date box to see other days.</td><td class="hi">Din ki checklist, time blocks ke hisaab se (Morning, Exercise, Breakfast…). Progress ring, "Now" highlight, number wale items (jaise paani litre mein), daily note. ‹ › ya date box se dusre din dekho.</td></tr>
   <tr><td>Month</td><td class="en">Excel-style grid: items × dates. Tap a cell to tick. Bottom row shows Day %. Export CSV (opens in Excel).</td><td class="hi">Excel jaisa grid: items × dates. Cell tap karo to tick. Neeche Day % row. CSV export (Excel mein khulta hai).</td></tr>
   <tr><td>Stats</td><td class="en">Current and best streak, today %, 7-day and 30-day average, 100% days, 12-week heatmap, completion % of each item.</td><td class="hi">Current aur best streak, aaj ka %, 7 aur 30 din ka average, 100% wale din, 12 hafte ka heatmap, har item ka completion %.</td></tr>
   <tr><td>Settings</td><td class="en">Edit everything: routine, goal, theme, PIN, reminders, GitHub sync, backup.</td><td class="hi">Sab kuch edit karo: routine, goal, theme, PIN, reminders, GitHub sync, backup.</td></tr>
   <tr><td>Help</td><td class="en">This guide, inside the app (works offline too). Also in Settings → About &amp; help, with an "Open in new tab" option.</td><td class="hi">Yahi guide, app ke andar (offline bhi chalti hai). Settings → About &amp; help mein bhi hai, "Open in new tab" option ke saath.</td></tr>
+  </tbody>
 </table>
 
 <!-- 3 -->
@@ -249,7 +258,10 @@
 <!-- 8 -->
 <h2 id="settings">8. Settings reference</h2>
 <table>
-  <tr><th>Setting</th><th class="en">Meaning</th><th class="hi">Matlab</th><th>Default</th></tr>
+  <thead>
+  <tr><th scope="col">Setting</th><th scope="col" class="en">Meaning</th><th scope="col" class="hi">Matlab</th><th scope="col">Default</th></tr>
+  </thead>
+  <tbody>
   <tr><td>App title / Motto</td><td class="en">Shown at the top.</td><td class="hi">Upar dikhta hai.</td><td>Daily Routine / Discipline + Consistency = Transformation</td></tr>
   <tr><td>Tracking start date</td><td class="en">Stats count from this date.</td><td class="hi">Stats is date se count hote hain.</td><td class="en">First day you open the app</td><td class="hi">Jis din app pehli baar khola</td></tr>
   <tr><td>Week starts on</td><td class="en">For weekly items and the heatmap.</td><td class="hi">Weekly items aur heatmap ke liye.</td><td>Monday</td></tr>
@@ -261,6 +273,7 @@
   <tr><td>PIN lock</td><td class="en">4–8 digit PIN on this device; auto-lock minutes.</td><td class="hi">Is device par 4–8 digit PIN; auto-lock minutes.</td><td class="en">Off / 5</td><td class="hi">Off / 5</td></tr>
   <tr><td>GitHub sync</td><td class="en">See section 5.</td><td class="hi">Section 5 dekho.</td><td>Off</td></tr>
   <tr><td>Backup &amp; reset</td><td class="en">Download/restore a .json backup, reset routine or settings, delete all data on this device.</td><td class="hi">.json backup download/restore, routine ya settings reset, is device ka saara data delete.</td><td>—</td></tr>
+  </tbody>
 </table>
 
 <!-- 9 -->
@@ -336,7 +349,10 @@
 <!-- 13 -->
 <h2 id="trouble">13. Troubleshooting</h2>
 <table>
-  <tr><th class="en">Problem</th><th class="hi">Problem</th><th class="en">Fix</th><th class="hi">Solution</th></tr>
+  <thead>
+  <tr><th scope="col" class="en">Problem</th><th scope="col" class="hi">Problem</th><th scope="col" class="en">Fix</th><th scope="col" class="hi">Solution</th></tr>
+  </thead>
+  <tbody>
   <tr><td class="en">Pages link shows 404</td><td class="hi">Pages link par 404</td><td class="en">Wait 2–5 minutes after Save. Check Settings → Pages shows branch <code>main</code> / root. The repo must contain <code>index.html</code> at the top.</td><td class="hi">Save ke baad 2–5 minute ruko. Settings → Pages mein branch <code>main</code> / root check karo. Repo ke top par <code>index.html</code> hona chahiye.</td></tr>
   <tr><td class="en">Sync: "Token is wrong or expired"</td><td class="hi">Sync: "Token is wrong or expired"</td><td class="en">Create a new token (section 5) and paste it again.</td><td class="hi">Naya token banao (section 5) aur dobara paste karo.</td></tr>
   <tr><td class="en">Sync: "not found" (404)</td><td class="hi">Sync: "not found" (404)</td><td class="en">Check spelling of owner and repo, the branch exists, and the token was given access to this repo.</td><td class="hi">Owner aur repo ki spelling, branch hai ya nahi, aur token ko is repo ka access diya hai ya nahi, check karo.</td></tr>
@@ -344,6 +360,7 @@
   <tr><td class="en">Forgot PIN</td><td class="hi">PIN bhool gaye</td><td class="en">Clear this site's data in browser settings (Site settings → Clear data). If sync was on, set it up again and your data comes back; otherwise restore a backup.</td><td class="hi">Browser settings mein is site ka data clear karo (Site settings → Clear data). Sync ON tha to dobara setup karo, data wapas aa jaayega; warna backup restore karo.</td></tr>
   <tr><td class="en">Old version after an update</td><td class="hi">Update ke baad purana version</td><td class="en">Close and reopen the app while online (it loads fresh files when online).</td><td class="hi">Online rehte hue app band karke dobara kholo (online hone par naye files load hote hain).</td></tr>
   <tr><td class="en">iPhone data disappeared</td><td class="hi">iPhone par data gayab</td><td class="en">Safari may clear data of sites not used for weeks. Install to Home Screen and turn on sync or take backups.</td><td class="hi">Safari kuch hafte use na hone par site data clear kar sakta hai. Home Screen par install karo aur sync ON karo ya backup lo.</td></tr>
+  </tbody>
 </table>
 
 <!-- 14 -->
@@ -364,7 +381,7 @@
     <li>Default values sirf <code>js/config.js</code> mein hain.</li>
   </ul>
 </div>
-<p class="muted" style="margin-top:3em">Daily Routine · Guide v1.1</p>
+<p class="muted footer">Daily Routine · Guide v1.2</p>
 </main>
 
 <script>

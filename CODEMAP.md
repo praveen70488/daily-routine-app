@@ -1,4 +1,4 @@
-# CODEMAP — Daily Routine v1.1
+# CODEMAP — Daily Routine v1.2
 
 Rule: read this first, open only the files related to the change, and update this file when the structure changes.
 No build step: plain HTML/CSS/JS, classic scripts sharing one global `DR`. Load order is in `index.html`.
@@ -22,10 +22,10 @@ No build step: plain HTML/CSS/JS, classic scripts sharing one global `DR`. Load 
 - `views/settings.js` (238) — groups: General, Appearance, Routine editor (`itemEditor`, `routine`), Reminders (`buildICS`), PIN, GitHub sync, Backup & reset, About.
 
 ## css/app.css (252)
-Tokens at top (`light-dark()`, `--accent` from Settings). Then: top bar & nav, building blocks, Today, Month grid, Stats, Settings, dialogs/toasts/lock, print.
+Tokens at top (`light-dark()`, `--accent` from Settings), then an `@supports not light-dark()` fallback with plain light/dark values — change colours in both places. Then: top bar & nav, building blocks, Today, Month grid, Stats, Settings, dialogs/toasts/lock, print.
 
 ## docs/
-- `Guide-v1.1.html` — user guide, English/Hinglish toggle. Shown in the Help tab and cached for offline. Rename with each version (`GUIDE_URL` follows `APP_VERSION`).
+- `Guide-v1.2.html` — user guide, English/Hinglish toggle. Shown in the Help tab and cached for offline. Rename with each version (`GUIDE_URL` follows `APP_VERSION`).
 
 ## Data shapes
 - `dr.data.v1` (synced): `{schema, settings, routine:{sections:[{id,name,time,icon,items:[{id,text,time,type,target,unit,step,freq,days,active,since}]}],updatedAt}, logs:{'YYYY-MM-DD':{v:{itemId:true|number},note,u}}}`
@@ -38,6 +38,13 @@ Tokens at top (`light-dark()`, `--accent` from Settings). Then: top bar & nav, b
 - Scoring / streak rules → `store.js` `dayScore`, `meetsGoal`, `streaks`.
 - Sync behaviour → `sync.js`; merge rules → `store.js` `merge`.
 - Release → bump `APP_VERSION` in `config.js`, rename guide file, update this header.
+
+## Test status (v1.2)
+- HTML validation (html-validate, recommended rules): index.html and guide pass.
+- axe-core WCAG 2.2 AA + best practice, light and dark, all 5 tabs + guide: 0 violations.
+- No horizontal overflow on 9 sizes (320px phone, iPhone SE, iPhone 15 Pro Max, Pixel 7, phone landscape, iPad Mini, iPad Pro landscape, 1366, 1920).
+- Older-Safari colour fallback: simulated in Chromium (light, dark, dark override) and works. Not run in real Safari/WebKit.
+- Main-flow Quick test re-run: passed, no console errors.
 
 ## Test status (v1.1)
 - v1.1 Help tab: Quick test (see below). Earlier v1.0 results still apply.

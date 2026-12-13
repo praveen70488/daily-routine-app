@@ -6,7 +6,8 @@
 
   DR.CONFIG = {
     // APP_VERSION: '1.0',
-    APP_VERSION: '1.1',
+    // APP_VERSION: '1.1',
+    APP_VERSION: '1.2',
     SCHEMA_VERSION: 1,
     STORAGE_KEY: 'dr.data.v1',        // synced data: settings, routine, logs
     LOCAL_KEY: 'dr.local.v1',          // device-only: sync config, token, PIN hash

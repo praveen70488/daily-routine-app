@@ -10,7 +10,7 @@
 
   function group(id, title, ...body) {
     return h('details.card.group', { open: open.has(id), ontoggle: (e) => e.target.open ? open.add(id) : open.delete(id) },
-      h('summary', null, h('h3', null, title)), h('div.group-body', null, body));
+      h('summary', null, h('h2', null, title)), h('div.group-body', null, body));
   }
   const field = (label, input, help) => h('label.field', null, h('span', null, label), input, help ? h('small.muted', null, help) : null);
   function settingInput(key, attrs, conv) {
