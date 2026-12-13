@@ -1,0 +1,235 @@
+/* views/settings.js — every setting of the app: general, look, routine editor,
+   reminders (.ics), PIN lock, GitHub sync, backup/reset, about. */
+(function () {
+  const DR = window.DR;
+  const { h } = DR;
+  const open = new Set(['general']); // which groups are expanded (kept across re-renders)
+
+  // Field edits save without re-rendering (keeps focus); structure changes re-render.
+  const quiet = (fn) => { DR.app.skipRender = true; fn(); };
+
+  function group(id, title, ...body) {
+    return h('details.card.group', { open: open.has(id), ontoggle: (e) => e.target.open ? open.add(id) : open.delete(id) },
+      h('summary', null, h('h3', null, title)), h('div.group-body', null, body));
+  }
+  const field = (label, input, help) => h('label.field', null, h('span', null, label), input, help ? h('small.muted', null, help) : null);
+  function settingInput(key, attrs, conv) {
+    const S = DR.store.S();
+    const type = (attrs && attrs.type) || 'text';
+    const el = h('input', Object.assign({ value: S[key], checked: type === 'checkbox' ? !!S[key] : null }, attrs));
+    el.addEventListener('change', () => {
+      let v = type === 'checkbox' ? el.checked : el.value;
+      if (conv) v = conv(v);
+      quiet(() => DR.store.setSetting(key, v));
+      if (key === 'accent' || key === 'fontScale') DR.app.applyLook();
+      if (key === 'title') DR.app.applyTitle();
+    });
+    return el;
+  }
+  const num = (min, max) => (v) => Math.min(max, Math.max(min, Number(v) || 0));
+
+  // ---------- General ----------
+  function general() {
+    const S = DR.store.S();
+    const ws = h('select', { onchange: (e) => quiet(() => DR.store.setSetting('weekStart', Number(e.target.value))) },
+      DR.weekdayNames('long').map((n, i) => h('option', { value: i, selected: S.weekStart === i }, n)));
+    return group('general', 'General',
+      field('App title', settingInput('title', { maxlength: 60 })),
+      field('Motto', settingInput('motto', { maxlength: 140 })),
+      field('Tracking start date', settingInput('startDate', { type: 'date' }), 'Stats and streaks count from this date.'),
+      field('Week starts on', ws),
+      field('Day starts at (hour)', settingInput('dayStartHour', { type: 'number', min: 0, max: 6 }, num(0, 6)), 'Example: 3 means 2 AM still counts as the previous day.'),
+      field('Daily goal %', settingInput('goalPercent', { type: 'number', min: 1, max: 100 }, num(1, 100)), 'A day at or above this % keeps your streak alive.'),
+      h('label.check', null, settingInput('highlightCurrent', { type: 'checkbox' }), ' Highlight the current time block on Today'));
+  }
+
+  // ---------- Appearance ----------
+  function appearance() {
+    const cur = localStorage.getItem(DR.CONFIG.THEME_KEY) || 'system';
+    const sysDark = matchMedia('(prefers-color-scheme: dark)').matches;
+    const theme = h('select', { onchange: (e) => DR.app.setTheme(e.target.value) },
+      [['system', `System (currently ${sysDark ? 'dark' : 'light'})`], ['light', 'Light'], ['dark', 'Dark']]
+        .map(([v, t]) => h('option', { value: v, selected: v === cur }, t)));
+    return group('look', 'Appearance',
+      field('Theme', theme, 'Saved on this device only.'),
+      field('Accent colour', settingInput('accent', { type: 'color' })),
+      field('Text size %', settingInput('fontScale', { type: 'number', min: 80, max: 140, step: 5 }, num(80, 140))));
+  }
+
+  // ---------- Routine editor ----------
+  function move(arr, i, d) { const j = i + d; if (j < 0 || j >= arr.length) return; [arr[i], arr[j]] = [arr[j], arr[i]]; DR.store.routineChanged(); }
+  function bind(obj, key, attrs, conv) {
+    const type = (attrs && attrs.type) || 'text';
+    const el = h('input', Object.assign({ value: obj[key] ?? '', checked: type === 'checkbox' ? !!obj[key] : null }, attrs));
+    el.addEventListener('change', () => {
+      let v = type === 'checkbox' ? el.checked : el.value; if (conv) v = conv(v);
+      obj[key] = v; quiet(() => DR.store.routineChanged());
+    });
+    return el;
+  }
+  const ctrl = (arr, i, label, onDelete) => h('div.row-ctrl', null,
+    h('button.icon-btn', { type: 'button', 'aria-label': 'Move up ' + label, disabled: i === 0, onclick: () => move(arr, i, -1) }, '↑'),
+    h('button.icon-btn', { type: 'button', 'aria-label': 'Move down ' + label, disabled: i === arr.length - 1, onclick: () => move(arr, i, 1) }, '↓'),
+    h('button.icon-btn.danger', { type: 'button', 'aria-label': 'Delete ' + label, onclick: onDelete }, '✕'));
+
+  function itemEditor(sec, it, i) {
+    const days = h('div.days', { hidden: it.freq !== 'days' }, DR.weekdayNames('short').map((n, d) =>
+      h('label.chip', null, h('input', { type: 'checkbox', checked: (it.days || []).includes(d), onchange: (e) => {
+        it.days = (it.days || []).filter((x) => x !== d); if (e.target.checked) it.days.push(d);
+        quiet(() => DR.store.routineChanged()); } }), n)));
+    const countBox = h('div.inline', { hidden: it.type !== 'count' },
+      field('Target', bind(it, 'target', { type: 'number', min: 0, step: 'any' }, Number)),
+      field('Unit', bind(it, 'unit', { maxlength: 12, placeholder: 'L, km, pages' })),
+      field('Step', bind(it, 'step', { type: 'number', min: 0.1, step: 'any' }, Number)));
+    const type = h('select', { onchange: (e) => { it.type = e.target.value; countBox.hidden = it.type !== 'count'; quiet(() => DR.store.routineChanged()); } },
+      [['check', 'Tick ✓'], ['count', 'Number (e.g. water)']].map(([v, t]) => h('option', { value: v, selected: it.type === v }, t)));
+    const freq = h('select', { onchange: (e) => { it.freq = e.target.value; days.hidden = it.freq !== 'days'; quiet(() => DR.store.routineChanged()); } },
+      [['daily', 'Every day'], ['days', 'Selected weekdays'], ['weekly', 'Once a week (any day)']].map(([v, t]) => h('option', { value: v, selected: it.freq === v }, t)));
+    return h('li.item-edit', null,
+      h('div.inline', null, field('Item', bind(it, 'text', { maxlength: 200, required: true })), ctrl(sec.items, i, it.text, async () => {
+        if (await DR.confirmDialog('Delete item?', `"${it.text}" will be removed. Past ticks stay in your data.`, 'Delete')) { sec.items.splice(i, 1); DR.store.routineChanged(); }
+      })),
+      h('div.inline', null,
+        field('Time (optional)', bind(it, 'time', { type: 'time' })),
+        field('Type', type), field('Repeat', freq),
+        h('label.check', null, bind(it, 'active', { type: 'checkbox' }), ' Active')),
+      countBox, days);
+  }
+
+  function routine() {
+    const secs = DR.store.sections();
+    const list = secs.map((s, i) => h('details.sec-edit', { open: open.has(s.id), ontoggle: (e) => e.target.open ? open.add(s.id) : open.delete(s.id) },
+      h('summary', null, (s.icon || '•') + ' ' + s.name + ` (${s.items.length})`),
+      h('div.inline', null,
+        field('Icon', bind(s, 'icon', { maxlength: 4, size: 3 })),
+        field('Section name', bind(s, 'name', { maxlength: 80 })),
+        field('Time (optional)', bind(s, 'time', { type: 'time' })),
+        ctrl(secs, i, s.name, async () => {
+          if (await DR.confirmDialog('Delete section?', `"${s.name}" and its ${s.items.length} items will be removed.`, 'Delete')) { secs.splice(i, 1); DR.store.routineChanged(); }
+        })),
+      h('ol.item-list', null, s.items.map((it, j) => itemEditor(s, it, j))),
+      h('button.btn.small', { type: 'button', onclick: () => {
+        s.items.push({ id: DR.uid('i'), text: 'New item', time: '', type: 'check', target: 1, unit: '', step: 1, freq: 'daily', days: [], active: true, since: DR.store.today() });
+        open.add(s.id); DR.store.routineChanged(); } }, '+ Add item')));
+    return group('routine', 'Routine (sections & items)',
+      h('p.muted', null, 'Changes save automatically. New items count from today, so old days are not marked as missed.'),
+      list,
+      h('button.btn', { type: 'button', onclick: () => {
+        const id = DR.uid('s'); secs.push({ id, name: 'New section', time: '', icon: '⭐', items: [] }); open.add(id); DR.store.routineChanged(); } }, '+ Add section'));
+  }
+
+  // ---------- Reminders (.ics) ----------
+  function buildICS() {
+    const st = DR.store, S = st.S();
+    const esc = (s) => String(s).replace(/[\\;,]/g, (m) => '\\' + m).replace(/\n/g, '\\n');
+    const by = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
+    const start = st.today().replace(/-/g, '');
+    const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
+    const out = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Daily Routine//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + esc(S.title)];
+    let n = 0;
+    for (const s of st.sections()) {
+      const items = s.items.filter((i) => i.active && i.freq !== 'weekly');
+      const timed = items.filter((i) => i.time);
+      const groups = timed.map((i) => ({ time: i.time, title: i.text, freq: i.freq, days: i.days }));
+      const untimed = items.filter((i) => !i.time);
+      if (s.time && untimed.length) groups.push({ time: s.time, title: s.name, desc: untimed.map((i) => '• ' + i.text).join('\n'), freq: 'daily' });
+      for (const g of groups) {
+        if (g.freq === 'days' && !(g.days || []).length) continue;
+        const rule = g.freq === 'days' ? 'RRULE:FREQ=WEEKLY;BYDAY=' + g.days.map((d) => by[d]).join(',') : 'RRULE:FREQ=DAILY';
+        out.push('BEGIN:VEVENT', `UID:${DR.uid('ev')}-${n++}@daily-routine`, 'DTSTAMP:' + stamp,
+          `DTSTART:${start}T${g.time.replace(':', '')}00`, 'DURATION:PT15M', rule, 'SUMMARY:' + esc(g.title));
+        if (g.desc) out.push('DESCRIPTION:' + esc(g.desc));
+        if (S.reminderMinutes >= 0) out.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(g.title), `TRIGGER:-PT${Number(S.reminderMinutes) || 0}M`, 'END:VALARM');
+        out.push('END:VEVENT');
+      }
+    }
+    out.push('END:VCALENDAR');
+    return { text: out.join('\r\n'), count: n };
+  }
+  function reminders() {
+    return group('remind', 'Reminders',
+      h('p.muted', null, 'Web apps cannot ring alarms reliably on every phone. Download a calendar file and open it — your phone calendar will remind you at each routine time.'),
+      field('Alert minutes before', settingInput('reminderMinutes', { type: 'number', min: 0, max: 120 }, num(0, 120))),
+      h('button.btn', { type: 'button', onclick: () => {
+        const r = buildICS();
+        if (!r.count) return DR.toast('Add times to sections or items first.', 'warn');
+        DR.download('daily-routine-reminders.ics', r.text, 'text/calendar'); DR.toast(`${r.count} reminders created`, 'ok');
+      } }, 'Download calendar reminders (.ics)'));
+  }
+
+  // ---------- Security ----------
+  function security() {
+    const on = DR.lock.enabled();
+    const pin = h('input', { type: 'password', inputmode: 'numeric', autocomplete: 'new-password', pattern: '[0-9]{4,8}', maxlength: 8, placeholder: '4–8 digits' });
+    return group('security', 'PIN lock (this device)',
+      h('p.muted', null, on ? 'PIN lock is ON.' : 'PIN lock is OFF.', ' The PIN hides the app on this device. It is not encryption.'),
+      field(on ? 'New PIN' : 'Set PIN', pin),
+      h('div.btn-row', null,
+        h('button.btn', { type: 'button', onclick: async () => {
+          if (!/^\d{4,8}$/.test(pin.value)) return DR.toast('PIN must be 4–8 digits.', 'warn');
+          await DR.lock.setPin(pin.value); DR.toast('PIN saved', 'ok'); DR.app.render(); } }, on ? 'Change PIN' : 'Turn on PIN'),
+        on ? h('button.btn.ghost', { type: 'button', onclick: async () => {
+          if (await DR.confirmDialog('Turn off PIN?', 'Anyone with this device can open the app.', 'Turn off')) { await DR.lock.setPin(''); DR.app.render(); } } }, 'Turn off PIN') : null,
+        on ? h('button.btn.ghost', { type: 'button', onclick: () => DR.lock.lock() }, 'Lock now') : null),
+      field('Auto-lock after (minutes in background)', settingInput('autoLockMinutes', { type: 'number', min: 0, max: 120 }, num(0, 120)), '0 = lock every time you leave the app.'));
+  }
+
+  // ---------- GitHub sync ----------
+  function sync() {
+    const L = DR.store.local, s = L.sync;
+    const save = () => DR.store.persistLocal();
+    const inp = (key, attrs) => { const el = h('input', Object.assign({ value: s[key] || '' }, attrs));
+      el.addEventListener('change', () => { s[key] = el.value.trim(); save(); }); return el; };
+    const chk = (key) => h('input', { type: 'checkbox', checked: !!s[key], onchange: (e) => { s[key] = e.target.checked; save(); if (key === 'enabled' && s.enabled) DR.sync.syncNow({ manual: true }); } });
+    const status = h('p.sync-status', { 'aria-live': 'polite' });
+    const upd = () => { status.textContent = s.lastError ? '⚠ ' + s.lastError
+      : s.lastSync ? 'Last sync: ' + new Date(s.lastSync).toLocaleString() : 'Not synced yet.'; status.classList.toggle('warn-text', !!s.lastError); };
+    upd();
+    const onStatus = () => { if (!status.isConnected) return document.removeEventListener('dr-sync-status', onStatus); upd(); };
+    document.addEventListener('dr-sync-status', onStatus);
+    return group('sync', 'GitHub sync (private repo)',
+      h('p.muted', null, 'Optional. Saves your data to a file in your PRIVATE GitHub repo, so all your devices stay in sync and only people with access to that repo can see it. See the guide, section “Private data sync”.'),
+      h('label.check', null, chk('enabled'), ' Turn on sync'),
+      h('div.inline', null, field('GitHub username / org (owner)', inp('owner', { autocapitalize: 'off', spellcheck: false })), field('Private data repo name', inp('repo', { autocapitalize: 'off', spellcheck: false }))),
+      h('div.inline', null, field('Branch', inp('branch', { autocapitalize: 'off' })), field('File path', inp('path', { autocapitalize: 'off' }))),
+      field('Access token', inp('token', { type: 'password', autocomplete: 'off', spellcheck: false, placeholder: 'github_pat_…' }), 'Fine-grained token, only this repo, Contents: Read and write. Saved on this device only, never uploaded.'),
+      h('label.check', null, chk('autoSync'), ' Sync automatically (on open and after each change)'),
+      h('div.btn-row', null,
+        h('button.btn.ghost', { type: 'button', onclick: async () => {
+          try { DR.toast(await DR.sync.test(), 'ok'); } catch (e) { DR.toast(e.message, 'err'); } } }, 'Test connection'),
+        h('button.btn', { type: 'button', onclick: () => DR.sync.syncNow({ manual: true }) }, 'Sync now')),
+      status);
+  }
+
+  // ---------- Data ----------
+  function dataGroup() {
+    const file = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: async (e) => {
+      const f = e.target.files[0]; e.target.value = ''; if (!f) return;
+      if (f.size > DR.CONFIG.MAX_IMPORT_BYTES) return DR.toast('File too large.', 'err');
+      if (!(await DR.confirmDialog('Restore backup?', 'This replaces the routine, settings and ticks on this device with the backup.', 'Restore'))) return;
+      try { DR.store.importJSON(await f.text()); DR.app.applyLook(); DR.app.applyTitle(); DR.toast('Backup restored', 'ok'); } catch (err) { DR.toast('Import failed: ' + err.message, 'err'); }
+    } });
+    const danger = (label, title, msg, fn) => h('button.btn.ghost.danger', { type: 'button', onclick: async () => {
+      if (await DR.confirmDialog(title, msg, label)) { fn(); DR.app.applyLook(); DR.app.applyTitle(); DR.toast('Done', 'ok'); } } }, label);
+    return group('data', 'Backup & reset',
+      h('div.btn-row', null,
+        h('button.btn', { type: 'button', onclick: () => DR.download(`daily-routine-backup-${DR.store.today()}.json`, DR.store.exportJSON(), 'application/json') }, 'Download backup (.json)'),
+        h('button.btn.ghost', { type: 'button', onclick: () => file.click() }, 'Restore from backup'), file),
+      h('div.btn-row', null,
+        danger('Reset routine', 'Reset routine to default?', 'Your sections and items go back to the original routine. Ticks stay.', () => DR.store.resetRoutine()),
+        danger('Reset settings', 'Reset settings to default?', 'Title, motto, goal, colours etc. go back to default.', () => DR.store.resetSettings()),
+        danger('Delete all data', 'Delete ALL data on this device?', 'Routine, ticks, settings, PIN and sync setup on this device will be erased. Download a backup first. (Data in your GitHub repo is not deleted.)', () => DR.store.clearAll())));
+  }
+
+  function about() {
+    return group('about', 'About & help',
+      h('p', null, `Daily Routine v${DR.CONFIG.APP_VERSION}`),
+      h('p', null, h('a', { href: DR.CONFIG.GUIDE_URL, target: '_blank', rel: 'noopener' }, 'Open the user guide (English / Hinglish)')));
+  }
+
+  function render(root) {
+    root.replaceChildren(general(), appearance(), routine(), reminders(), security(), sync(), dataGroup(), about());
+  }
+
+  DR.views.settings = { title: 'Settings', render };
+})();

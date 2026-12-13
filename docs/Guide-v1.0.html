@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Daily Routine — User Guide v1.0</title>
+<style>
+  :root { color-scheme: light dark; --accent: #2370cd; --bg: light-dark(#fff, #121418); --side: light-dark(#f3f5f9, #1a1d23);
+    --text: light-dark(#16191e, #e7eaf0); --muted: light-dark(#5b6472, #9aa3b2); --line: light-dark(#dfe3ea, #2f3440); --note: light-dark(#fff7e6, #2b2414); }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); }
+  nav { position: fixed; inset: 0 auto 0 0; width: 260px; overflow-y: auto; background: var(--side); border-right: 1px solid var(--line); padding: 20px 14px; }
+  nav h2 { font-size: 1rem; margin: 0 0 4px; } nav p { margin: 0 0 12px; color: var(--muted); font-size: .85rem; }
+  nav a { display: block; padding: 7px 10px; border-radius: 8px; color: var(--text); text-decoration: none; font-size: .92rem; }
+  nav a:hover { background: color-mix(in oklab, var(--accent) 12%, transparent); }
+  .lang { display: flex; gap: 6px; margin-bottom: 14px; }
+  .lang button { flex: 1; padding: 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+  main { margin-left: 260px; padding: 32px clamp(16px, 4vw, 56px); max-width: 960px; }
+  h1 { margin-top: 0; } h2 { margin-top: 2.2em; padding-top: .4em; border-top: 1px solid var(--line); scroll-margin-top: 70px; }
+  code, kbd { background: var(--side); border: 1px solid var(--line); border-radius: 6px; padding: 1px 6px; font-size: .9em; }
+  ol li, ul li { margin: 4px 0; }
+  .note { background: var(--note); border-left: 4px solid #d99a00; padding: 10px 14px; border-radius: 8px; margin: 12px 0; }
+  .tip { background: color-mix(in oklab, var(--accent) 10%, var(--bg)); border-left: 4px solid var(--accent); padding: 10px 14px; border-radius: 8px; margin: 12px 0; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; } th, td { border: 1px solid var(--line); padding: 6px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--side); }
+  .menu-btn { display: none; }
+  body:not(.hi) .hi, body.hi .en { display: none !important; }
+  @media (max-width: 860px) {
+    .menu-btn { display: block; position: fixed; top: 10px; left: 10px; z-index: 20; padding: 8px 14px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font: inherit; font-weight: 600; }
+    nav { transform: translateX(-100%); transition: transform .2s; z-index: 15; width: 80vw; max-width: 300px; padding-top: 60px; }
+    body.menu-open nav { transform: none; box-shadow: 0 0 40px rgb(0 0 0 / .3); }
+    main { margin-left: 0; padding-top: 64px; }
+  }
+</style>
+</head>
+<body>
+<button class="menu-btn" type="button" aria-expanded="false" aria-controls="toc">☰ Menu</button>
+<nav id="toc" aria-label="Guide sections">
+  <h2>Daily Routine</h2>
+  <p>User Guide v1.0</p>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-lang="en" aria-pressed="true">English</button>
+    <button type="button" data-lang="hi" aria-pressed="false">Hinglish</button>
+  </div>
+  <a href="#overview">1. Overview</a>
+  <a href="#features">2. Features</a>
+  <a href="#publish">3. Put the app online</a>
+  <a href="#install">4. Install on phone / laptop</a>
+  <a href="#sync">5. Private data sync</a>
+  <a href="#share">6. Share with someone</a>
+  <a href="#use">7. Daily use</a>
+  <a href="#settings">8. Settings reference</a>
+  <a href="#reminders">9. Reminders</a>
+  <a href="#backup">10. Backup &amp; restore</a>
+  <a href="#own">11. Your own copy / run locally</a>
+  <a href="#security">12. Security &amp; privacy</a>
+  <a href="#trouble">13. Troubleshooting</a>
+  <a href="#dev">14. Making changes (developers)</a>
+</nav>
+
+<main>
+<h1>Daily Routine — User Guide</h1>
+<p class="en">A simple step-by-step guide to set up, host, share and use the Daily Routine web app.</p>
+<p class="hi">Daily Routine web app ko setup, host, share aur use karne ki simple step-by-step guide.</p>
+
+<!-- 1 -->
+<h2 id="overview">1. Overview</h2>
+<div class="en">
+  <p>Daily Routine turns your Excel routine sheet into an app. Every morning-to-night task is a checklist. You tick items each day, and the app shows your progress, streaks and a month grid like the Excel sheet.</p>
+  <ul>
+    <li>Works on desktop, laptop, Android and iPhone/iPad (any modern browser).</li>
+    <li>Nothing is fixed: title, motto, sections, items, times, goals and colours are all editable in <b>Settings</b>. Your Excel routine is loaded as the default.</li>
+    <li>Data is saved on the device. Optionally it syncs to a <b>private</b> GitHub repo, so only people with access can see it.</li>
+    <li>Works offline after the first visit.</li>
+  </ul>
+</div>
+<div class="hi">
+  <p>Daily Routine aapki Excel routine sheet ko ek app bana deta hai. Subah se raat tak ka har kaam ek checklist hai. Roz items tick karo, aur app progress, streak aur Excel jaisa month grid dikhata hai.</p>
+  <ul>
+    <li>Desktop, laptop, Android aur iPhone/iPad, sab par chalta hai (koi bhi modern browser).</li>
+    <li>Kuch bhi fixed nahi hai: title, motto, sections, items, time, goal aur colours sab <b>Settings</b> mein badal sakte ho. Aapki Excel wali routine default ke roop mein pehle se loaded hai.</li>
+    <li>Data device par save hota hai. Chahe to <b>private</b> GitHub repo mein sync kar sakte ho, taaki sirf access wale log hi dekh paayein.</li>
+    <li>Pehli baar khulne ke baad offline bhi chalta hai.</li>
+  </ul>
+</div>
+
+<!-- 2 -->
+<h2 id="features">2. Features</h2>
+<table>
+  <tr><th class="en">Screen</th><th class="hi">Screen</th><th class="en">What it does</th><th class="hi">Kya karta hai</th></tr>
+  <tr><td>Today</td><td class="en">Checklist for the day, grouped by time blocks (Morning, Exercise, Breakfast…). Progress ring, "Now" highlight, number items (e.g. water in litres), daily note. Use ‹ › or the date box to see other days.</td><td class="hi">Din ki checklist, time blocks ke hisaab se (Morning, Exercise, Breakfast…). Progress ring, "Now" highlight, number wale items (jaise paani litre mein), daily note. ‹ › ya date box se dusre din dekho.</td></tr>
+  <tr><td>Month</td><td class="en">Excel-style grid: items × dates. Tap a cell to tick. Bottom row shows Day %. Export CSV (opens in Excel).</td><td class="hi">Excel jaisa grid: items × dates. Cell tap karo to tick. Neeche Day % row. CSV export (Excel mein khulta hai).</td></tr>
+  <tr><td>Stats</td><td class="en">Current and best streak, today %, 7-day and 30-day average, 100% days, 12-week heatmap, completion % of each item.</td><td class="hi">Current aur best streak, aaj ka %, 7 aur 30 din ka average, 100% wale din, 12 hafte ka heatmap, har item ka completion %.</td></tr>
+  <tr><td>Settings</td><td class="en">Edit everything: routine, goal, theme, PIN, reminders, GitHub sync, backup.</td><td class="hi">Sab kuch edit karo: routine, goal, theme, PIN, reminders, GitHub sync, backup.</td></tr>
+</table>
+
+<!-- 3 -->
+<h2 id="publish">3. Put the app online (GitHub Pages)</h2>
+<div class="en">
+  <div class="note"><b>Important:</b> A GitHub Pages website is always open to anyone who has the link (except on GitHub Enterprise). That is fine here because the <b>app</b> contains no personal ticks. Your <b>data</b> stays private in a separate private repo (section 5).</div>
+  <p><b>Option A — Free account (recommended):</b> make the app repo public.</p>
+  <ol>
+    <li>Open the app repo on github.com (for example <code>&lt;your-username&gt;/daily-routine-app</code>).</li>
+    <li>Go to <b>Settings → General</b>, scroll to <b>Danger Zone → Change repository visibility → Make public</b>, and confirm.</li>
+    <li>Go to <b>Settings → Pages</b>.</li>
+    <li>Under <b>Build and deployment</b>, set <b>Source</b> = <i>Deploy from a branch</i>, <b>Branch</b> = <code>main</code>, folder = <code>/ (root)</code>. Click <b>Save</b>.</li>
+    <li>Wait 1–2 minutes. Refresh the page. GitHub shows the link: <code>https://&lt;your-username&gt;.github.io/daily-routine-app/</code></li>
+    <li>Open that link on any device.</li>
+  </ol>
+  <p><b>Option B — GitHub Pro/Team:</b> you can keep the repo private and still turn on Pages (steps 3–6). The website link itself is still public.</p>
+  <div class="tip">The default routine (from your Excel) is inside the app code. If you do not want that text to be public, change <code>js/config.js</code> to a generic routine before making the repo public. Your own routine is saved in your data, not in the code.</div>
+</div>
+<div class="hi">
+  <div class="note"><b>Zaroori baat:</b> GitHub Pages ki website hamesha public hoti hai, jiske paas link hai wo khol sakta hai (GitHub Enterprise chhod kar). Yahan ye theek hai kyunki <b>app</b> mein aapke personal ticks nahi hote. Aapka <b>data</b> alag private repo mein private rehta hai (section 5).</div>
+  <p><b>Option A — Free account (recommended):</b> app repo ko public karo.</p>
+  <ol>
+    <li>github.com par app repo kholo (jaise <code>&lt;your-username&gt;/daily-routine-app</code>).</li>
+    <li><b>Settings → General</b> mein jao, neeche <b>Danger Zone → Change repository visibility → Make public</b> karo aur confirm karo.</li>
+    <li><b>Settings → Pages</b> mein jao.</li>
+    <li><b>Build and deployment</b> mein <b>Source</b> = <i>Deploy from a branch</i>, <b>Branch</b> = <code>main</code>, folder = <code>/ (root)</code> chuno. <b>Save</b> dabao.</li>
+    <li>1–2 minute ruko, page refresh karo. GitHub link dikhayega: <code>https://&lt;your-username&gt;.github.io/daily-routine-app/</code></li>
+    <li>Ye link kisi bhi device par kholo.</li>
+  </ol>
+  <p><b>Option B — GitHub Pro/Team:</b> repo private rakh kar bhi Pages ON kar sakte ho (steps 3–6). Lekin website ka link phir bhi public hi rahega.</p>
+  <div class="tip">Default routine (aapki Excel wali) app code mein hai. Agar ye text public nahi chahiye, to repo public karne se pehle <code>js/config.js</code> mein generic routine daal do. Aapki apni routine aapke data mein save hoti hai, code mein nahi.</div>
+</div>
+
+<!-- 4 -->
+<h2 id="install">4. Install on phone / laptop</h2>
+<div class="en">
+  <p><b>Android (Chrome):</b> open the link → menu <kbd>⋮</kbd> → <b>Add to Home screen</b> or <b>Install app</b> → Install.</p>
+  <p><b>iPhone / iPad (Safari):</b> open the link in <b>Safari</b> → <b>Share</b> button → <b>Add to Home Screen</b> → Add.</p>
+  <p><b>Windows / Mac (Chrome or Edge):</b> open the link → click the install icon in the address bar (or menu → <b>Install Daily Routine</b>).</p>
+  <p>The app then opens full-screen like a normal app and works offline.</p>
+</div>
+<div class="hi">
+  <p><b>Android (Chrome):</b> link kholo → menu <kbd>⋮</kbd> → <b>Add to Home screen</b> ya <b>Install app</b> → Install.</p>
+  <p><b>iPhone / iPad (Safari):</b> link <b>Safari</b> mein kholo → <b>Share</b> button → <b>Add to Home Screen</b> → Add.</p>
+  <p><b>Windows / Mac (Chrome ya Edge):</b> link kholo → address bar mein install icon dabao (ya menu → <b>Install Daily Routine</b>).</p>
+  <p>Ab app normal app ki tarah full-screen khulega aur offline bhi chalega.</p>
+</div>
+
+<!-- 5 -->
+<h2 id="sync">5. Private data sync (GitHub)</h2>
+<div class="en">
+  <p>Without sync, each device keeps its own data. With sync, all your devices share one data file in a <b>private</b> repo.</p>
+  <p><b>Step 1 — Create a private data repo</b></p>
+  <ol>
+    <li>On github.com click <b>+ → New repository</b>.</li>
+    <li>Name it, for example <code>daily-routine-data</code>. Choose <b>Private</b>. Tick <b>Add a README file</b> (this creates the <code>main</code> branch). Click <b>Create repository</b>.</li>
+  </ol>
+  <p><b>Step 2 — Create an access token</b></p>
+  <ol>
+    <li>Click your profile picture → <b>Settings</b> → <b>Developer settings</b> (bottom of the left menu) → <b>Personal access tokens → Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+    <li>Token name: <code>Daily Routine</code>. Expiration: choose a date (e.g. 1 year; you will need a new token after that).</li>
+    <li><b>Repository access</b> → <b>Only select repositories</b> → pick <code>daily-routine-data</code> only.</li>
+    <li><b>Permissions → Repository permissions → Contents</b> → <b>Read and write</b>. Nothing else is needed.</li>
+    <li>Click <b>Generate token</b> and copy it (starts with <code>github_pat_</code>). GitHub shows it only once.</li>
+  </ol>
+  <p><b>Step 3 — Connect the app</b></p>
+  <ol>
+    <li>Open the app → <b>Settings → GitHub sync</b>.</li>
+    <li>Fill: <b>owner</b> = your GitHub username, <b>repo</b> = <code>daily-routine-data</code>, <b>branch</b> = <code>main</code>, <b>file path</b> = <code>routine-data.json</code> (default), <b>token</b> = paste.</li>
+    <li>Click <b>Test connection</b>. You should see "Connected ✓ Private repo, write access OK".</li>
+    <li>Tick <b>Turn on sync</b>. The first sync creates the file in the repo.</li>
+    <li>Repeat step 3 on every device (same repo, a token on each device).</li>
+  </ol>
+  <div class="tip">How merging works: for each day, the latest change wins. Routine and settings: the latest saved version wins. Theme, PIN and token stay on each device and are never uploaded.</div>
+</div>
+<div class="hi">
+  <p>Sync ke bina har device ka data alag rehta hai. Sync ON karne par aapke saare devices ek hi <b>private</b> repo ki data file use karte hain.</p>
+  <p><b>Step 1 — Private data repo banao</b></p>
+  <ol>
+    <li>github.com par <b>+ → New repository</b> dabao.</li>
+    <li>Naam do, jaise <code>daily-routine-data</code>. <b>Private</b> chuno. <b>Add a README file</b> tick karo (isse <code>main</code> branch ban jaati hai). <b>Create repository</b> dabao.</li>
+  </ol>
+  <p><b>Step 2 — Access token banao</b></p>
+  <ol>
+    <li>Profile photo → <b>Settings</b> → <b>Developer settings</b> (left menu mein sabse neeche) → <b>Personal access tokens → Fine-grained tokens</b> → <b>Generate new token</b>.</li>
+    <li>Token name: <code>Daily Routine</code>. Expiration: ek date chuno (jaise 1 saal; uske baad naya token banana padega).</li>
+    <li><b>Repository access</b> → <b>Only select repositories</b> → sirf <code>daily-routine-data</code> chuno.</li>
+    <li><b>Permissions → Repository permissions → Contents</b> → <b>Read and write</b>. Aur kuch nahi chahiye.</li>
+    <li><b>Generate token</b> dabao aur copy kar lo (<code>github_pat_</code> se start hota hai). GitHub ise sirf ek baar dikhata hai.</li>
+  </ol>
+  <p><b>Step 3 — App ko connect karo</b></p>
+  <ol>
+    <li>App kholo → <b>Settings → GitHub sync</b>.</li>
+    <li>Bharo: <b>owner</b> = aapka GitHub username, <b>repo</b> = <code>daily-routine-data</code>, <b>branch</b> = <code>main</code>, <b>file path</b> = <code>routine-data.json</code> (default), <b>token</b> = paste karo.</li>
+    <li><b>Test connection</b> dabao. "Connected ✓ Private repo, write access OK" aana chahiye.</li>
+    <li><b>Turn on sync</b> tick karo. Pehli sync repo mein file bana degi.</li>
+    <li>Har device par Step 3 repeat karo (same repo, har device par token).</li>
+  </ol>
+  <div class="tip">Merge kaise hota hai: har din ke liye jo change sabse baad mein hua, wahi rehta hai. Routine aur settings: sabse latest save wala version. Theme, PIN aur token har device par alag rehte hain, kabhi upload nahi hote.</div>
+</div>
+
+<!-- 6 -->
+<h2 id="share">6. Share with someone</h2>
+<div class="en">
+  <p>The app link can be opened by anyone, but <b>the data can be opened only by people you add to the private data repo</b>.</p>
+  <ol>
+    <li>Data repo → <b>Settings → Collaborators</b> → <b>Add people</b> → enter their GitHub username → they accept the email invite.</li>
+    <li>They create their own token (section 5, step 2). If the repo does not appear in the fine-grained token list, they can use <b>Tokens (classic)</b> with the <code>repo</code> scope instead.</li>
+    <li>They fill the same owner / repo / branch / path in their app and turn on sync.</li>
+  </ol>
+  <p>Note: everyone connected to the same data file sees and edits the <b>same</b> routine and ticks. For a separate routine, the other person should use their own data repo (or just keep data on their device).</p>
+  <p><b>To remove access:</b> data repo → Settings → Collaborators → Remove. Their token stops working for that repo.</p>
+</div>
+<div class="hi">
+  <p>App ka link koi bhi khol sakta hai, lekin <b>data sirf wahi dekh paayenge jinhe aap private data repo mein add karoge</b>.</p>
+  <ol>
+    <li>Data repo → <b>Settings → Collaborators</b> → <b>Add people</b> → unka GitHub username daalo → wo email invite accept karein.</li>
+    <li>Wo apna token banayein (section 5, step 2). Agar fine-grained token list mein repo na dikhe, to <b>Tokens (classic)</b> mein <code>repo</code> scope wala token bana sakte hain.</li>
+    <li>Wo apni app mein same owner / repo / branch / path bharein aur sync ON karein.</li>
+  </ol>
+  <p>Dhyan do: same data file se jude sab log <b>ek hi</b> routine aur ticks dekhte aur edit karte hain. Alag routine chahiye to dusra person apna alag data repo use kare (ya sirf apne device par data rakhe).</p>
+  <p><b>Access hatana ho to:</b> data repo → Settings → Collaborators → Remove. Unka token us repo ke liye kaam karna band kar dega.</p>
+</div>
+
+<!-- 7 -->
+<h2 id="use">7. Daily use</h2>
+<div class="en">
+  <ol>
+    <li>Open <b>Today</b>. The current time block has a <b>Now</b> badge.</li>
+    <li>Tick items as you finish them. For number items (water), tap <b>+</b> / <b>−</b>.</li>
+    <li>Weekly items (face pack) count once per week; the app shows the day you did it.</li>
+    <li>Forgot to tick yesterday? Use <b>‹</b> or the date box, or tap the cell in <b>Month</b>.</li>
+    <li>Check <b>Stats</b> for streaks. A day counts toward the streak when it reaches the <b>Daily goal %</b> (default 80%, change it in Settings).</li>
+  </ol>
+</div>
+<div class="hi">
+  <ol>
+    <li><b>Today</b> kholo. Abhi jo time block chal raha hai uspar <b>Now</b> badge hoga.</li>
+    <li>Kaam khatam hote hi tick karo. Number wale items (paani) ke liye <b>+</b> / <b>−</b> dabao.</li>
+    <li>Weekly items (face pack) hafte mein ek baar count hote hain; app dikhata hai kis din kiya.</li>
+    <li>Kal tick karna bhool gaye? <b>‹</b> ya date box use karo, ya <b>Month</b> mein cell tap karo.</li>
+    <li>Streak ke liye <b>Stats</b> dekho. Din streak mein tab count hota hai jab wo <b>Daily goal %</b> tak pahunche (default 80%, Settings mein badlo).</li>
+  </ol>
+</div>
+
+<!-- 8 -->
+<h2 id="settings">8. Settings reference</h2>
+<table>
+  <tr><th>Setting</th><th class="en">Meaning</th><th class="hi">Matlab</th><th>Default</th></tr>
+  <tr><td>App title / Motto</td><td class="en">Shown at the top.</td><td class="hi">Upar dikhta hai.</td><td>Daily Routine / Discipline + Consistency = Transformation</td></tr>
+  <tr><td>Tracking start date</td><td class="en">Stats count from this date.</td><td class="hi">Stats is date se count hote hain.</td><td class="en">First day you open the app</td><td class="hi">Jis din app pehli baar khola</td></tr>
+  <tr><td>Week starts on</td><td class="en">For weekly items and the heatmap.</td><td class="hi">Weekly items aur heatmap ke liye.</td><td>Monday</td></tr>
+  <tr><td>Day starts at (hour)</td><td class="en">If you sleep after midnight, set 2–3 so late-night ticks count for the previous day.</td><td class="hi">Raat 12 ke baad sote ho to 2–3 rakho, taaki late night ke ticks pichle din mein count hon.</td><td>0</td></tr>
+  <tr><td>Daily goal %</td><td class="en">Minimum % for a streak day.</td><td class="hi">Streak wale din ke liye minimum %.</td><td>80</td></tr>
+  <tr><td>Theme / Accent / Text size</td><td class="en">Look of the app. Theme is per device.</td><td class="hi">App ka look. Theme har device par alag.</td><td>System / blue / 100%</td></tr>
+  <tr><td>Routine</td><td class="en">Add, rename, reorder (↑ ↓), delete sections and items. Each item: text, time, type (tick or number with target/unit/step), repeat (every day, selected weekdays, once a week), active on/off.</td><td class="hi">Sections aur items add, rename, upar-neeche (↑ ↓), delete karo. Har item: text, time, type (tick ya number with target/unit/step), repeat (roz, chune hue din, hafte mein ek baar), active on/off.</td><td class="en">Your Excel routine</td><td class="hi">Aapki Excel routine</td></tr>
+  <tr><td>Reminders</td><td class="en">Alert minutes before + calendar file download.</td><td class="hi">Kitne minute pehle alert + calendar file download.</td><td>5</td></tr>
+  <tr><td>PIN lock</td><td class="en">4–8 digit PIN on this device; auto-lock minutes.</td><td class="hi">Is device par 4–8 digit PIN; auto-lock minutes.</td><td class="en">Off / 5</td><td class="hi">Off / 5</td></tr>
+  <tr><td>GitHub sync</td><td class="en">See section 5.</td><td class="hi">Section 5 dekho.</td><td>Off</td></tr>
+  <tr><td>Backup &amp; reset</td><td class="en">Download/restore a .json backup, reset routine or settings, delete all data on this device.</td><td class="hi">.json backup download/restore, routine ya settings reset, is device ka saara data delete.</td><td>—</td></tr>
+</table>
+
+<!-- 9 -->
+<h2 id="reminders">9. Reminders</h2>
+<div class="en">
+  <p>Phones do not let web apps ring alarms reliably, so the app uses your phone calendar instead:</p>
+  <ol>
+    <li>Settings → <b>Reminders</b> → set <b>Alert minutes before</b>.</li>
+    <li>Tap <b>Download calendar reminders (.ics)</b>.</li>
+    <li>Open the downloaded file: Android → choose Google Calendar → Import/Save; iPhone → tap the file → <b>Add All</b>; Windows/Mac → opens Outlook/Calendar → Add.</li>
+  </ol>
+  <p>Items with a time get their own reminder. Items without a time are listed inside their section's reminder. After changing times, delete the old events in your calendar and import again.</p>
+</div>
+<div class="hi">
+  <p>Phone web apps ko reliable alarm bajane nahi dete, isliye app aapke phone calendar ka use karta hai:</p>
+  <ol>
+    <li>Settings → <b>Reminders</b> → <b>Alert minutes before</b> set karo.</li>
+    <li><b>Download calendar reminders (.ics)</b> dabao.</li>
+    <li>Download hui file kholo: Android → Google Calendar chuno → Import/Save; iPhone → file tap karo → <b>Add All</b>; Windows/Mac → Outlook/Calendar khulega → Add.</li>
+  </ol>
+  <p>Jin items ka time hai unka alag reminder banta hai. Bina time wale items unke section ke reminder mein list hote hain. Time badalne ke baad calendar se purane events delete karke dobara import karo.</p>
+</div>
+
+<!-- 10 -->
+<h2 id="backup">10. Backup &amp; restore</h2>
+<div class="en">
+  <ul>
+    <li><b>Backup:</b> Settings → Backup &amp; reset → <b>Download backup (.json)</b>. Keep it in Google Drive / email. Do this weekly if you don't use sync.</li>
+    <li><b>Restore:</b> <b>Restore from backup</b> → choose the file → confirm. It replaces the data on this device.</li>
+    <li><b>Excel:</b> Month → <b>Export CSV</b> opens in Excel or Google Sheets.</li>
+  </ul>
+</div>
+<div class="hi">
+  <ul>
+    <li><b>Backup:</b> Settings → Backup &amp; reset → <b>Download backup (.json)</b>. Google Drive / email mein rakh lo. Sync use nahi karte to har hafte karo.</li>
+    <li><b>Restore:</b> <b>Restore from backup</b> → file chuno → confirm. Is device ka data replace ho jaayega.</li>
+    <li><b>Excel:</b> Month → <b>Export CSV</b> Excel ya Google Sheets mein khulta hai.</li>
+  </ul>
+</div>
+
+<!-- 11 -->
+<h2 id="own">11. Your own copy / run locally</h2>
+<div class="en">
+  <p><b>Own copy on GitHub (for another person):</b> they open the app repo → <b>Fork</b> (or <b>Use this template</b> / download ZIP and upload to a new repo) → follow section 3 on their copy. Their copy, their data.</p>
+  <p><b>Run on a computer without hosting:</b> repo → <b>Code → Download ZIP</b> → unzip → double-click <code>index.html</code>. Everything works except offline install (that needs https). For full features locally, run <code>python -m http.server 8000</code> in the folder and open <code>http://localhost:8000</code>.</p>
+</div>
+<div class="hi">
+  <p><b>Kisi aur ke liye GitHub par apni copy:</b> wo app repo kholein → <b>Fork</b> (ya <b>Use this template</b> / ZIP download karke naye repo mein upload) → apni copy par section 3 follow karein. Unki copy, unka data.</p>
+  <p><b>Bina hosting computer par chalana:</b> repo → <b>Code → Download ZIP</b> → unzip → <code>index.html</code> par double-click. Sab chalega bas offline install nahi (uske liye https chahiye). Local par full features ke liye folder mein <code>python -m http.server 8000</code> chalao aur <code>http://localhost:8000</code> kholo.</p>
+</div>
+
+<!-- 12 -->
+<h2 id="security">12. Security &amp; privacy</h2>
+<div class="en">
+  <ul>
+    <li>The app has no server and no tracking. Data stays in your browser and (if turned on) your private GitHub repo.</li>
+    <li>The token is stored only in the browser of that device. Use a <b>fine-grained</b> token limited to the data repo with only <b>Contents</b> permission, and set an expiry.</li>
+    <li>Lost a phone? Delete the token at GitHub → Settings → Developer settings → Fine-grained tokens. Create a new one for your other devices.</li>
+    <li>The PIN only hides the app on that device; it is not encryption.</li>
+    <li>Never paste the token in chats or emails.</li>
+  </ul>
+</div>
+<div class="hi">
+  <ul>
+    <li>App ka koi server nahi, koi tracking nahi. Data aapke browser mein aur (ON ho to) aapke private GitHub repo mein rehta hai.</li>
+    <li>Token sirf us device ke browser mein save hota hai. <b>Fine-grained</b> token use karo jo sirf data repo aur sirf <b>Contents</b> permission tak limited ho, aur expiry set karo.</li>
+    <li>Phone kho gaya? GitHub → Settings → Developer settings → Fine-grained tokens mein jaakar token delete karo. Baaki devices ke liye naya token banao.</li>
+    <li>PIN sirf us device par app ko chhupata hai; ye encryption nahi hai.</li>
+    <li>Token kabhi chat ya email mein paste mat karo.</li>
+  </ul>
+</div>
+
+<!-- 13 -->
+<h2 id="trouble">13. Troubleshooting</h2>
+<table>
+  <tr><th class="en">Problem</th><th class="hi">Problem</th><th class="en">Fix</th><th class="hi">Solution</th></tr>
+  <tr><td class="en">Pages link shows 404</td><td class="hi">Pages link par 404</td><td class="en">Wait 2–5 minutes after Save. Check Settings → Pages shows branch <code>main</code> / root. The repo must contain <code>index.html</code> at the top.</td><td class="hi">Save ke baad 2–5 minute ruko. Settings → Pages mein branch <code>main</code> / root check karo. Repo ke top par <code>index.html</code> hona chahiye.</td></tr>
+  <tr><td class="en">Sync: "Token is wrong or expired"</td><td class="hi">Sync: "Token is wrong or expired"</td><td class="en">Create a new token (section 5) and paste it again.</td><td class="hi">Naya token banao (section 5) aur dobara paste karo.</td></tr>
+  <tr><td class="en">Sync: "not found" (404)</td><td class="hi">Sync: "not found" (404)</td><td class="en">Check spelling of owner and repo, the branch exists, and the token was given access to this repo.</td><td class="hi">Owner aur repo ki spelling, branch hai ya nahi, aur token ko is repo ka access diya hai ya nahi, check karo.</td></tr>
+  <tr><td class="en">Sync: no permission (403)</td><td class="hi">Sync: permission nahi (403)</td><td class="en">Edit the token → Contents → Read and write.</td><td class="hi">Token edit karo → Contents → Read and write.</td></tr>
+  <tr><td class="en">Forgot PIN</td><td class="hi">PIN bhool gaye</td><td class="en">Clear this site's data in browser settings (Site settings → Clear data). If sync was on, set it up again and your data comes back; otherwise restore a backup.</td><td class="hi">Browser settings mein is site ka data clear karo (Site settings → Clear data). Sync ON tha to dobara setup karo, data wapas aa jaayega; warna backup restore karo.</td></tr>
+  <tr><td class="en">Old version after an update</td><td class="hi">Update ke baad purana version</td><td class="en">Close and reopen the app while online (it loads fresh files when online).</td><td class="hi">Online rehte hue app band karke dobara kholo (online hone par naye files load hote hain).</td></tr>
+  <tr><td class="en">iPhone data disappeared</td><td class="hi">iPhone par data gayab</td><td class="en">Safari may clear data of sites not used for weeks. Install to Home Screen and turn on sync or take backups.</td><td class="hi">Safari kuch hafte use na hone par site data clear kar sakta hai. Home Screen par install karo aur sync ON karo ya backup lo.</td></tr>
+</table>
+
+<!-- 14 -->
+<h2 id="dev">14. Making changes (developers)</h2>
+<div class="en">
+  <ul>
+    <li>Read <code>CODEMAP.md</code> first; it says which file does what, so you open only what you need.</li>
+    <li>No build step: plain HTML, CSS and JavaScript. Edit, commit, push — GitHub Pages updates in a minute.</li>
+    <li>On each release, change <code>APP_VERSION</code> in <code>js/config.js</code> (this also refreshes the offline cache) and rename the guide file to the new version.</li>
+    <li>Default values live only in <code>js/config.js</code>.</li>
+  </ul>
+</div>
+<div class="hi">
+  <ul>
+    <li>Pehle <code>CODEMAP.md</code> padho; usme likha hai kaunsi file kya karti hai, taaki sirf zaroori file kholo.</li>
+    <li>Koi build step nahi: plain HTML, CSS aur JavaScript. Edit, commit, push — GitHub Pages ek minute mein update ho jaata hai.</li>
+    <li>Har release par <code>js/config.js</code> mein <code>APP_VERSION</code> badlo (isse offline cache bhi refresh hota hai) aur guide file ka naam naye version par karo.</li>
+    <li>Default values sirf <code>js/config.js</code> mein hain.</li>
+  </ul>
+</div>
+<p class="muted" style="margin-top:3em">Daily Routine · Guide v1.0</p>
+</main>
+
+<script>
+  (function () {
+    const set = (l) => {
+      document.body.classList.toggle('hi', l === 'hi');
+      document.documentElement.lang = l === 'hi' ? 'hi-Latn' : 'en';
+      document.querySelectorAll('.lang button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === l)));
+      try { localStorage.setItem('guide-lang', l); } catch (e) {}
+    };
+    let saved = 'en'; try { saved = localStorage.getItem('guide-lang') || 'en'; } catch (e) {}
+    set(saved);
+    document.querySelectorAll('.lang button').forEach((b) => b.addEventListener('click', () => set(b.dataset.lang)));
+    const btn = document.querySelector('.menu-btn');
+    btn.addEventListener('click', () => { const o = document.body.classList.toggle('menu-open'); btn.setAttribute('aria-expanded', String(o)); });
+    document.querySelectorAll('nav a').forEach((a) => a.addEventListener('click', () => { document.body.classList.remove('menu-open'); btn.setAttribute('aria-expanded', 'false'); }));
+  })();
+</script>
+</body>
+</html>

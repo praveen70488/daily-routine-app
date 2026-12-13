@@ -1,0 +1,114 @@
+/* config.js — app constants and DEFAULT values.
+   Everything here is only a starting point: the user changes it all in Settings.
+   This file is also loaded by sw.js, so it must not touch window or document. */
+(function (root) {
+  const DR = (root.DR = root.DR || {});
+
+  DR.CONFIG = {
+    APP_VERSION: '1.0',
+    SCHEMA_VERSION: 1,
+    STORAGE_KEY: 'dr.data.v1',        // synced data: settings, routine, logs
+    LOCAL_KEY: 'dr.local.v1',          // device-only: sync config, token, PIN hash
+    THEME_KEY: 'color-scheme',         // device-only theme override (light | dark)
+    CACHE_PREFIX: 'daily-routine-',    // service worker cache name prefix
+    GITHUB_API: 'https://api.github.com',
+    SYNC_DEBOUNCE_MS: 3000,
+    MAX_IMPORT_BYTES: 5 * 1024 * 1024,
+  };
+  DR.CONFIG.GUIDE_URL = 'docs/Guide-v' + DR.CONFIG.APP_VERSION + '.html';
+
+  // Device-only defaults (never uploaded to GitHub).
+  DR.LOCAL_DEFAULTS = {
+    sync: {
+      enabled: false,
+      owner: '',
+      repo: '',
+      branch: 'main',
+      path: 'routine-data.json',
+      token: '',
+      autoSync: true,
+      lastSync: 0,
+      lastError: '',
+    },
+    pinHash: '',
+    pinSalt: '',
+  };
+
+  // Synced settings defaults.
+  DR.DEFAULT_SETTINGS = {
+    title: 'Daily Routine',
+    motto: 'Discipline + Consistency = Transformation',
+    startDate: '',          // set to the first day the app is used
+    weekStart: 1,           // 0 = Sunday, 1 = Monday
+    dayStartHour: 0,        // a "day" begins at this hour (0-6) for late sleepers
+    goalPercent: 80,        // a day counts toward the streak at or above this %
+    accent: '#2370cd',
+    fontScale: 100,         // percent
+    reminderMinutes: 5,     // calendar (.ics) alarm, minutes before
+    autoLockMinutes: 5,     // PIN lock after the app is hidden this long (0 = every time)
+    highlightCurrent: true, // highlight the section whose time is now
+    updatedAt: 0,
+  };
+
+  // Default routine, taken from the user's DAILY ROUTINE sheet (Feb-26).
+  // type: 'check' (tick) or 'count' (number with target). freq: 'daily' | 'weekly' | 'days'.
+  const I = (id, text, time, extra) =>
+    Object.assign({ id, text, time: time || '', type: 'check', target: 1, unit: '', step: 1,
+      freq: 'daily', days: [], active: true, since: '' }, extra || {});
+
+  DR.DEFAULT_ROUTINE = {
+    updatedAt: 0,
+    sections: [
+      { id: 's-morning', name: 'Morning Routine', time: '04:00', icon: '🌅', items: [
+        I('i-wake', 'Wake up (apply aloe vera gel on face)', '04:00'),
+        I('i-mandir', 'Mandir', '04:30'),
+        I('i-water-lemon', '2 glasses warm water with lemon + honey', '05:00'),
+      ] },
+      { id: 's-exercise', name: 'Exercise', time: '05:15', icon: '💪', items: [
+        I('i-yoga', '1 hr yoga & breathing'),
+        I('i-cardio', '20 mins cardio (running, skipping, HIIT)'),
+        I('i-strength', '30 mins strength training (push-ups / squats / planks / dumbbells)'),
+      ] },
+      { id: 's-breakfast', name: 'Breakfast + Newspaper', time: '07:30', icon: '🍳', items: [
+        I('i-eggs', '4–5 eggs / paneer'),
+        I('i-roti', '1 roti / oats / daliya / poha + fruits'),
+        I('i-nuts', '5 almonds + 2 walnuts + 1 tsp chia seeds'),
+        I('i-milk-am', '1 glass warm turmeric milk'),
+        I('i-news', 'Newspaper'),
+      ] },
+      { id: 's-work', name: 'Start Work', time: '08:00', icon: '💼', items: [
+        I('i-work', 'Start work', '08:00'),
+      ] },
+      { id: 's-snack', name: 'Snack', time: '10:00', icon: '🍊', items: [
+        I('i-fruit', '1 seasonal fruit'),
+        I('i-tea', 'Green tea / lemon water'),
+      ] },
+      { id: 's-lunch', name: 'Lunch', time: '13:00', icon: '🍛', items: [
+        I('i-rotis', '2 rotis (multigrain / brown)'),
+        I('i-dal', '1 bowl dal + 1 sabzi (green leafy preferred)'),
+        I('i-salad', 'Salad (carrot, cucumber, beetroot, tomato, lemon)'),
+        I('i-curd', '1 bowl curd (good skin bacteria, protein)'),
+      ] },
+      { id: 's-evening', name: 'Evening Snack', time: '16:00', icon: '🥥', items: [
+        I('i-chana', 'Roasted chana / makhana / sprouts'),
+        I('i-coconut', 'Coconut water (hydrates skin, natural glow)'),
+      ] },
+      { id: 's-dinner', name: 'Dinner', time: '19:30', icon: '🥗', items: [
+        I('i-dinner', 'Light dinner: 1 bowl soup + salad + boiled sabzi / grilled paneer / chicken / fish (if non-veg)'),
+        I('i-norice', 'Avoid rice at night'),
+      ] },
+      { id: 's-night', name: 'Night Routine', time: '', icon: '🌙', items: [
+        I('i-facepack', 'Face pack + hair oiling'),
+        I('i-milk-pm', 'Warm milk with turmeric (before bed)', '21:30'),
+        I('i-reading', 'Reading books', '22:00'),
+        I('i-sleep', 'Sleep', '23:00'),
+      ] },
+      { id: 's-rules', name: 'Lifestyle Rules (Glow + Strength)', time: '', icon: '✅', items: [
+        I('i-nojunk', 'No sugar / no junk food / no outside food'),
+        I('i-water', 'Drink 3-4 litres water daily (clear skin)', '', { type: 'count', target: 3, unit: 'L', step: 0.5 }),
+        I('i-sun', '10 mins daily sunlight (Vitamin D > skin + muscles)'),
+        I('i-weekly-face', 'Weekly face care: multani mitti + rose water face pack', '', { freq: 'weekly' }),
+      ] },
+    ],
+  };
+})(typeof self !== 'undefined' ? self : this);

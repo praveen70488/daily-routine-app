@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark'; } catch (e) {}</script>
+  <title>Daily Routine</title>
+  <meta name="description" content="Daily routine tracker">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#2370cd">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Routine">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <a class="skip" href="#view">Skip to content</a>
+
+  <header class="topbar">
+    <div class="brand">
+      <img src="icons/icon.svg" alt="" width="32" height="32">
+      <div>
+        <h1 id="app-title">Daily Routine</h1>
+        <p id="app-motto" class="muted"></p>
+      </div>
+    </div>
+    <span class="sync-dot" title="Syncing…" aria-hidden="true"></span>
+  </header>
+
+  <nav class="nav" aria-label="Main">
+    <a href="#today" data-route="today"><span aria-hidden="true">☑</span><span>Today</span></a>
+    <a href="#month" data-route="month"><span aria-hidden="true">▦</span><span>Month</span></a>
+    <a href="#stats" data-route="stats"><span aria-hidden="true">📈</span><span>Stats</span></a>
+    <a href="#settings" data-route="settings"><span aria-hidden="true">⚙</span><span>Settings</span></a>
+  </nav>
+
+  <main id="view" tabindex="-1"></main>
+
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+
+  <!-- Lock screen (PIN) -->
+  <div id="lock" class="lock" hidden>
+    <form id="lock-form" class="card lock-card">
+      <img src="icons/icon.svg" alt="" width="56" height="56">
+      <h2>Enter PIN</h2>
+      <input id="lock-pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="8" aria-label="PIN" required>
+      <p id="lock-err" class="warn-text" aria-live="assertive"></p>
+      <button class="btn" type="submit">Unlock</button>
+    </form>
+  </div>
+
+  <!-- Shared dialogs -->
+  <dialog id="dlg-confirm" aria-labelledby="dlg-confirm-title" closedby="any">
+    <h1 id="dlg-confirm-title">Are you sure?</h1>
+    <p id="dlg-confirm-msg"></p>
+    <form method="dialog" class="btn-row end">
+      <button class="btn ghost" value="cancel" autofocus>Cancel</button>
+      <button class="btn danger-solid" value="ok" id="dlg-confirm-ok">OK</button>
+    </form>
+  </dialog>
+  <dialog id="dlg-number" aria-labelledby="dlg-number-title" closedby="any">
+    <h1 id="dlg-number-title">Enter value</h1>
+    <form method="dialog">
+      <label class="field"><span id="dlg-number-unit"></span>
+        <input id="dlg-number-input" type="number" min="0" inputmode="decimal" autofocus></label>
+      <div class="btn-row end">
+        <button class="btn ghost" type="button" onclick="this.closest('dialog').close()">Cancel</button>
+        <button class="btn" value="ok">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <noscript><p class="card">Please turn on JavaScript to use this app.</p></noscript>
+
+  <script src="js/config.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/sync.js"></script>
+  <script src="js/lock.js"></script>
+  <script src="js/views/today.js"></script>
+  <script src="js/views/month.js"></script>
+  <script src="js/views/stats.js"></script>
+  <script src="js/views/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
