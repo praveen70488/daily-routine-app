@@ -63,6 +63,7 @@
       field('Greeting on Today', h('select', { onchange: (e) => DR.store.setSetting('greetStyle', e.target.value) },
         [['compact', 'One line (small)'], ['full', 'Full card'], ['off', 'Off — Buddy says it']].map(([v, t]) => h('option', { value: v, selected: (S.greetStyle || 'compact') === v }, t)))),
       h('label.check', null, settingInput('runTracker', { type: 'checkbox' }), ' Show the Running card on Today (GPS run + add km)'), // v2.2
+      field('Step length (cm)', settingInput('strideCm', { type: 'number', min: 30, max: 200 }, num(30, 200)), 'Used only to estimate steps when the phone has no motion sensor. Running ≈ 100, walking ≈ 70.'), // v2.5
       field('Celebrate every (%)', h('select', { onchange: (e) => DR.store.setSetting('celebrateStep', Number(e.target.value)) },
         [[10, 'Every 10%'], [20, 'Every 20%'], [25, 'Every 25%'], [50, 'Every 50%'], [0, 'Only at 100%']].map(([v, t]) => h('option', { value: v, selected: Number(S.celebrateStep) === v }, t))),
         'After 100%, every extra tick (more water, a weekly task) also celebrates.'),
@@ -77,7 +78,8 @@
     const S = DR.store.S(), p = Object.assign({ name: '', goal: '', birthday: '' }, S.profile);
     const save = () => quiet(() => DR.store.setSetting('profile', Object.assign({}, p)));
     const inp = (key, attrs, check) => { const el = h('input', Object.assign({ value: p[key] || '' }, attrs));
-      el.addEventListener('change', () => { const v = el.value.trim(); if (check && !check(v)) { el.value = p[key]; DR.toast('Name cannot be empty 🙂', 'warn'); return; } p[key] = v; save(); });
+      // v2.4: el.addEventListener('change', () => { const v = el.value.trim(); if (check && !check(v)) { el.value = p[key]; DR.toast('Name cannot be empty 🙂', 'warn'); return; } p[key] = v; save(); });
+      el.addEventListener('change', () => { const v = el.value.trim(); if (check && !check(v)) { el.value = p[key]; DR.toast(DR.coach.t('say.nameEmpty'), 'warn'); return; } p[key] = v; save(); });
       if (!attrs.type) el.addEventListener('input', DR.debounce(() => { if (!check || check(el.value.trim())) el.dispatchEvent(new Event('change')); }, DR.CONFIG.INPUT_SAVE_MS));
       return el; };
     return group('profile', `Profile — ${DR.coach.name() || 'you'} 🙂`,
@@ -114,8 +116,10 @@
       field('Or pick any colour' + custom, settingInput('accent', { type: 'color' }), 'Very dark or very light colours make buttons hard to read — the ready-made ones above are safe.'),
       field('Text size %', settingInput('fontScale', { type: 'number', min: 80, max: 140, step: 5 }, num(80, 140))),
       h('div.btn-row', null,
-        h('button.btn.small.ghost', { type: 'button', disabled: S.accent.toLowerCase() === D.accent, onclick: () => { setAccent(D.accent); DR.toast('Colour reset', 'ok'); } }, 'Reset colour'),
-        h('button.btn.small.ghost', { type: 'button', disabled: Number(S.fontScale) === D.fontScale, onclick: () => { DR.store.setSetting('fontScale', D.fontScale); DR.app.applyLook(); DR.toast('Text size reset', 'ok'); } }, 'Reset text size')));
+        // v2.4: h('button.btn.small.ghost', { type: 'button', disabled: S.accent.toLowerCase() === D.accent, onclick: () => { setAccent(D.accent); DR.toast('Colour reset', 'ok'); } }, 'Reset colour'),
+        h('button.btn.small.ghost', { type: 'button', disabled: S.accent.toLowerCase() === D.accent, onclick: () => { setAccent(D.accent); DR.toast(DR.coach.t('say.colourReset'), 'ok'); } }, 'Reset colour'),
+        // v2.4: h('button.btn.small.ghost', { type: 'button', disabled: Number(S.fontScale) === D.fontScale, onclick: () => { DR.store.setSetting('fontScale', D.fontScale); DR.app.applyLook(); DR.toast('Text size reset', 'ok'); } }, 'Reset text size')));
+        h('button.btn.small.ghost', { type: 'button', disabled: Number(S.fontScale) === D.fontScale, onclick: () => { DR.store.setSetting('fontScale', D.fontScale); DR.app.applyLook(); DR.toast(DR.coach.t('say.textReset'), 'ok'); } }, 'Reset text size')));
   }
 
   // ---------- Routine editor ----------
@@ -185,7 +189,8 @@
       h('button.btn.small.ghost', { type: 'button', onclick: () => {
         const c = DR.clone(s); c.id = DR.uid('s'); c.name = s.name + ' (copy)';
         c.items.forEach((x) => { x.id = DR.uid('i'); x.since = DR.store.today(); });
-        secs.splice(i + 1, 0, c); open.add(c.id); DR.store.routineChanged(); DR.toast('Section copied — pick its days above', 'ok'); } }, 'Duplicate section'),
+        // v2.4: secs.splice(i + 1, 0, c); open.add(c.id); DR.store.routineChanged(); DR.toast('Section copied — pick its days above', 'ok'); } }, 'Duplicate section'),
+        secs.splice(i + 1, 0, c); open.add(c.id); DR.store.routineChanged(); DR.toast(DR.coach.t('say.sectionCopied'), 'ok'); } }, 'Duplicate section'),
       h('ol.item-list', null, s.items.map((it, j) => itemEditor(s, it, j))),
       h('button.btn.small', { type: 'button', onclick: () => {
         s.items.push({ id: DR.uid('i'), text: 'New item', time: '', type: 'check', target: 1, unit: '', step: 1, freq: 'daily', days: [], active: true, since: DR.store.today() });
@@ -264,8 +269,10 @@
       field('Alert minutes before', settingInput('reminderMinutes', { type: 'number', min: 0, max: 120 }, num(0, 120))),
       h('button.btn', { type: 'button', onclick: () => {
         const r = buildICS();
-        if (!r.count) return DR.toast('Add times to sections or items first.', 'warn');
-        DR.download('daily-routine-reminders.ics', r.text, 'text/calendar'); DR.toast(`${r.count} reminders created`, 'ok');
+        // v2.4: if (!r.count) return DR.toast('Add times to sections or items first.', 'warn');
+        if (!r.count) return DR.toast(DR.coach.t('say.noTimes'), 'warn');
+        // v2.4: DR.download('daily-routine-reminders.ics', r.text, 'text/calendar'); DR.toast(`${r.count} reminders created`, 'ok');
+        DR.download('daily-routine-reminders.ics', r.text, 'text/calendar'); DR.toast(DR.coach.t('say.remindersMade', { n: r.count }), 'ok');
       } }, 'Download calendar reminders (.ics)'),
       h('h3.sub', null, '2. App notifications (optional)'),
       h('p.muted', null, 'Shown only while the app is open or still running in the background. Phones stop web apps soon after you leave them, so these can be missed — keep calendar reminders on for anything important. Only items not yet ticked are reminded.'),
@@ -273,7 +280,8 @@
         next ? h('span.muted', null, ` · next at ${DR.fmtTime(next.at)}: ${next.title}`) : null),
       h('div.btn-row', null,
         on ? h('button.btn.ghost', { type: 'button', onclick: () => { N.disable(); DR.app.render(); } }, 'Turn off')
-           : h('button.btn', { type: 'button', onclick: async () => { try { await N.enable(); DR.toast('Notifications on', 'ok'); } catch (e) { DR.toast(e.message, 'err'); } DR.app.render(); } }, 'Turn on notifications'),
+           // v2.4: : h('button.btn', { type: 'button', onclick: async () => { try { await N.enable(); DR.toast('Notifications on', 'ok'); } catch (e) { DR.toast(e.message, 'err'); } DR.app.render(); } }, 'Turn on notifications'),
+           : h('button.btn', { type: 'button', onclick: async () => { try { await N.enable(); DR.toast(DR.coach.t('say.notifOn'), 'ok'); } catch (e) { DR.toast(e.message, 'err'); } DR.app.render(); } }, 'Turn on notifications'),
         on ? h('button.btn.ghost', { type: 'button', onclick: () => N.test().catch((e) => DR.toast(e.message, 'err')) }, 'Send test') : null));
   }
   /* v1.3 Reminders:
@@ -283,8 +291,10 @@
       field('Alert minutes before', settingInput('reminderMinutes', { type: 'number', min: 0, max: 120 }, num(0, 120))),
       h('button.btn', { type: 'button', onclick: () => {
         const r = buildICS();
-        if (!r.count) return DR.toast('Add times to sections or items first.', 'warn');
-        DR.download('daily-routine-reminders.ics', r.text, 'text/calendar'); DR.toast(`${r.count} reminders created`, 'ok');
+        // v2.4: if (!r.count) return DR.toast('Add times to sections or items first.', 'warn');
+        if (!r.count) return DR.toast(DR.coach.t('say.noTimes'), 'warn');
+        // v2.4: DR.download('daily-routine-reminders.ics', r.text, 'text/calendar'); DR.toast(`${r.count} reminders created`, 'ok');
+        DR.download('daily-routine-reminders.ics', r.text, 'text/calendar'); DR.toast(DR.coach.t('say.remindersMade', { n: r.count }), 'ok');
       } }, 'Download calendar reminders (.ics)'));
   }
   */
@@ -318,8 +328,10 @@
       field(on ? 'New PIN' : 'Set PIN', pin),
       h('div.btn-row', null,
         h('button.btn', { type: 'button', onclick: async () => {
-          if (!/^\d{4,8}$/.test(pin.value)) return DR.toast('PIN must be 4–8 digits.', 'warn');
-          await DR.lock.setPin(pin.value); DR.toast('PIN saved', 'ok'); DR.app.render(); } }, on ? 'Change PIN' : 'Turn on PIN'),
+          // v2.4: if (!/^\d{4,8}$/.test(pin.value)) return DR.toast('PIN must be 4–8 digits.', 'warn');
+          if (!/^\d{4,8}$/.test(pin.value)) return DR.toast(DR.coach.t('say.pinBad'), 'warn');
+          // v2.4: await DR.lock.setPin(pin.value); DR.toast('PIN saved', 'ok'); DR.app.render(); } }, on ? 'Change PIN' : 'Turn on PIN'),
+          await DR.lock.setPin(pin.value); DR.toast(DR.coach.t('say.pinSaved'), 'ok'); DR.app.render(); } }, on ? 'Change PIN' : 'Turn on PIN'),
         on ? h('button.btn.ghost', { type: 'button', onclick: async () => {
           if (await DR.confirmDialog('Turn off PIN?', 'Anyone with this device can open the app.', 'Turn off')) { await DR.lock.setPin(''); DR.app.render(); } } }, 'Turn off PIN') : null,
         on ? h('button.btn.ghost', { type: 'button', onclick: () => DR.lock.lock() }, 'Lock now') : null),
@@ -373,12 +385,16 @@
     // const file = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: async (e) => {  (v1.5)
     const file = h('input', { type: 'file', accept: 'application/json,.json,text/plain,.txt', hidden: true, onchange: async (e) => {
       const f = e.target.files[0]; e.target.value = ''; if (!f) return;
-      if (f.size > DR.CONFIG.MAX_IMPORT_BYTES) return DR.toast('File too large.', 'err');
+      // v2.4: if (f.size > DR.CONFIG.MAX_IMPORT_BYTES) return DR.toast('File too large.', 'err');
+      if (f.size > DR.CONFIG.MAX_IMPORT_BYTES) return DR.toast(DR.coach.t('say.fileBig'), 'err');
       if (!(await DR.confirmDialog('Restore backup?', 'This replaces the routine, settings and ticks on this device with the backup.', 'Restore'))) return;
-      try { DR.store.importJSON(await f.text()); DR.app.applyLook(); DR.app.applyTitle(); DR.toast('Backup restored', 'ok'); } catch (err) { DR.toast('Import failed: ' + err.message, 'err'); }
+      // v2.4: try { DR.store.importJSON(await f.text()); DR.app.applyLook(); DR.app.applyTitle(); DR.toast('Backup restored', 'ok'); } catch (err) { DR.toast('Import failed: ' + err.message, 'err'); }
+      // v2.4: try { DR.store.importJSON(await f.text()); DR.app.applyLook(); DR.app.applyTitle(); DR.toast(DR.coach.t('say.restored'), 'ok'); } catch (err) { DR.toast('Import failed: ' + err.message, 'err'); }
+      try { DR.store.importJSON(await f.text()); DR.app.applyLook(); DR.app.applyTitle(); DR.toast(DR.coach.t('say.restored'), 'ok'); } catch (err) { DR.toast(DR.coach.t('say.importFail', { err: err.message }), 'err'); }
     } });
     const danger = (label, title, msg, fn) => h('button.btn.ghost.danger', { type: 'button', onclick: async () => {
-      if (await DR.confirmDialog(title, msg, label)) { fn(); DR.app.applyLook(); DR.app.applyTitle(); DR.toast('Done', 'ok'); } } }, label);
+      // v2.4: if (await DR.confirmDialog(title, msg, label)) { fn(); DR.app.applyLook(); DR.app.applyTitle(); DR.toast('Done', 'ok'); } } }, label);
+      if (await DR.confirmDialog(title, msg, label)) { fn(); DR.app.applyLook(); DR.app.applyTitle(); DR.toast(DR.coach.t('say.done'), 'ok'); } } }, label);
     return group('data', 'Backup & reset',
       // v1.6: share to Drive/WhatsApp/Files, last backup time and a reminder
       h('p.muted', null, `Ticks are saved on this device only (plus GitHub, if sync is on). Clearing browser data or uninstalling removes them, so keep a backup. Last backup on this device: ${DR.app.lastBackupText()}.`),

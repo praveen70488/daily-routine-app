@@ -44,7 +44,8 @@
   function setDemo(on) {
     DR.store.setDemo(on);
     applyDemo(); applyLook(); applyTitle();
-    DR.toast(on ? 'Demo started — sample data' : 'Demo closed — your data is back', 'ok');
+    // v2.4: DR.toast(on ? 'Demo started — sample data' : 'Demo closed — your data is back', 'ok');
+    DR.toast(DR.coach.t(on ? 'say.demoOn' : 'say.demoOff'), 'ok');
     if (on && route() === 'settings') location.hash = '#stats';
   }
   function applyDemo() { DR.$('#demo-bar').hidden = !DR.store.demo; document.body.classList.toggle('demo', DR.store.demo); }
@@ -131,7 +132,8 @@
     checkCelebrate(k, before, up); // v2.0: every step %, 100%, and every extra tick after 100%
     if (S.haptics && navigator.vibrate) { try { navigator.vibrate(DR.CONFIG.HAPTIC_MS); } catch (e) { /* not allowed: ignore */ } }
     if (!S.undoToast) return;
-    const msg = it.type === 'count' ? `${it.text}: ${v || 0} ${it.unit || ''}` : (v ? '✓ ' : 'Unticked: ') + it.text;
+    // v2.4: const msg = it.type === 'count' ? `${it.text}: ${v || 0} ${it.unit || ''}` : (v ? '✓ ' : 'Unticked: ') + it.text;
+    const msg = it.type === 'count' ? DR.coach.t('say.count', { item: it.text, v: v || 0, unit: it.unit || '' }) : DR.coach.t(v ? 'say.tick' : 'say.untick', { item: it.text });
     DR.toast(msg, null, { label: 'Undo', ms: DR.CONFIG.UNDO_MS, fn: () => st.setVal(k, it.id, prev) });
   }
 
@@ -148,7 +150,8 @@
   function downloadBackup() {
     const st = DR.store;
     DR.download(`daily-routine-backup-${st.today()}.json`, st.exportJSON(), 'application/json');
-    markBackup(); DR.toast('Backup file saved (Downloads)', 'ok'); DR.app.render();
+    // v2.4: markBackup(); DR.toast('Backup file saved (Downloads)', 'ok'); DR.app.render();
+    markBackup(); DR.toast(DR.coach.t('say.backupSaved'), 'ok'); DR.app.render();
   }
   // Share sheet → Google Drive, WhatsApp, Files, email… Android only shares .txt-type files, so the copy is named .txt
   // (Restore accepts .json and .txt). Falls back to a download where sharing files is not supported.
@@ -157,7 +160,8 @@
     if (!(navigator.canShare && navigator.canShare({ files: [f] }))) return downloadBackup();
     try { await navigator.share({ files: [f], title: 'Daily Routine backup' }); }
     catch (e) { if (e.name === 'AbortError') return; return downloadBackup(); }
-    markBackup(); DR.toast('Backup shared', 'ok'); DR.app.render();
+    // v2.4: markBackup(); DR.toast('Backup shared', 'ok'); DR.app.render();
+    markBackup(); DR.toast(DR.coach.t('say.backupShared'), 'ok'); DR.app.render();
   }
   function snoozeBackup() { const st = DR.store; st.local.backup.snoozeUntil = Date.now() + DR.CONFIG.BACKUP_SNOOZE_MS; st.persistLocal(); DR.app.render(); }
   const lastBackupText = () => { const t = DR.store.local.backup.last; return t ? new Date(t).toLocaleString() : 'never'; };
@@ -268,7 +272,8 @@
       const it = st.findItem(id); if (!it) continue;
       if (!st.isDone(k, it)) { st.setVal(k, id, it.type === 'count' ? Number(it.target) || 1 : true); done.push(it.text); }
     }
-    if (done.length) DR.toast('✓ Marked done: ' + done.join(', '), 'ok');
+    // v2.4: if (done.length) DR.toast('✓ Marked done: ' + done.join(', '), 'ok');
+    if (done.length) DR.toast(DR.coach.t('say.markedDone', { items: done.join(", ") }), 'ok');
     checkCelebrate(k, before, done.length > 0); // v2.0
   }
   function doneFromUrl() { // ./?done=id1,id2&day=YYYY-MM-DD#today (opened by the notification button)
@@ -371,7 +376,8 @@
       try { await navigator.share({ files: [f], title: S.title }); return; } catch (e) { if (e.name === 'AbortError') return; }
     }
     const url = URL.createObjectURL(blob); const a = DR.h('a', { href: url, download: f.name }); document.body.append(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 2000); DR.toast('Picture saved (Downloads)', 'ok');
+    // v2.4: setTimeout(() => URL.revokeObjectURL(url), 2000); DR.toast('Picture saved (Downloads)', 'ok');
+    setTimeout(() => URL.revokeObjectURL(url), 2000); DR.toast(DR.coach.t('say.pictureSaved'), 'ok');
   }
 
   // ---------- v1.4: online / offline chip ----------
@@ -394,7 +400,8 @@
       if (Date.now() - lastBack < DR.CONFIG.BACK_EXIT_MS) { history.back(); return; }
       lastBack = Date.now();
       history.pushState({ dr: 'app' }, '');
-      DR.toast('Press Back again to close the app');
+      // v2.4: DR.toast('Press Back again to close the app');
+      DR.toast(DR.coach.t('say.backAgain'));
     });
   }
 

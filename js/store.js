@@ -43,7 +43,8 @@
   let lastSaved = 0, saveError = '';
   function persist() {
     try { localStorage.setItem(dataKey(), JSON.stringify(data)); lastSaved = Date.now(); saveError = ''; }
-    catch (e) { saveError = e.message; console.error(e); if (DR.toast) DR.toast('Could not save on this device: ' + e.message + '. Download a backup now.', 'err'); }
+    // v2.4: catch (e) { saveError = e.message; console.error(e); if (DR.toast) DR.toast('Could not save on this device: ' + e.message + '. Download a backup now.', 'err'); }
+    catch (e) { saveError = e.message; console.error(e); if (DR.toast) DR.toast(DR.coach ? DR.coach.t('say.saveFail', { err: e.message }) : 'Could not save: ' + e.message, 'err'); }
   }
   // Ask the browser not to clear this app's data when space is low (best effort).
   function requestPersist() { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); }

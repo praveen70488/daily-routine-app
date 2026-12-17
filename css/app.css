@@ -587,6 +587,14 @@ h3.sub { font-size: .9rem; margin-top: 4px; }
 body.locked .bot, body.locked .bot-bubble { display: none; }
 body:has(> .bot) .greet-line { padding-inline-end: 84px; } /* keep the line clear of Buddy in its home corner */
 
+/* ================= v2.5: run screen — steps tile, cheering line ================= */
+.run-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.run-row span { font-size: clamp(1.1rem, 5vw, 1.6rem); }
+.run-msg { margin: 8px 0; padding: 10px 12px; border-radius: 14px; background: var(--accent-soft); color: var(--accent-ink); font-weight: 700; text-align: center; }
+.run-msg.warn { background: color-mix(in srgb, #f5a524 22%, var(--surface)); color: var(--text); }
+.run-msg.show { animation: pop .3s ease both; }
+.run-msg[hidden] { display: none; }
+
 @media (forced-colors: active) {
   .cell.done, .b1, .b2, .b3, .b4, .bar-fill { forced-color-adjust: none; }
 }

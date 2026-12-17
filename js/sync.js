@@ -71,7 +71,8 @@
 
   // Pull, merge, push if needed. Safe to call any time; runs one at a time.
   async function syncNow(opts) {
-    if (!ready()) { if (opts && opts.manual) DR.toast('Sync is off or not set up (Settings → Sync).', 'warn'); return false; }
+    // v2.4: if (!ready()) { if (opts && opts.manual) DR.toast('Sync is off or not set up (Settings → Sync).', 'warn'); return false; }
+    if (!ready()) { if (opts && opts.manual) DR.toast(DR.coach.t('say.syncOff'), 'warn'); return false; }
     if (!navigator.onLine) { setStatus(new Error('Offline — will sync when back online.')); return false; }
     if (busy) { pending = true; return false; }
     busy = true; document.body.classList.add('syncing');
@@ -89,11 +90,13 @@
         } catch (e) { if (e.status === 409 && attempt === 0) continue; throw e; }
       }
       setStatus(null);
-      if (opts && opts.manual) DR.toast('Synced with GitHub ✓', 'ok');
+      // v2.4: if (opts && opts.manual) DR.toast('Synced with GitHub ✓', 'ok');
+      if (opts && opts.manual) DR.toast(DR.coach.t('say.synced'), 'ok');
       return true;
     } catch (e) {
       console.error(e); setStatus(e);
-      if (opts && opts.manual) DR.toast('Sync failed: ' + e.message, 'err');
+      // v2.4: if (opts && opts.manual) DR.toast('Sync failed: ' + e.message, 'err');
+      if (opts && opts.manual) DR.toast(DR.coach.t('say.syncFail', { err: e.message }), 'err');
       return false;
     } finally {
       busy = false; document.body.classList.remove('syncing');

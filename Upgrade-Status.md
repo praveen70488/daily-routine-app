@@ -94,3 +94,9 @@ The user approved all 9 suggestions plus putting back "Go to list". They are spl
 4. v2.6 **Endless variety**:
    - online content when online (cached for offline; no-repeat "shuffle bag"): quotes from a free no-key API (dummyjson.com/quotes, ~1,400, shown with author); optional GIFs via a Tenor/Giphy key the user enters in Settings
    - offline: much bigger Hinglish/English lists plus template-generated lines; thousands of emojis from Unicode ranges; procedurally generated petals and flowers (random shape, colour, size), so nothing repeats exactly
+
+
+## v2.5 — DONE (user request: metres until 1 km, steps, Back to run bug, friendly messages)
+- Run: metres → km at 1 km, km milestones, steps from motion sensor (estimate if none), Stop under 50 m cheers instead of discarding, Back to run fixed (phone Back closed the screen and the card still showed Start run).
+- All toasts now come from `coach.js` `say.*`, friendly and in Hinglish/English.
+- Still planned: animated splash + icon (next), endless online variety.

@@ -138,7 +138,8 @@
       return h('input', { type: 'number', step: 'any', min: 0, inputmode: 'decimal', value: cur[m.id] ?? '', placeholder: last ? String(last.v) : '', 'aria-label': `${m.name} (${m.unit})` }); });
     const form = h('form.body-form', { onsubmit: (e) => { e.preventDefault();
         list.forEach((m, i) => st.setMeasure(bodyDate, m.id, inputs[i].value === '' ? '' : Number(inputs[i].value)));
-        DR.toast('Measurements saved', 'ok'); } },
+        // v2.4: DR.toast('Measurements saved', 'ok'); } },
+        DR.toast(DR.coach.t('say.measures'), 'ok'); } },
       h('label.field', null, h('span', null, 'Date'), h('input', { type: 'date', value: bodyDate, max: st.today(), onchange: (e) => { bodyDate = e.target.value || st.today(); DR.app.render(); } })),
       h('div.body-inputs', null, list.map((m, i) => h('label.field', null, h('span', null, `${m.name} (${m.unit})`), inputs[i]))),
       h('button.btn', { type: 'submit' }, 'Save'));

@@ -18,7 +18,8 @@
     // APP_VERSION: '2.0',
     // APP_VERSION: '2.1',
     // APP_VERSION: '2.2',
-    APP_VERSION: '2.4',
+    APP_VERSION: '2.5',
+    // APP_VERSION: '2.4',
     // APP_VERSION: '2.3',
     APP_AUTHOR: 'Praveen Sharma',   // v2.4: shown in About, guide and metadata
     COPYRIGHT_YEAR: 2026,           // v2.4: first year; About shows 'first–current'
@@ -82,6 +83,10 @@
     RUN_GPS_TIMEOUT_MS: 20000,
     RUN_LIST_MAX: 10,                 // runs listed in Stats
     RUN_ITEM: { section: 'exercise', text: 'Running', target: 2, step: 0.5 }, // item created if missing (target in km)
+    RUN_KM_FROM_M: 1000,              // v2.5: below this the run shows metres, then km
+    RUN_STEP_THRESH: 1.6,             // v2.5: m/s² above the running average that counts as a footstep
+    RUN_STEP_MIN_MS: 240,             // v2.5: two steps can't be closer than this (max ~4 steps/s)
+    RUN_STEP_SMOOTH: 0.9,             // v2.5: how slowly the "gravity" average follows the sensor (0–1)
     // v2.3: Buddy bot (js/bot.js)
     BOT_W: 64, BOT_H: 90,             // size on screen (px)
     BOT_TYPE_MS: 22,                  // typing speed of the speech bubble
@@ -123,7 +128,8 @@
     botVoice: 'beep',       // v2.3: 'beep' | 'speak' (phone voice) | 'off'
     greetStyle: 'compact',  // v2.3: greeting on Today: 'off' | 'compact' (one line) | 'full' (card)
     runTracker: true,       // v2.2: Running card on Today
-    runItemId: '',          // v2.2: id of the Running number item    // v2.1: 'hinglish' or 'english' — language of greetings and motivation (coach.js)
+    runItemId: '',          // v2.2: id of the Running number item
+    strideCm: 100,          // v2.5: step length, used to estimate steps when the phone has no motion sensor    // v2.1: 'hinglish' or 'english' — language of greetings and motivation (coach.js)
     motto: 'Discipline + Consistency = Transformation',
     startDate: '',          // set to the first day the app is used
     weekStart: 1,           // 0 = Sunday, 1 = Monday
