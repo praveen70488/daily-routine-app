@@ -18,7 +18,8 @@
     // APP_VERSION: '2.0',
     // APP_VERSION: '2.1',
     // APP_VERSION: '2.2',
-    APP_VERSION: '2.8',
+    APP_VERSION: '2.9',
+    // APP_VERSION: '2.8',
     // APP_VERSION: '2.7',
     // APP_VERSION: '2.6',
     // APP_VERSION: '2.5',
@@ -109,6 +110,12 @@
     RUN_STEP_MAX_MS: 2000,            // v2.6: a longer gap ends the rhythm (standing still)
     RUN_STEP_START: 8,                // v2.6: steps in a regular rhythm before counting starts (then they are all added)
     RUN_STEP_RHYTHM: 0.45,            // v2.6: each step gap may differ from the average gap by at most ±45%
+    // v2.9: two step modes (Settings → General). Keys override the RUN_STEP_* values above.
+    RUN_STEP_MODES: {
+      // normal draft: UP_MS [60, 700], no MAX_MS — counted a fast 8 Hz shake and lone taps
+      normal: { RUN_STEP_THRESH: 1.2, RUN_STEP_START: 4, RUN_STEP_RHYTHM: 0.5, RUN_STEP_LPF: 0.35, RUN_STEP_UP_MS: [90, 700], RUN_STEP_MIN_MS: 250, RUN_STEP_MAX_MS: 1500, cap: false },
+      strict: { cap: true }, // = the RUN_STEP_* values above, plus the GPS cap (only while GPS is good)
+    },
     RUN_MIN_STRIDE_M: 0.35,           // v2.6: with GPS, steps can't exceed distance ÷ this (+ RUN_STEP_CAP_EXTRA)
     RUN_STEP_CAP_EXTRA: 40,
     // RUN_STEP_MIN_MS: 240,          // v2.5
@@ -127,6 +134,7 @@
     BOT_DRAG_PX: 6,                   // finger movement that counts as a drag, not a tap
     BOT_FIRST_MS: 900,                // first greeting after opening
     SPLASH_MS: 1700,                  // v2.7: welcome animation length on app open (tap skips it)
+    BOT_MINI_SCROLL: 140,             // v2.9: scrolled further than this → Buddy tucks into the edge (tap brings it back)
     BOT_BUBBLE_MIN_W: 170,            // v2.6: narrower space beside Buddy → the bubble goes above/below instead
     BOT_BUBBLE_MAX_W: 300,            // v2.6: widest a floating bubble gets
     TICK_MS: 60000,                   // how often the "Now" strip refreshes (only while the app is visible)
@@ -169,6 +177,7 @@
     runItemId: '',          // v2.2: id of the Running number item
     runAutoLock: false,     // v2.6: lock touch as soon as a GPS run starts
     runLockSound: true,     // v2.6: soft pop + vibration when the locked screen is touched
+    stepMode: 'normal',     // v2.9: 'normal' (counts easily) or 'strict' (stricter rhythm + GPS cap)
     strideCm: 100,          // v2.5: step length, used to estimate steps when the phone has no motion sensor    // v2.1: 'hinglish' or 'english' — language of greetings and motivation (coach.js)
     motto: 'Discipline + Consistency = Transformation',
     startDate: '',          // set to the first day the app is used

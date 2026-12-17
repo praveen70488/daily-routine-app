@@ -69,6 +69,9 @@
       field('Greeting on Today', h('select', { onchange: (e) => DR.store.setSetting('greetStyle', e.target.value) },
         [['compact', 'One line (small)'], ['full', 'Full card'], ['off', 'Off — Buddy says it']].map(([v, t]) => h('option', { value: v, selected: (S.greetStyle || 'compact') === v }, t)))),
       h('label.check', null, settingInput('runTracker', { type: 'checkbox' }), ' Show the Running card on Today (GPS run + add km)'), // v2.2
+      field('Step counting', h('select', { onchange: (e) => DR.store.setSetting('stepMode', e.target.value) },
+        [['normal', 'Normal — counts easily (recommended)'], ['strict', 'Strict — ignores more shaking']].map(([v, t]) => h('option', { value: v, selected: (S.stepMode || 'normal') === v }, t))),
+        'Normal starts after 4 steps in a rhythm. Strict waits for 8 and, with good GPS, never counts more steps than the distance allows.'), // v2.9
       field('Step length (cm)', settingInput('strideCm', { type: 'number', min: 30, max: 200 }, num(30, 200)), 'Used only to estimate steps when the phone has no motion sensor. Running ≈ 100, walking ≈ 70.'), // v2.5
       h('label.check', null, settingInput('runAutoLock', { type: 'checkbox' }), ' Lock touch automatically when a run starts 🔒'), // v2.6
       h('label.check', null, settingInput('runLockSound', { type: 'checkbox' }), ' Pop sound + vibration when the locked run screen is touched'), // v2.6

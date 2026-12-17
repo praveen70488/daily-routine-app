@@ -33,7 +33,13 @@
   // const stepsOf = (L) => (L.sensor ? L.steps || 0 : L.m / strideM()); // no sensor → estimate from distance  (v2.5)
   // v2.6: with GPS, steps can't be more than the distance allows (a shake while standing still is cut off)
   const stepCap = (m) => m / C().RUN_MIN_STRIDE_M + C().RUN_STEP_CAP_EXTRA;
-  const stepsOf = (L) => (L.sensor ? Math.min(L.steps || 0, stepCap(L.m)) : L.m / strideM());
+  // const stepsOf = (L) => (L.sensor ? Math.min(L.steps || 0, stepCap(L.m)) : L.m / strideM());  (v2.6: capped indoors too → stuck near 40)
+  // v2.9: settings for the chosen step mode; the GPS cap only in strict mode and only while the GPS fix is good
+  let modeCache = null;
+  const stepCfg = () => { const m = st().S().stepMode === 'strict' ? 'strict' : 'normal';
+    if (!modeCache || modeCache.mode !== m) modeCache = Object.assign({ mode: m }, C(), (C().RUN_STEP_MODES || {})[m]); return modeCache; };
+  const capOn = (L) => stepCfg().cap && L.gps != null && L.gps <= C().RUN_MAX_ACC_M;
+  const stepsOf = (L) => (L.sensor ? (capOn(L) ? Math.min(L.steps || 0, stepCap(L.m)) : L.steps || 0) : L.m / strideM());
 
   // ---------- the "Running" item (manual + GPS both add to it) ----------
   function runItem() {
@@ -141,7 +147,8 @@
   let smooth = null, gaps = [], pending = 0, upAt = 0, peak = 0;
   function onMotion(e) {
     const a = e.accelerationIncludingGravity, L = live(); if (!a || a.x == null || !L || L.paused) return;
-    const c = C(), mag = Math.hypot(a.x, a.y, a.z);
+    // const c = C(), mag = Math.hypot(a.x, a.y, a.z);  (v2.6)
+    const c = stepCfg(), mag = Math.hypot(a.x, a.y, a.z); // v2.9: normal / strict
     smooth = smooth == null ? mag : smooth + (mag - smooth) * c.RUN_STEP_LPF;          // noise filter
     grav = grav == null ? smooth : grav * c.RUN_STEP_SMOOTH + smooth * (1 - c.RUN_STEP_SMOOTH); // slow baseline
     const dyn = smooth - grav, now = Date.now();

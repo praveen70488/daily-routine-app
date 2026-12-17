@@ -119,3 +119,6 @@ The user approved all 9 suggestions plus putting back "Go to list". They are spl
 
 ## Licence — DONE
 - Owner chose: nobody may use the code. Added a proprietary `LICENSE` (all rights reserved) and a README line. Repo is still public (needed for free GitHub Pages).
+
+## v2.9 — DONE (user screenshots at 12 AM)
+- Today follows the new day at midnight; weekly item shows a 'Done this week' chip instead of a strike; Buddy tucks into the edge while scrolling; night greeting 'Raat ka check-in' instead of 'Good night'; step modes Normal (default) / Strict — strict + GPS cap indoors stopped counting.

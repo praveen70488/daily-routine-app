@@ -670,6 +670,14 @@ body:has(> .bot) .greet-line { padding-inline-end: 84px; } /* keep the line clea
 @keyframes sp-dot { 0%, 100% { transform: translateY(0); opacity: .4; } 50% { transform: translateY(-6px); opacity: 1; } }
 @media print { #splash { display: none; } }
 
+/* ================= v2.9: Buddy tucks in while scrolling; weekly "done this week" chip ================= */
+.bot { transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), opacity .3s ease; }
+.bot.mini { transform: translateX(8px) scale(.62); opacity: .8; transform-origin: 100% 0; }
+.bot.mini-left { transform: translateX(-8px) scale(.62); transform-origin: 0 0; }
+.bot.mini .bb-arm-r { animation: none; }
+.item.week-done .item-text { color: var(--muted); }
+.week-chip { display: inline-block; margin-inline-start: 6px; padding: 1px 8px; border-radius: 999px; font-size: .78rem; font-weight: 700; color: var(--ok); background: color-mix(in srgb, var(--ok) 14%, var(--surface)); text-decoration: none; white-space: nowrap; }
+
 @media (forced-colors: active) {
   .cell.done, .b1, .b2, .b3, .b4, .bar-fill { forced-color-adjust: none; }
 }

@@ -6,7 +6,8 @@
 
   const MSG = {
     hinglish: {
-      greet: { morning: 'Good morning', afternoon: 'Good afternoon', evening: 'Good evening', night: 'Good night' },
+      // greet: { ..., night: 'Good night' },  (v2.1: sounds like goodbye when the app is opened at night)
+      greet: { morning: 'Good morning', afternoon: 'Good afternoon', evening: 'Good evening', night: 'Raat ka check-in' }, // v2.9
       greetSub: {
         morning: ['Aaj ka din aapka hai ✨', 'Nayi subah, naya mauka 🌅', 'Chalo aaj bhi jeet-te hain 💪'],
         afternoon: ['Din aadha gaya, josh poora rakho ⚡', 'Lunch ke baad bhi lage raho 🍱', 'Abhi bhi bahut time hai 🙌'],
@@ -92,6 +93,7 @@
         runMilestone: ['🎉 {km} km poore, {name}! Kya baat hai! 🔥', '🏅 {km} km! Aise hi chalte raho 💪', '🚀 {km} km cross — tum rukne wale nahi ho!'],
         runKeep: 'Yeh screen khuli rakho — phone lock karoge to GPS ruk sakta hai 🙂',
         stepsOff: '👣 Steps ke liye motion sensor nahi mila — distance se andaza dikhayenge',
+        weekDone: '✓ Is hafte ho gaya · {day}', // v2.9: weekly item done on another day
         quotesOk: '💬 {n} quotes aa gaye — ab Buddy roz kuch naya bolega!', quotesFail: '📡 Abhi quotes nahi aa paaye — internet check karo, baad mein try karenge',
         blockDone: '🎉 {sec} poora ho gaya — shabash, {name}!', // v2.6: Now card when the current block is finished
         // v2.6: touch lock on the run screen
@@ -104,7 +106,8 @@
       },
     },
     english: {
-      greet: { morning: 'Good morning', afternoon: 'Good afternoon', evening: 'Good evening', night: 'Good night' },
+      // greet: { ..., night: 'Good night' },  (v2.1)
+      greet: { morning: 'Good morning', afternoon: 'Good afternoon', evening: 'Good evening', night: 'Late night check-in' }, // v2.9
       greetSub: {
         morning: ['Today is yours ✨', 'New morning, new chance 🌅', "Let's win today too 💪"],
         afternoon: ['Half the day done — keep the energy ⚡', 'Keep going after lunch 🍱', 'Plenty of time left 🙌'],
@@ -190,6 +193,7 @@
         runMilestone: ['🎉 {km} km done, {name}! Amazing! 🔥', '🏅 {km} km! Keep it up 💪', "🚀 {km} km — you're unstoppable!"],
         runKeep: 'Keep this screen open — the phone may pause GPS if you lock it 🙂',
         stepsOff: '👣 No motion sensor for steps — showing an estimate from distance',
+        weekDone: '✓ Done this week · {day}', // v2.9
         quotesOk: '💬 {n} quotes saved — Buddy has something new every day!', quotesFail: "📡 Couldn't get quotes right now — check the internet, we'll try later",
         blockDone: '🎉 {sec} all done — well done, {name}!', // v2.6
         // v2.6: touch lock on the run screen

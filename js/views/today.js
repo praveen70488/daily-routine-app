@@ -3,6 +3,7 @@
   const DR = window.DR;
   const { h } = DR;
   let current = ''; // date key being viewed
+  let lastToday = ''; // v2.9: 'today' at the last render
 
   /* v1.3:
   function currentSectionId(k) {
@@ -133,10 +134,11 @@
     const st = DR.store;
     const v = st.val(k, it.id);
     let done = st.isDone(k, it);
-    let extra = null;
+    let extra = null, weekOther = false; // v2.9: weekly item done on another day of this week
     if (it.freq === 'weekly') {
       const on = st.weeklyDoneOn(k, it);
-      if (on && on !== k) { done = true; extra = h('small.muted', null, ' · done on ' + DR.fmtDate(on, { weekday: 'short', day: 'numeric' })); }
+      // if (on && on !== k) { done = true; extra = h('small.muted', null, ' · done on ' + DR.fmtDate(on, { weekday: 'short', day: 'numeric' })); }  (v1.x: struck through next to an empty box — confusing)
+      if (on && on !== k) { weekOther = true; extra = h('span.week-chip', null, DR.coach.t('say.weekDone', { day: DR.fmtDate(on, { weekday: 'short', day: 'numeric' }) })); } // v2.9
       else extra = h('small.muted', null, ' · weekly');
     }
     const label = h('span.item-text', null, it.text, extra);
@@ -156,14 +158,17 @@
     const cb = h('input', { type: 'checkbox', checked: v === true, disabled: future,
       // onchange: (e) => st.setVal(k, it.id, e.target.checked) });  (v1.5)
       onchange: (e) => DR.app.setVal(k, it, e.target.checked) });
-    return h('li.item' + (done ? '.done' : ''), null,
+    // return h('li.item' + (done ? '.done' : ''), null,  (v1.x)
+    return h('li.item' + (done ? '.done' : '') + (weekOther ? '.week-done' : ''), null,
       h('label.item-main', null, cb, label, time));
   }
 
   function render(root) {
     const st = DR.store, S = st.S();
     const t = st.today();
-    if (!current) current = t;
+    // if (!current) current = t;  (v1.x: stayed on yesterday after midnight)
+    if (!current || current === lastToday) current = t; // v2.9: was on today → move to the new day at midnight
+    lastToday = t;
     const k = current, future = k > t;
     const score = st.dayScore(k);
     const cur = currentSectionId(k);
@@ -224,5 +229,6 @@
   }
 
   DR.views = DR.views || {};
-  DR.views.today = { title: 'Today', render, setDate: (k) => { current = k; } };
+  // DR.views.today = { title: 'Today', render, setDate: (k) => { current = k; } };  (v1.x)
+  DR.views.today = { title: 'Today', render, setDate: (k) => { current = k; }, get current() { return current; } }; // v2.9: + current
 })();

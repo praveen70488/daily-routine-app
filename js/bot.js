@@ -137,7 +137,8 @@
       if (!down) return; down = false; el.classList.remove('dragging');
       if (moved) { const r = el.getBoundingClientRect(); DR.store.local.ui.botPos = { x: Math.round(r.left), y: Math.round(r.top) }; DR.store.persistLocal(); }
     });
-    el.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; return; } cheer(); say(nextLine(), true); });
+    // el.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; return; } cheer(); say(nextLine(), true); });  (v2.3)
+    el.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; return; } wake(); cheer(); say(nextLine(), true); }); // v2.9: a tap also brings a tucked Buddy back
     el.addEventListener('dblclick', () => { DR.store.local.ui.botPos = null; DR.store.persistLocal(); apply(defaultPos()); }); // double tap: back home
   }
 
@@ -149,9 +150,19 @@
     document.body.append(el, bubble);
     apply(); drag();
     addEventListener('resize', () => el && apply());
+    addEventListener('scroll', tuck, { passive: true }); tuck(); // v2.9
   }
+  // v2.9: while the page is scrolled down, Buddy shrinks and tucks into the screen edge so it doesn't cover the list.
+  let holdUntil = 0;
+  function tuck() {
+    if (!el) return;
+    const mini = scrollY > C().BOT_MINI_SCROLL && Date.now() > holdUntil && !el.classList.contains('talking');
+    const r = el.getBoundingClientRect(), leftSide = r.left + r.width / 2 < innerWidth / 2;
+    el.classList.toggle('mini', mini); el.classList.toggle('mini-left', mini && leftSide);
+  }
+  function wake() { holdUntil = Date.now() + C().BOT_SAY_MS + 3000; el.classList.remove('mini', 'mini-left'); setTimeout(tuck, C().BOT_SAY_MS + 3100); }
   // function unmount() { if (el) { el.remove(); bubble.remove(); el = bubble = null; } }
-  function unmount() { clearInterval(typeT); clearTimeout(hideT); clearInline(); if (el) { el.remove(); bubble.remove(); el = bubble = null; } } // v2.3: stop typing timers too
+  function unmount() { clearInterval(typeT); clearTimeout(hideT); clearInline(); removeEventListener('scroll', tuck); if (el) { el.remove(); bubble.remove(); el = bubble = null; } } // v2.3: stop typing timers too
 
   // Speak on open, and when morning/afternoon/evening/night changes (called by the app's 1-minute tick).
   function tick(first) {
