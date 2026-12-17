@@ -86,7 +86,9 @@
     for (const s of st.sections()) {
       const items = s.items.filter((i) => i.active).map((i) => Object.assign({ section: s }, i));
       if (!items.length) continue;
-      rows.push(h('tr.sec-row', null, h('th', { scope: 'rowgroup', colspan: n + 1 }, h('span.sticky-label', null, (s.icon ? s.icon + ' ' : '') + s.name + (s.time ? ' · ' + DR.fmtTime(s.time) : '')))));
+      const nowB = keys.includes(t) ? st.currentBlock() : null; // v1.4: highlight the running section
+      // rows.push(h('tr.sec-row', null,  (v1.3)
+      rows.push(h('tr.sec-row' + (nowB && !nowB.upcoming && nowB.section.id === s.id ? '.now' : ''), null, h('th', { scope: 'rowgroup', colspan: n + 1 }, h('span.sticky-label', null, (s.icon ? s.icon + ' ' : '') + s.name + (s.time ? ' · ' + DR.fmtTime(s.time) : '')))));
       for (const it of items) {
         rows.push(h('tr', null, h('th.row-head', { scope: 'row', title: it.text }, it.text),
           keys.map((k) => {

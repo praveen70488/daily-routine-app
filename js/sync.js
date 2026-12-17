@@ -54,7 +54,11 @@
     const body = { message: `Routine data update ${new Date().toISOString()}`, branch: cfg().branch,
       content: toB64(JSON.stringify(obj, null, 1)) };
     if (curSha) body.sha = curSha;
-    const res = await fetch(url(), { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, headers()), body: JSON.stringify(body) });
+    // const res = await fetch(url(), { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, headers()), body: JSON.stringify(body) });  (v1.3)
+    const json = JSON.stringify(body);
+    // keepalive lets a small upload finish even if the app is closed right after a change
+    const keepalive = document.visibilityState === 'hidden' && json.length < C.KEEPALIVE_MAX_BYTES;
+    const res = await fetch(url(), { method: 'PUT', keepalive, headers: Object.assign({ 'Content-Type': 'application/json' }, headers()), body: json });
     if (!res.ok) throw Object.assign(await explain(res), { status: res.status });
     return (await res.json()).content.sha;
   }
@@ -97,7 +101,11 @@
     }
   }
 
-  const schedule = DR.debounce(() => syncNow(), C.SYNC_DEBOUNCE_MS);
+  // const schedule = DR.debounce(() => syncNow(), C.SYNC_DEBOUNCE_MS);  (v1.3)
+  // v1.4: same delay, but flush() can send a waiting change at once (when the app is hidden).
+  let timer = 0, dirty = false;
+  function schedule() { dirty = true; clearTimeout(timer); timer = setTimeout(() => { dirty = false; syncNow(); }, C.SYNC_DEBOUNCE_MS); }
+  function flush() { if (!dirty) return; dirty = false; clearTimeout(timer); syncNow(); }
 
   // Only checks access; does not change data.
   async function test() {
@@ -118,5 +126,5 @@
     auto();
   }
 
-  DR.sync = { init, syncNow, test, ready };
+  DR.sync = { init, syncNow, test, ready, flush };
 })();

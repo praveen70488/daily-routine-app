@@ -4,12 +4,38 @@
   const { h } = DR;
   let current = ''; // date key being viewed
 
+  /* v1.3:
   function currentSectionId(k) {
     if (!DR.store.S().highlightCurrent || k !== DR.store.today()) return '';
     const now = new Date(); const hm = DR.pad(now.getHours()) + ':' + DR.pad(now.getMinutes());
     let id = '';
     for (const s of DR.store.sections()) if (s.time && s.time <= hm && s.items.some((i) => i.active)) id = s.id;
     return id;
+  } */
+  // v1.4: uses DR.store.currentBlock(); only on today, only once the block has started.
+  function currentSectionId(k) {
+    if (k !== DR.store.today()) return '';
+    const b = DR.store.currentBlock();
+    return b && !b.upcoming ? b.section.id : '';
+  }
+
+  // Big highlighted "Now" card at the top of Today.
+  function nowCard(k) {
+    if (k !== DR.store.today()) return null;
+    const b = DR.store.currentBlock();
+    if (!b) return null;
+    const s = b.section;
+    const range = DR.fmtTime(b.start) + (b.end ? ' – ' + DR.fmtTime(b.end) : ' onwards');
+    const left = b.total - b.done;
+    return h('section.card.now-card', { 'aria-label': b.upcoming ? 'Next activity' : 'Current activity' },
+      h('span.now-label', null, b.upcoming ? 'Up next' : '▶ Now'),
+      h('div.now-main', null,
+        h('span.now-icon', { 'aria-hidden': 'true' }, s.icon || '•'),
+        h('div', null,
+          h('strong.now-name', null, s.name),
+          h('span.now-meta', null, range + ' · ' + (left ? `${left} of ${b.total} left` : 'all done ✓')))),
+      b.next ? h('span.now-next', null, `Next: ${b.next.icon || ''} ${b.next.name} at ${DR.fmtTime(b.next.time)}`) : null,
+      h('button.btn.small', { type: 'button', onclick: () => { const el = document.getElementById('sec-' + s.id); if (el) el.closest('section').scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, 'Go to list'));
   }
 
   function ring(pct) {
@@ -84,10 +110,16 @@
     const e = st.entry(k);
     const note = h('section.card', null,
       h('label.field', null, h('span', null, 'Note for the day'),
+        /* v1.3 saved only when leaving the box:
         h('textarea', { rows: 3, placeholder: 'How did the day go? (optional)', value: (e && e.note) || '',
-          onchange: (ev) => st.setNote(k, ev.target.value) })));
+          onchange: (ev) => st.setNote(k, ev.target.value) }))); */
+        // v1.4: saves while typing (short pause), without redrawing the page under your fingers.
+        h('textarea', { rows: 3, placeholder: 'How did the day go? (optional)', value: (e && e.note) || '',
+          oninput: DR.debounce((ev) => { DR.app.skipRender = true; st.setNote(k, ev.target.value); }, DR.CONFIG.INPUT_SAVE_MS),
+          onchange: (ev) => { DR.app.skipRender = true; st.setNote(k, ev.target.value); } })));
 
-    root.replaceChildren(nav, head, ...list.filter(Boolean), note);
+    // root.replaceChildren(nav, head, ...list.filter(Boolean), note);  (v1.3)
+    root.replaceChildren(nav, nowCard(k) || '', head, ...list.filter(Boolean), note);
     if (!list.some(Boolean)) root.append(h('p.empty', null, 'No routine items for this day. Add them in Settings → Routine.'));
   }
 

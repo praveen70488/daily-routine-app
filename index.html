@@ -30,10 +30,12 @@
       </div>
     </div>
     <div class="top-actions">
+      <span id="net-chip" class="net-chip" role="status" hidden>Offline · saved on device</span>
       <span class="sync-dot" title="Syncing…" aria-hidden="true"></span>
       <button id="theme-btn" class="icon-btn" type="button" aria-label="Switch theme"><span aria-hidden="true">🌙</span></button>
       <a class="icon-btn" href="#help" data-route="help" aria-label="Help"><span aria-hidden="true">?</span></a>
     </div>
+    <button id="now-strip" class="now-strip" type="button" hidden></button>
   </header>
   <div id="demo-bar" class="demo-bar" hidden>
     <span><b>Demo</b> · sample data, your real data is safe</span>
@@ -93,6 +95,7 @@
   <script src="js/store.js"></script>
   <script src="js/sync.js"></script>
   <script src="js/lock.js"></script>
+  <script src="js/notify.js"></script>
   <script src="js/views/today.js"></script>
   <script src="js/views/month.js"></script>
   <script src="js/views/stats.js"></script>

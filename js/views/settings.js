@@ -4,7 +4,8 @@
   const DR = window.DR;
   const { h } = DR;
   // const open = new Set(['general']);  (v1.2)
-  const open = new Set(['general', 'routine', 'remind']); // which groups are expanded (kept across re-renders)
+  // const open = new Set(['general', 'routine', 'remind']);  (v1.3)
+  const open = new Set(['status', 'general', 'routine', 'remind']); // which groups are expanded (kept across re-renders)
 
   // Field edits save without re-rendering (keeps focus); structure changes re-render.
   const quiet = (fn) => { DR.app.skipRender = true; fn(); };
@@ -25,6 +26,7 @@
       if (key === 'accent' || key === 'fontScale') DR.app.applyLook();
       if (key === 'title') DR.app.applyTitle();
     });
+    if (type === 'text') el.addEventListener('input', DR.debounce(() => el.dispatchEvent(new Event('change')), DR.CONFIG.INPUT_SAVE_MS)); // v1.4: save while typing
     return el;
   }
   const num = (min, max) => (v) => Math.min(max, Math.max(min, Number(v) || 0));
@@ -39,6 +41,8 @@
       field('Motto', settingInput('motto', { maxlength: 140 })),
       field('Tracking start date', settingInput('startDate', { type: 'date' }), 'Stats and streaks count from this date.'),
       field('Week starts on', ws),
+      field('Time format', h('select', { onchange: (e) => { DR.store.setSetting('timeFormat', e.target.value); } },
+        [['12h', '12-hour (4:00 AM)'], ['24h', '24-hour (04:00)']].map(([v, t]) => h('option', { value: v, selected: (S.timeFormat || '12h') === v }, t)))),
       field('Day starts at (hour)', settingInput('dayStartHour', { type: 'number', min: 0, max: 6 }, num(0, 6)), 'Example: 3 means 2 AM still counts as the previous day.'),
       field('Daily goal %', settingInput('goalPercent', { type: 'number', min: 1, max: 100 }, num(1, 100)), 'A day at or above this % keeps your streak alive.'),
       h('label.check', null, settingInput('highlightCurrent', { type: 'checkbox' }), ' Highlight the current time block on Today'));
@@ -67,6 +71,7 @@
       let v = type === 'checkbox' ? el.checked : el.value; if (conv) v = conv(v);
       obj[key] = v; quiet(() => DR.store.routineChanged());
     });
+    if (type === 'text') el.addEventListener('input', DR.debounce(() => el.dispatchEvent(new Event('change')), DR.CONFIG.INPUT_SAVE_MS)); // v1.4: save while typing
     return el;
   }
   const ctrl = (arr, i, label, onDelete) => h('div.row-ctrl', null,
@@ -148,6 +153,29 @@
     out.push('END:VCALENDAR');
     return { text: out.join('\r\n'), count: n };
   }
+  // ---------- v1.4 Reminders: calendar (always works) + app notifications (while app is alive) ----------
+  function reminders() {
+    const N = DR.notify, on = DR.store.local.notify.enabled && N.permission() === 'granted';
+    const next = on ? N.nextInfo() : null;
+    return group('remind', 'Reminders & notifications',
+      h('h3.sub', null, '1. Phone calendar reminders (recommended)'),
+      h('p.muted', null, 'Ring at each routine time even when this app is closed and the phone is locked. They use your phone\'s own calendar, so the app uses no battery for them.'),
+      field('Alert minutes before', settingInput('reminderMinutes', { type: 'number', min: 0, max: 120 }, num(0, 120))),
+      h('button.btn', { type: 'button', onclick: () => {
+        const r = buildICS();
+        if (!r.count) return DR.toast('Add times to sections or items first.', 'warn');
+        DR.download('daily-routine-reminders.ics', r.text, 'text/calendar'); DR.toast(`${r.count} reminders created`, 'ok');
+      } }, 'Download calendar reminders (.ics)'),
+      h('h3.sub', null, '2. App notifications (optional)'),
+      h('p.muted', null, 'Shown only while the app is open or still running in the background. Phones stop web apps soon after you leave them, so these can be missed — keep calendar reminders on for anything important. Only items not yet ticked are reminded.'),
+      h('p', null, 'Status: ', h('b', null, !N.supported() ? 'Not supported in this browser' : on ? 'ON' : N.permission() === 'denied' ? 'Blocked in browser settings' : 'OFF'),
+        next ? h('span.muted', null, ` · next at ${DR.fmtTime(next.at)}: ${next.title}`) : null),
+      h('div.btn-row', null,
+        on ? h('button.btn.ghost', { type: 'button', onclick: () => { N.disable(); DR.app.render(); } }, 'Turn off')
+           : h('button.btn', { type: 'button', onclick: async () => { try { await N.enable(); DR.toast('Notifications on', 'ok'); } catch (e) { DR.toast(e.message, 'err'); } DR.app.render(); } }, 'Turn on notifications'),
+        on ? h('button.btn.ghost', { type: 'button', onclick: () => N.test().catch((e) => DR.toast(e.message, 'err')) }, 'Send test') : null));
+  }
+  /* v1.3 Reminders:
   function reminders() {
     return group('remind', 'Reminders',
       h('p.muted', null, 'Web apps cannot ring alarms reliably on every phone. Download a calendar file and open it — your phone calendar will remind you at each routine time.'),
@@ -157,6 +185,27 @@
         if (!r.count) return DR.toast('Add times to sections or items first.', 'warn');
         DR.download('daily-routine-reminders.ics', r.text, 'text/calendar'); DR.toast(`${r.count} reminders created`, 'ok');
       } }, 'Download calendar reminders (.ics)'));
+  }
+  */
+
+  // ---------- v1.4: App status (online / offline / saving / battery) ----------
+  function statusGroup() {
+    const st = DR.store, sw = 'serviceWorker' in navigator && navigator.serviceWorker.controller;
+    const row = (k, v, ok) => h('li', null, h('span', null, k), h('b' + (ok === false ? '.warn-text' : ''), null, v));
+    const s = st.local.sync;
+    const persisted = h('b', null, '…');
+    if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then((p) => { persisted.textContent = p ? 'Yes' : 'Not guaranteed (keep sync or backups)'; }).catch(() => { persisted.textContent = 'Unknown'; });
+    else persisted.textContent = 'Unknown';
+    return group('status', 'App status — online or offline?',
+      h('ul.status-list', null,
+        row('Internet right now', navigator.onLine ? 'Online' : 'Offline', navigator.onLine),
+        row('Works without internet', sw ? 'Yes — ready offline' : location.protocol.startsWith('http') ? 'After the next reload' : 'Open from the https link to enable', !!sw),
+        row('Your data is saved', st.saveError ? 'NOT saved: ' + st.saveError : 'Automatically on this device, after every tap', !st.saveError),
+        row('Last saved', st.lastSaved ? new Date(st.lastSaved).toLocaleTimeString() : 'Not changed yet this session'),
+        h('li', null, h('span', null, 'Protected from browser clean-up'), persisted),
+        row('GitHub sync', st.demo ? 'Paused (demo)' : s.enabled ? (s.lastError ? 'Error: ' + s.lastError : s.lastSync ? 'On · last ' + new Date(s.lastSync).toLocaleString() : 'On · not synced yet') : 'Off (data only on this device)', !s.lastError),
+        row('Battery', 'Uses nothing when closed — the app does not run in the background')),
+      h('p.muted', null, 'Offline: everything works (ticks, grid, stats, settings). Only GitHub sync needs internet; it catches up automatically when you are back online.'));
   }
 
   // ---------- Security ----------
@@ -244,7 +293,8 @@
 
   function render(root) {
     // root.replaceChildren(general(), appearance(), routine(), reminders(), security(), sync(), dataGroup(), about());  (v1.2)
-    root.replaceChildren(general(), appearance(), demoGroup(), security(), sync(), dataGroup(), about());
+    // root.replaceChildren(general(), appearance(), demoGroup(), security(), sync(), dataGroup(), about());  (v1.3)
+    root.replaceChildren(statusGroup(), general(), appearance(), demoGroup(), security(), sync(), dataGroup(), about());
   }
 
   DR.views.settings = { title: 'Settings', render };

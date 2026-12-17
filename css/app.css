@@ -382,6 +382,48 @@ body.demo .help-sec h2 { scroll-margin-top: 112px; }
   .demo-bar { top: 54px; }
 }
 
+/* ================= v1.4: Now strip & card, offline chip, status, always-visible nav ================= */
+.topbar { flex-wrap: wrap; row-gap: 6px; }
+.now-strip {
+  flex-basis: 100%; display: flex; align-items: center; gap: 8px; min-width: 0;
+  padding: 6px 10px; border: 0; border-radius: 10px; cursor: pointer; font: inherit; font-size: .82rem; text-align: left;
+  background: var(--accent); color: #fff; box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.now-strip.upcoming { background: var(--accent-soft); color: var(--accent-ink); box-shadow: none; }
+.now-strip .now-label { font-weight: 800; text-transform: uppercase; font-size: .7rem; letter-spacing: .04em; flex: none; }
+.now-strip .now-text { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.now-strip .now-left { flex: none; font-weight: 700; background: rgb(0 0 0 / .28); color: #fff; border-radius: 999px; padding: 1px 8px; }
+.now-strip.upcoming .now-left { background: var(--surface); color: var(--accent-ink); }
+@media (prefers-reduced-motion: no-preference) {
+  .now-strip:not(.upcoming) .now-label::before { content: ""; display: inline-block; inline-size: 8px; block-size: 8px; border-radius: 50%; background: #fff; margin-right: 6px; vertical-align: middle; animation: pulse 1.2s infinite alternate; }
+}
+.now-card { display: grid; gap: 6px; border: 2px solid var(--accent); background: linear-gradient(135deg, var(--accent-soft), var(--surface)); }
+.now-card .now-label { color: var(--accent-ink); font-weight: 800; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; }
+.now-main { display: flex; align-items: center; gap: 12px; }
+.now-icon { font-size: 2rem; line-height: 1; }
+.now-name { display: block; font-size: 1.15rem; }
+.now-meta { display: block; color: var(--muted); font-size: .85rem; }
+.now-next { font-size: .8rem; color: var(--muted); }
+.now-card .btn { justify-self: start; }
+.section.now { border: 2px solid var(--accent); background: linear-gradient(var(--accent-soft), var(--surface) 70%); }
+.section.now .badge { animation: none; }
+.grid .sec-row.now th { background: var(--accent); color: #fff; }
+
+.net-chip { font-size: .7rem; font-weight: 700; padding: 2px 8px; border-radius: 999px; background: color-mix(in oklab, var(--warn) 20%, var(--surface)); color: var(--warn); white-space: nowrap; }
+.demo-bar { position: static; } /* v1.4: top bar can be taller now; keep the demo bar in normal flow */
+.help-sec h2 { scroll-margin-top: 110px; }
+body.demo .help-sec h2 { scroll-margin-top: 150px; }
+
+/* bottom menu always on top of page content (only dialogs, toasts and the lock screen go above it) */
+.nav { z-index: 25; transform: translateZ(0); }
+.toasts { z-index: 40; }
+.lock { z-index: 60; }
+
+.status-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; font-size: .88rem; }
+.status-list li { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+.status-list li b { text-align: right; }
+h3.sub { font-size: .9rem; margin-top: 4px; }
+
 @media (forced-colors: active) {
   .cell.done, .b1, .b2, .b3, .b4, .bar-fill { forced-color-adjust: none; }
 }

@@ -3,7 +3,7 @@
 importScripts('js/config.js');
 const CACHE = self.DR.CONFIG.CACHE_PREFIX + self.DR.CONFIG.APP_VERSION;
 const SHELL = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png',
-  'js/config.js', 'js/util.js', 'js/store.js', 'js/sync.js', 'js/lock.js',
+  'js/config.js', 'js/util.js', 'js/store.js', 'js/sync.js', 'js/lock.js', 'js/notify.js',
   'js/views/today.js', 'js/views/month.js', 'js/views/stats.js', 'js/views/settings.js', 'js/views/help.js', 'js/app.js', 'icons/apple-touch-icon.png',
   'docs/Guide-v' + self.DR.CONFIG.APP_VERSION + '.html'];
 
@@ -22,4 +22,14 @@ self.addEventListener('fetch', (e) => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
     return res;
   }).catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match('index.html'))));
+});
+
+// v1.4: tapping a reminder notification opens (or focuses) the app on Today.
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || './#today', self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+    for (const c of list) if (c.url.startsWith(self.registration.scope)) { c.navigate(url).catch(() => {}); return c.focus(); }
+    return self.clients.openWindow(url);
+  }));
 });

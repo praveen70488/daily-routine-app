@@ -24,6 +24,7 @@
     };
   }
   function load() {
+    requestPersist();
     demo = localStorage.getItem(C.DEMO_FLAG_KEY) === '1';
     if (demo && !readJSON(C.DEMO_KEY)) localStorage.setItem(C.DEMO_KEY, JSON.stringify(makeDemo()));
     // data = normalize(readJSON(C.STORAGE_KEY));  (v1.2)
@@ -35,7 +36,30 @@
     if (!data.settings.startDate) { data.settings.startDate = DR.todayKey(data.settings.dayStartHour); persist(); }
   }
   // function persist() { localStorage.setItem(C.STORAGE_KEY, JSON.stringify(data)); }  (v1.2)
-  function persist() { localStorage.setItem(dataKey(), JSON.stringify(data)); }
+  // function persist() { localStorage.setItem(dataKey(), JSON.stringify(data)); }  (v1.3)
+  // v1.4: report save failures (e.g. storage full) instead of losing data silently.
+  let lastSaved = 0, saveError = '';
+  function persist() {
+    try { localStorage.setItem(dataKey(), JSON.stringify(data)); lastSaved = Date.now(); saveError = ''; }
+    catch (e) { saveError = e.message; console.error(e); if (DR.toast) DR.toast('Could not save on this device: ' + e.message + '. Download a backup now.', 'err'); }
+  }
+  // Ask the browser not to clear this app's data when space is low (best effort).
+  function requestPersist() { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); }
+
+  // Current time block for today: the last section (with a time) that has started, until the next one starts.
+  function currentBlock() {
+    if (!data.settings.highlightCurrent) return null;
+    const k = today(), hm = DR.nowHM();
+    const secs = sections().filter((s) => s.time && s.items.some((i) => isScheduled(k, Object.assign({ section: s }, i)))).slice().sort((a, b) => a.time.localeCompare(b.time));
+    if (!secs.length) return null;
+    let idx = -1; secs.forEach((s, i) => { if (s.time <= hm) idx = i; });
+    const info = (s, i) => {
+      const items = s.items.map((x) => Object.assign({ section: s }, x)).filter((x) => x.freq !== 'weekly' && isScheduled(k, x));
+      return { section: s, start: s.time, end: (secs[i + 1] || {}).time || '', total: items.length, done: items.filter((x) => isDone(k, x)).length };
+    };
+    if (idx < 0) return Object.assign(info(secs[0], 0), { upcoming: true });
+    return Object.assign(info(secs[idx], idx), { next: secs[idx + 1] || null });
+  }
 
   // ---------- demo mode ----------
   // Sample ticks for the last DEMO_DAYS days, generated from a seeded random so it looks the same each time.
@@ -256,6 +280,7 @@
     S, sections, allItems, findItem, today, setSetting, routineChanged,
     entry, val, setVal, setNote, isDone, isDoneVal, isScheduled, weeklyDoneOn, dayScore, meetsGoal,
     streaks, avgPct, itemRate, rangeKeys, avgOf, weekCompare, monthAvg, weekdayAvg, sectionRate, countSummary, totals,
-    get demo() { return demo; }, setDemo, merge, replaceData, exportJSON, importJSON, resetRoutine, resetSettings, clearAll,
+    get demo() { return demo; }, setDemo, merge, currentBlock, requestPersist,
+    get lastSaved() { return lastSaved; }, get saveError() { return saveError; }, replaceData, exportJSON, importJSON, resetRoutine, resetSettings, clearAll,
   };
 })();

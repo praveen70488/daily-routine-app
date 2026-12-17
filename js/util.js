@@ -48,11 +48,20 @@
   };
   const fmtDate = (k, opts) => parseKey(k).toLocaleDateString(undefined,
     opts || { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  /* v1.3 (followed the phone's locale, could show 24h):
   const fmtTime = (t) => {
     if (!t) return '';
     const [H, M] = t.split(':').map(Number);
     return new Date(2000, 0, 1, H, M).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+  }; */
+  // v1.4: format chosen in Settings (timeFormat), default 12-hour.
+  const fmtTime = (t) => {
+    if (!t) return '';
+    const [H, M] = t.split(':').map(Number);
+    const f24 = window.DR.store && window.DR.store.S().timeFormat === '24h';
+    return f24 ? `${pad(H)}:${pad(M)}` : `${H % 12 || 12}:${pad(M)} ${H < 12 ? 'AM' : 'PM'}`;
   };
+  const nowHM = () => { const d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
   const weekdayNames = (style) => [...Array(7)].map((_, i) =>
     new Date(2024, 0, 7 + i).toLocaleDateString(undefined, { weekday: style || 'short' })); // 7 Jan 2024 = Sunday
 
@@ -104,5 +113,5 @@
   }
 
   Object.assign(DR, { h, $, uid, pad, dateKey, parseKey, addDays, daysInMonth, todayKey, weekStartKey,
-    fmtDate, fmtTime, weekdayNames, debounce, clone, round, download, toast, confirmDialog, numberDialog });
+    fmtDate, fmtTime, nowHM, weekdayNames, debounce, clone, round, download, toast, confirmDialog, numberDialog });
 })();

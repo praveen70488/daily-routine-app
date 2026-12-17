@@ -8,7 +8,8 @@
     // APP_VERSION: '1.0',
     // APP_VERSION: '1.1',
     // APP_VERSION: '1.2',
-    APP_VERSION: '1.3',
+    // APP_VERSION: '1.3',
+    APP_VERSION: '1.4',
     SCHEMA_VERSION: 1,
     STORAGE_KEY: 'dr.data.v1',        // synced data: settings, routine, logs
     LOCAL_KEY: 'dr.local.v1',          // device-only: sync config, token, PIN hash
@@ -21,6 +22,11 @@
     DEMO_KEY: 'dr.demo.v1',           // demo data (separate from real data)
     DEMO_FLAG_KEY: 'dr.demo.on',
     DEMO_DAYS: 60,                    // days of sample ticks in demo mode
+    BACK_EXIT_MS: 2000,               // press Back twice within this time to leave the app
+    INPUT_SAVE_MS: 500,               // text fields save this long after you stop typing
+    KEEPALIVE_MAX_BYTES: 60000,       // sync upload may finish after the app closes if smaller than this
+    NOTIFY_TAG: 'dr-reminder',        // app notifications replace each other instead of piling up
+    TICK_MS: 60000,                   // how often the "Now" strip refreshes (only while the app is visible)
   };
   DR.CONFIG.GUIDE_URL = 'docs/Guide-v' + DR.CONFIG.APP_VERSION + '.html';
 
@@ -40,6 +46,7 @@
     pinHash: '',
     pinSalt: '',
     ui: { gridMode: 'month', rangeStart: '', rangeEnd: '' }, // Grid tab choices on this device
+    notify: { enabled: false },       // app notifications on this device
   };
 
   // Synced settings defaults.
@@ -55,6 +62,7 @@
     reminderMinutes: 5,     // calendar (.ics) alarm, minutes before
     autoLockMinutes: 5,     // PIN lock after the app is hidden this long (0 = every time)
     highlightCurrent: true, // highlight the section whose time is now
+    timeFormat: '12h',      // '12h' (4:00 AM) or '24h' (04:00)
     updatedAt: 0,
   };
 

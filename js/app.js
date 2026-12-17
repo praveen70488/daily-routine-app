@@ -59,6 +59,64 @@
     DR.$('#app-motto').textContent = S.motto;
   }
 
+  // ---------- v1.4: "Now" strip in the top bar (all screens) ----------
+  function updateNowStrip() {
+    const el = DR.$('#now-strip'); if (!el) return;
+    const b = DR.store.currentBlock();
+    if (!b) { el.hidden = true; return; }
+    const s = b.section, left = b.total - b.done;
+    el.hidden = false;
+    el.classList.toggle('upcoming', !!b.upcoming);
+    el.replaceChildren(
+      DR.h('span.now-label', null, b.upcoming ? 'Up next' : 'Now'),
+      DR.h('span.now-text', null, `${s.icon || ''} ${s.name} · ${DR.fmtTime(b.start)}${b.end ? '–' + DR.fmtTime(b.end) : ''}`),
+      DR.h('span.now-left', null, left ? `${left} left` : 'done ✓'));
+    el.setAttribute('aria-label', `${b.upcoming ? 'Up next' : 'Now'}: ${s.name}, ${left} items left. Open Today.`);
+  }
+
+  // ---------- v1.4: online / offline chip ----------
+  function updateNet() {
+    const c = DR.$('#net-chip'); if (!c) return;
+    c.hidden = navigator.onLine;
+    if (route() === 'settings') { DR.app.skipRender = false; render(); }
+  }
+
+  // ---------- v1.4: Back button stays inside the app ----------
+  // A guard history entry sits under the app: Back from the first screen shows a hint,
+  // and only a second Back within BACK_EXIT_MS leaves the app.
+  let lastBack = 0;
+  function initBackGuard() {
+    history.replaceState({ dr: 'base' }, '');
+    history.pushState({ dr: 'app' }, '');
+    addEventListener('popstate', (e) => {
+      if (!e.state || e.state.dr !== 'base') return; // normal in-app Back: hashchange renders the previous screen
+      if (route() !== 'today') { history.pushState({ dr: 'app' }, '', '#today'); render(); return; } // Back from any tab goes Home first
+      if (Date.now() - lastBack < DR.CONFIG.BACK_EXIT_MS) { history.back(); return; }
+      lastBack = Date.now();
+      history.pushState({ dr: 'app' }, '');
+      DR.toast('Press Back again to close the app');
+    });
+  }
+
+  // ---------- v1.4: save everything before the app is hidden or closed ----------
+  function flushOnHide() {
+    const a = document.activeElement;
+    if (a && a.matches && a.matches('input, textarea')) a.blur(); // fires "change" → saves the field now
+    if (DR.sync.flush) DR.sync.flush();
+  }
+
+  // ---------- v1.4: light timer — runs only while the app is visible ----------
+  let tick = 0;
+  function startTick() {
+    stopTick();
+    tick = setInterval(() => {
+      updateNowStrip();
+      if (route() === 'today' && !document.querySelector('dialog[open]') && !document.activeElement.matches('textarea,input')) render();
+      if (DR.notify) DR.notify.schedule();
+    }, DR.CONFIG.TICK_MS);
+  }
+  function stopTick() { clearInterval(tick); tick = 0; }
+
   function init() {
     DR.store.load();
     applyLook(); applyTitle(); applyDemo(); updateThemeBtn();
@@ -66,7 +124,9 @@
     DR.$('#demo-exit').addEventListener('click', () => setDemo(false));
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateThemeBtn);
     DR.store.onChange(() => {
-      if (DR.app.skipRender) { DR.app.skipRender = false; if (route() !== 'settings') render(); return; }
+      // if (DR.app.skipRender) { DR.app.skipRender = false; if (route() !== 'settings') render(); return; }  (v1.3)
+      updateNowStrip(); if (DR.notify) DR.notify.schedule();
+      if (DR.app.skipRender) { DR.app.skipRender = false; return; } // quiet save: keep focus and cursor
       if (document.body.classList.contains('locked')) return;
       render(); applyTitle(); applyLook();
     });
@@ -77,16 +137,31 @@
       if (e.key === DR.CONFIG.STORAGE_KEY) { DR.store.load(); render(); applyTitle(); applyLook(); }
     });
     // Re-render Today when the date rolls over or the current section changes.
-    setInterval(() => { if (route() === 'today' && document.visibilityState === 'visible' && !document.querySelector('dialog[open]') && !document.activeElement.matches('textarea,input[type=date]')) render(); }, 60000);
+    // setInterval(() => { if (route() === 'today' && document.visibilityState === 'visible' && !document.querySelector('dialog[open]') && !document.activeElement.matches('textarea,input[type=date]')) render(); }, 60000);  (v1.3)
+    startTick();
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'hidden') { flushOnHide(); stopTick(); }
+      else { startTick(); updateNowStrip(); if (route() === 'today') render(); }
+    });
+    addEventListener('pagehide', flushOnHide);
+    addEventListener('online', updateNet); addEventListener('offline', updateNet);
+    DR.$('#now-strip').addEventListener('click', () => {
+      const b = DR.store.currentBlock(); location.hash = '#today';
+      DR.views.today.setDate(DR.store.today());
+      setTimeout(() => { const el = b && document.getElementById('sec-' + b.section.id); if (el) el.closest('section').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 50);
+    });
+    initBackGuard();
+    updateNowStrip(); updateNet();
     DR.lock.init();
     render();
     DR.sync.init();
+    if (DR.notify) DR.notify.init();
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('sw.js').catch((e) => console.warn('SW not registered', e));
     }
   }
 
   // DR.app = { render, setTheme, applyLook, applyTitle, skipRender: false, lastRoute: '' };  (v1.2)
-  DR.app = { render, setTheme, applyLook, applyTitle, setDemo, updateThemeBtn, skipRender: false, lastRoute: '' };
+  DR.app = { render, setTheme, applyLook, applyTitle, setDemo, updateThemeBtn, updateNowStrip, skipRender: false, lastRoute: '' };
   document.addEventListener('DOMContentLoaded', init);
 })();
