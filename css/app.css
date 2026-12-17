@@ -245,7 +245,8 @@ td.off { background: repeating-linear-gradient(135deg, transparent 0 4px, var(--
 .row-ctrl { display: flex; gap: 4px; }
 .days { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
-.chip input { width: 18px; height: 18px; }
+/* .chip input { width: 18px; height: 18px; }  (v1.7) */
+.chip input { width: 24px; height: 24px; } /* v1.8: 24px minimum tap size (WCAG 2.5.8) */
 .sync-status { font-size: .875rem; }
 [hidden] { display: none !important; }
 

@@ -49,5 +49,6 @@ The user approved all 9 suggestions plus putting back "Go to list". They are spl
 `js/config.js`, `js/notify.js`, `sw.js`, `js/app.js`, `js/views/stats.js`, `js/views/settings.js`, `css/app.css`, `docs/Guide-v1.8.html`, `README.md`, `CODEMAP.md`
 
 ## All 3 parts done. Open items
+- Uploaded Excel + screenshots: they sit in read-only system folders (/root/.claude/uploads, /var/lib/claude-uploads) that cannot be deleted from the session. No copy is in the repo or its history. They go away when the user deletes this session.
 - Real phone test: the notification button (Android), Web Share, vibration, Safari.
 - Android/Supabase plan: the user chose to keep the app personal (no Supabase or Play Store for now).

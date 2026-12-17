@@ -49,7 +49,7 @@ Tokens at top (`light-dark()`, `--accent` from Settings), then an `@supports not
 - Not tested: real notification buttons (headless has no notifications), the Web Share sheet, real devices, Safari.
 
 ## Test status (v1.7)
-- html-validate clean; axe 0 violations (light + dark, 6 pages + guide); no page overflow on 9 sizes. The custom size check flags the weekday chip checkboxes, but the whole chip label is the tap target.
+- html-validate clean; axe 0 violations (light + dark, 6 pages + guide); no page overflow on 9 sizes. Weekday chip checkboxes enlarged to 24px (v1.8), so the size check no longer flags them.
 - v1.7 flow test (demo data, Monday): weekly report card on Today → Open report → Stats report rows, previous week; Body save for two dates, change + sparkline; notes search; Saturday weekend time 06:30, Thursday normal; section days hide Exercise; editor fields and Duplicate section; settings Weekend days + Body tracker. .ics: weekday/weekend BYDAY split and section days are correct. v1.5 and v1.6 tests re-run and passed. No console errors.
 - Not tested: real devices, Safari.
 
