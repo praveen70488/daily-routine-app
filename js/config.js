@@ -18,7 +18,8 @@
     // APP_VERSION: '2.0',
     // APP_VERSION: '2.1',
     // APP_VERSION: '2.2',
-    APP_VERSION: '2.5',
+    APP_VERSION: '2.6',
+    // APP_VERSION: '2.5',
     // APP_VERSION: '2.4',
     // APP_VERSION: '2.3',
     APP_AUTHOR: 'Praveen Sharma',   // v2.4: shown in About, guide and metadata
@@ -87,12 +88,19 @@
     RUN_STEP_THRESH: 1.6,             // v2.5: m/s² above the running average that counts as a footstep
     RUN_STEP_MIN_MS: 240,             // v2.5: two steps can't be closer than this (max ~4 steps/s)
     RUN_STEP_SMOOTH: 0.9,             // v2.5: how slowly the "gravity" average follows the sensor (0–1)
+    RUN_UNLOCK_MS: 1500,              // v2.6: hold the lock button this long to unlock touch
+    RUN_LOCK_VIBRATE_MS: 14,          // v2.6: tiny buzz for a tap on the locked screen
+    RUN_LOCK_SOUND_GAP_MS: 90,        // v2.6: at most one tap sound this often
+    RUN_LOCK_BUBBLE_MS: 1100,         // v2.6: how long a tap bubble floats
+    RUN_LOCK_EMOJIS: ['👟', '💪', '🔥', '⭐', '💙', '😄', '🏃', '✨', '🎵', '🌸', '⚡', '🙌'], // v2.6: tap bubbles
     // v2.3: Buddy bot (js/bot.js)
     BOT_W: 64, BOT_H: 90,             // size on screen (px)
     BOT_TYPE_MS: 22,                  // typing speed of the speech bubble
     BOT_SAY_MS: 4500,                 // bubble stays this long (+ typing time)
     BOT_DRAG_PX: 6,                   // finger movement that counts as a drag, not a tap
     BOT_FIRST_MS: 900,                // first greeting after opening
+    BOT_BUBBLE_MIN_W: 170,            // v2.6: narrower space beside Buddy → the bubble goes above/below instead
+    BOT_BUBBLE_MAX_W: 300,            // v2.6: widest a floating bubble gets
     TICK_MS: 60000,                   // how often the "Now" strip refreshes (only while the app is visible)
   };
   DR.CONFIG.GUIDE_URL = 'docs/Guide-v' + DR.CONFIG.APP_VERSION + '.html';
@@ -129,6 +137,8 @@
     greetStyle: 'compact',  // v2.3: greeting on Today: 'off' | 'compact' (one line) | 'full' (card)
     runTracker: true,       // v2.2: Running card on Today
     runItemId: '',          // v2.2: id of the Running number item
+    runAutoLock: false,     // v2.6: lock touch as soon as a GPS run starts
+    runLockSound: true,     // v2.6: soft pop + vibration when the locked screen is touched
     strideCm: 100,          // v2.5: step length, used to estimate steps when the phone has no motion sensor    // v2.1: 'hinglish' or 'english' — language of greetings and motivation (coach.js)
     motto: 'Discipline + Consistency = Transformation',
     startDate: '',          // set to the first day the app is used

@@ -595,6 +595,60 @@ body:has(> .bot) .greet-line { padding-inline-end: 84px; } /* keep the line clea
 .run-msg.show { animation: pop .3s ease both; }
 .run-msg[hidden] { display: none; }
 
+/* ================= v2.6: run touch lock ================= */
+.run-lock { position: fixed; inset: 0; inline-size: 100%; block-size: 100%; max-inline-size: none; max-block-size: none; margin: 0; padding: 24px 20px calc(24px + env(safe-area-inset-bottom));
+  border: 0; border-radius: 0; color: #f2f6ff; background: radial-gradient(circle at 50% 30%, #1d2f55, #070b16 70%);
+  display: grid; align-content: center; justify-items: center; gap: 10px; text-align: center;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overflow: hidden; }
+.run-lock:not([open]) { display: none; }
+.run-lock::backdrop { background: #070b16; }
+.run-lock h2 { margin: 0; font-size: 1.15rem; }
+.lock-big { display: flex; align-items: baseline; gap: 6px; }
+.lock-km { font-size: clamp(4rem, 22vw, 7rem); font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
+.lock-unit { font-size: 1.6rem; font-weight: 700; opacity: .75; }
+.lock-row { display: flex; gap: 22px; font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.lock-line { min-block-size: 2.6em; margin: 6px 0; font-weight: 700; color: #ffd27a; max-inline-size: 30ch; }
+.lock-line.wiggle { animation: lock-wiggle .45s ease; }
+.lock-key { position: relative; inline-size: 92px; block-size: 92px; border-radius: 50%; border: 2px solid rgb(255 255 255 / .35); background: rgb(255 255 255 / .08);
+  color: inherit; font-size: 2.2rem; display: grid; place-items: center; cursor: pointer; touch-action: none; animation: lock-breathe 2.4s ease-in-out infinite; }
+.lock-key:focus-visible { outline: 3px solid #ffd27a; outline-offset: 4px; }
+.lock-ring { position: absolute; inset: -6px; border-radius: 50%; background: conic-gradient(#ffd27a var(--p, 0%), transparent 0); -webkit-mask: radial-gradient(circle, transparent 54%, #000 56%); mask: radial-gradient(circle, transparent 54%, #000 56%); }
+@property --p { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
+.lock-key.holding { animation: none; transform: scale(.94); }
+.lock-key.holding .lock-ring { animation: lock-fill var(--hold, 1500ms) linear forwards; }
+.lock-hint { margin: 0; font-size: .95rem; opacity: .85; }
+.lock-tip { margin: 14px 0 0; font-size: .78rem; opacity: .7; max-inline-size: 36ch; }
+.lock-bubble, .lock-ripple { position: fixed; pointer-events: none; translate: -50% -50%; }
+.lock-bubble { font-size: 2rem; animation: lock-float 1100ms ease-out forwards; }
+.lock-ripple { inline-size: 18px; block-size: 18px; border-radius: 50%; border: 2px solid rgb(255 210 122 / .9); animation: lock-ripple 1100ms ease-out forwards; }
+@keyframes lock-float { 0% { transform: translate(0, 0) scale(.4) rotate(0); opacity: 0; } 15% { transform: translate(0, -10px) scale(1.25) rotate(var(--rot)); opacity: 1; }
+  100% { transform: translate(var(--dx), -130px) scale(.9) rotate(var(--rot)); opacity: 0; } }
+@keyframes lock-ripple { from { transform: scale(1); opacity: 1; } to { transform: scale(7); opacity: 0; } }
+@keyframes lock-fill { to { --p: 100%; } }
+@keyframes lock-breathe { 0%, 100% { box-shadow: 0 0 0 0 rgb(255 210 122 / .35); } 50% { box-shadow: 0 0 0 14px rgb(255 210 122 / 0); } }
+@keyframes lock-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-3deg) scale(1.05); } 75% { transform: rotate(3deg) scale(1.05); } }
+
+.nowrap { white-space: nowrap; } /* v2.6 */
+/* ================= v2.6: Buddy speaks inside the greeting line ================= */
+.sr-only { position: fixed !important; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; padding: 0 !important; border: 0 !important; }
+.greet-line { position: relative; }
+.greet-say { position: absolute; inset-block-start: 0; inset-inline: 0; min-block-size: 100%; z-index: 2; box-sizing: border-box;
+  display: flex; align-items: center; padding: 8px 84px 8px 12px; border-radius: 12px; background: var(--surface); color: var(--text);
+  border: 2px solid var(--accent); box-shadow: var(--shadow); font-weight: 600; animation: pop .25s ease both; }
+.greet-say::after { content: ''; position: absolute; inset-inline-end: 70px; inset-block-start: 50%; inline-size: 12px; block-size: 12px;
+  background: var(--surface); border-block-start: 2px solid var(--accent); border-inline-end: 2px solid var(--accent); transform: translateY(-50%) rotate(45deg); }
+.greet-say.out { opacity: 0; transition: opacity .25s ease; }
+
+/* v2.6: floating bubble — tail on the side that faces Buddy */
+.sr-only { inline-size: 1px !important; block-size: 1px !important; min-block-size: 0 !important; }
+.bot-bubble { box-sizing: border-box; border-radius: 16px; overflow-wrap: anywhere; }
+.bot-bubble::after { content: ''; position: absolute; inline-size: 10px; block-size: 10px; background: var(--surface); transform: rotate(45deg); }
+.bot-bubble[data-side="right"]::after { left: -7px; top: calc(var(--tail, 20px) - 5px); border-left: 2px solid var(--accent); border-bottom: 2px solid var(--accent); }
+.bot-bubble[data-side="left"]::after { right: -7px; top: calc(var(--tail, 20px) - 5px); border-right: 2px solid var(--accent); border-top: 2px solid var(--accent); }
+.bot-bubble[data-side="below"]::after { top: -7px; left: calc(var(--tail, 20px) - 5px); border-left: 2px solid var(--accent); border-top: 2px solid var(--accent); }
+.bot-bubble[data-side="above"]::after { bottom: -7px; left: calc(var(--tail, 20px) - 5px); border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); }
+.bot-bubble.sr-only::after { display: none; }
+
 @media (forced-colors: active) {
   .cell.done, .b1, .b2, .b3, .b4, .bar-fill { forced-color-adjust: none; }
 }

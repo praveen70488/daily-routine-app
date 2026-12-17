@@ -79,9 +79,11 @@
         h('div.now-body', null,
           h('span.now-label', null, b.upcoming ? 'Up next' : '▶ Now'),
           h('strong.now-name', null, s.name),
-          h('span.now-meta', null, range + ' · ' + (left ? `${left} of ${b.total} left` : 'all done ✓'))),
+          // h('span.now-meta', null, range + ' · ' + (left ? `${left} of ${b.total} left` : 'all done ✓'))),  (v1.6)
+          h('span.now-meta', null, range + ' · ', h('span.nowrap', null, left ? `${left} of ${b.total} left` : `${b.total}/${b.total} ✓`))), // v2.6: no "all done" twice, ✓ stays on the line
         h('button.btn.small', { type: 'button', onclick: go }, 'Go to list')),
-      DR.app.ticker(tasks.length ? tasks : ['All done ✓']),
+      // DR.app.ticker(tasks.length ? tasks : ['All done ✓']),  (v1.6)
+      DR.app.ticker(tasks.length ? tasks : [DR.coach.t('say.blockDone', { sec: s.name })]), // v2.6: one friendly line when the block is finished
       left ? h('span.sr', null, 'Left: ' + b.pending.map((x) => x.text).join(', ')) : null,
       b.next ? h('span.now-next', null, `Next: ${b.next.icon || ''} ${b.next.name} at ${DR.fmtTime(b.next.time)}`) : null);
   }

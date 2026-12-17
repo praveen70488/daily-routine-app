@@ -64,6 +64,8 @@
         [['compact', 'One line (small)'], ['full', 'Full card'], ['off', 'Off — Buddy says it']].map(([v, t]) => h('option', { value: v, selected: (S.greetStyle || 'compact') === v }, t)))),
       h('label.check', null, settingInput('runTracker', { type: 'checkbox' }), ' Show the Running card on Today (GPS run + add km)'), // v2.2
       field('Step length (cm)', settingInput('strideCm', { type: 'number', min: 30, max: 200 }, num(30, 200)), 'Used only to estimate steps when the phone has no motion sensor. Running ≈ 100, walking ≈ 70.'), // v2.5
+      h('label.check', null, settingInput('runAutoLock', { type: 'checkbox' }), ' Lock touch automatically when a run starts 🔒'), // v2.6
+      h('label.check', null, settingInput('runLockSound', { type: 'checkbox' }), ' Pop sound + vibration when the locked run screen is touched'), // v2.6
       field('Celebrate every (%)', h('select', { onchange: (e) => DR.store.setSetting('celebrateStep', Number(e.target.value)) },
         [[10, 'Every 10%'], [20, 'Every 20%'], [25, 'Every 25%'], [50, 'Every 50%'], [0, 'Only at 100%']].map(([v, t]) => h('option', { value: v, selected: Number(S.celebrateStep) === v }, t))),
         'After 100%, every extra tick (more water, a weekly task) also celebrates.'),

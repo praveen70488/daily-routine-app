@@ -131,6 +131,93 @@
     clearTimeout(showMsg.t); showMsg.t = setTimeout(() => { m.hidden = true; }, 6000);
   }
 
+  // ---------- v2.6: touch lock ----------
+  // A second modal screen on top of the run: every touch is swallowed (with a bubble, buzz and pop so it feels alive),
+  // Back is held off, and only holding the 🔒 button for RUN_UNLOCK_MS unlocks. GPS, timer and steps keep going.
+  // Web limit: Home / Recent apps can't be blocked by any website — the lock screen tells the user about App pinning.
+  let lockDlg = null, popCtx = null, lastPop = 0, lastLine = 0, holdT = 0;
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  function pop() {
+    if (!st().S().runLockSound) return;
+    const now = Date.now(); if (now - lastPop < C().RUN_LOCK_SOUND_GAP_MS) return; lastPop = now;
+    if (navigator.vibrate) { try { navigator.vibrate(C().RUN_LOCK_VIBRATE_MS); } catch (e) { /* ignore */ } }
+    try {
+      popCtx = popCtx || new (window.AudioContext || window.webkitAudioContext)();
+      const t = popCtx.currentTime, o = popCtx.createOscillator(), g = popCtx.createGain(), f = 420 + Math.random() * 380;
+      o.type = 'sine'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f * 1.9, t + 0.08);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.16, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.13);
+      o.connect(g).connect(popCtx.destination); o.start(t); o.stop(t + 0.14);
+    } catch (e) { /* no audio: the bubble is enough */ }
+  }
+  function bubble(x, y) {
+    if (!lockDlg) return;
+    const b = DR.h('span.lock-bubble', { 'aria-hidden': 'true' }, pick(C().RUN_LOCK_EMOJIS));
+    const r = DR.h('span.lock-ripple', { 'aria-hidden': 'true' });
+    for (const el of [b, r]) { el.style.left = x + 'px'; el.style.top = y + 'px'; }
+    b.style.setProperty('--dx', (Math.random() * 80 - 40).toFixed(0) + 'px'); b.style.setProperty('--rot', (Math.random() * 50 - 25).toFixed(0) + 'deg');
+    b.style.animationDuration = r.style.animationDuration = C().RUN_LOCK_BUBBLE_MS + 'ms';
+    lockDlg.append(r, b); setTimeout(() => { b.remove(); r.remove(); }, C().RUN_LOCK_BUBBLE_MS + 50);
+  }
+  function lockLine(key) {
+    const m = lockDlg && lockDlg.querySelector('.lock-line'); if (!m) return;
+    m.textContent = DR.coach.t(key); m.classList.remove('wiggle'); void m.offsetWidth; m.classList.add('wiggle');
+  }
+  function onLockTouch(e) {
+    if (e.target.closest('.lock-key')) return;
+    e.preventDefault(); bubble(e.clientX, e.clientY); pop();
+    if (Date.now() - lastLine > 1200) { lastLine = Date.now(); lockLine('say.lockTap'); }
+  }
+  function holdStart(e) {
+    if (e) e.preventDefault(); const k = lockDlg && lockDlg.querySelector('.lock-key'); if (!k || holdT) return;
+    k.classList.add('holding'); if (navigator.vibrate) { try { navigator.vibrate(20); } catch (x) { /* ignore */ } }
+    holdT = setTimeout(() => { holdT = 0; unlock(); }, C().RUN_UNLOCK_MS);
+  }
+  function holdEnd() { clearTimeout(holdT); holdT = 0; const k = lockDlg && lockDlg.querySelector('.lock-key'); if (k) k.classList.remove('holding'); }
+  function onLockBack() { lockLine('say.lockBack'); if (navigator.vibrate) { try { navigator.vibrate([30, 40, 30]); } catch (e) { /* ignore */ } } }
+  function onPop() { if (lockDlg && live() && live().locked) { history.pushState({ dr: 'runlock' }, ''); onLockBack(); } }
+  function lock(fromTap) {
+    const L = live(); if (!L) return; L.locked = true; saveLive(L);
+    const h = DR.h;
+    if (!lockDlg) {
+      const secs = Math.round(C().RUN_UNLOCK_MS / 100) / 10;
+      lockDlg = h('dialog.run-lock', { 'aria-labelledby': 'lock-title', 'aria-describedby': 'lock-hint' },
+        h('h2#lock-title', null, DR.coach.t('say.lockTitle')),
+        h('div.lock-big', null, h('span.lock-km', null, '0'), h('span.lock-unit', null, 'm')),
+        h('div.lock-row', null, h('span', null, '⏱ ', h('b.lock-time', null, '0:00')), h('span', null, '👣 ', h('b.lock-steps', null, '0'))),
+        h('p.lock-line', { 'aria-live': 'polite' }, ''),
+        h('button.lock-key', { type: 'button', 'aria-label': DR.coach.t('say.lockHint', { s: secs }), style: `--hold:${C().RUN_UNLOCK_MS}ms` },
+          h('span.lock-ring', { 'aria-hidden': 'true' }), h('span.lock-icon', { 'aria-hidden': 'true' }, '🔒')),
+        h('p#lock-hint.lock-hint', null, DR.coach.t('say.lockHint', { s: secs })),
+        h('p.lock-tip', null, DR.coach.t('say.pinTip')));
+      lockDlg.addEventListener('pointerdown', onLockTouch);
+      lockDlg.addEventListener('contextmenu', (e) => e.preventDefault());
+      lockDlg.addEventListener('cancel', (e) => { e.preventDefault(); onLockBack(); }); // phone Back / Esc
+      lockDlg.addEventListener('close', () => { if (lockDlg && live() && live().locked) { onLockBack(); setTimeout(() => lockDlg && !lockDlg.open && lockDlg.showModal(), 0); } }); // closed anyway → back on
+      const key = lockDlg.querySelector('.lock-key');
+      key.addEventListener('pointerdown', holdStart);
+      for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) key.addEventListener(ev, holdEnd);
+      key.addEventListener('keydown', (e) => { if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) holdStart(e); });
+      key.addEventListener('keyup', holdEnd);
+      key.addEventListener('click', (e) => e.preventDefault());
+      document.body.append(lockDlg);
+      history.pushState({ dr: 'runlock' }, ''); addEventListener('popstate', onPop);
+    }
+    if (!lockDlg.open) lockDlg.showModal();
+    lockLine('say.lockTitle');
+    if (fromTap && document.documentElement.requestFullscreen && !document.fullscreenElement) document.documentElement.requestFullscreen({ navigationUI: 'hide' }).catch(() => { /* not allowed: fine */ });
+    paint();
+  }
+  function closeLock() {
+    holdEnd(); removeEventListener('popstate', onPop);
+    if (lockDlg && history.state && history.state.dr === 'runlock') history.back(); // drop our extra Back entry
+    if (lockDlg) { const d = lockDlg; lockDlg = null; d.close(); d.remove(); }
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => { /* ignore */ });
+  }
+  function unlock() {
+    const L = live(); if (L) { L.locked = false; saveLive(L); }
+    closeLock(); showMsg(DR.coach.t('say.unlocked'), 'ok');
+  }
+
   // ---------- controls ----------
   function start() {
     if (live()) return open(); // v2.5: a run is already going — never start over it
@@ -141,6 +228,7 @@
     saveLive({ startedAt: Date.now(), acc: 0, segStart: Date.now(), paused: false, m: 0, last: null, gps: null, steps: 0, sensor: false });
     motion(true, true); // v2.5: asked inside the tap (iPhone needs that)
     open();
+    if (st().S().runAutoLock) lock(true); // v2.6
   }
   function pause() { const L = live(); L.acc = elapsed(L); L.paused = true; L.segStart = 0; L.last = null; saveLive(L); watch(false); paint(); }
   function resume() { const L = live(); L.paused = false; L.segStart = Date.now(); saveLive(L); watch(true); paint(); }
@@ -166,6 +254,10 @@
     const d = distParts(L.m); dlg.querySelector('.run-km').textContent = d.n; dlg.querySelector('.run-unit').textContent = d.u; // v2.5
     dlg.querySelector('.run-steps').textContent = (L.sensor ? '' : '~') + fmtSteps(stepsOf(L));
     st().persistLocal(); // v2.5: keeps the step count safe once a second
+    if (lockDlg) { // v2.6: the lock screen shows the same live numbers
+      lockDlg.querySelector('.lock-km').textContent = d.n; lockDlg.querySelector('.lock-unit').textContent = d.u;
+      lockDlg.querySelector('.lock-time').textContent = fmtDur(ms); lockDlg.querySelector('.lock-steps').textContent = (L.sensor ? '' : '~') + fmtSteps(stepsOf(L));
+    }
     dlg.querySelector('.run-time').textContent = fmtDur(ms);
     dlg.querySelector('.run-pace').textContent = pace(ms, L.m);
     dlg.querySelector('.run-gps').textContent = L.paused ? '⏸ Paused' : L.gps == null ? '📡 Finding GPS…' : L.gps > C().RUN_MAX_ACC_M ? `📡 Weak GPS (±${L.gps} m) — waiting` : `📡 GPS good (±${L.gps} m)`;
@@ -190,6 +282,7 @@
         h('div.btn-row.run-btns', null,
           h('button.btn.run-pause', { type: 'button', onclick: () => (live().paused ? resume() : pause()) }, '⏸ Pause'),
           h('button.btn.run-stop', { type: 'button', onclick: () => finish(true) }, '⏹ Stop & save'),
+          h('button.btn.ghost.run-lock-btn', { type: 'button', onclick: () => lock(true) }, '🔒 Lock touch'), // v2.6
           h('button.btn.ghost.small', { type: 'button', onclick: async () => { if (await DR.confirmDialog('Discard this run?', 'Distance and time will not be saved.', 'Discard')) finish(false); } }, 'Discard')));
       dlg.addEventListener('cancel', (e) => e.preventDefault()); // Back/Esc must not lose the run
       // v2.5: newer phones close the screen on Back anyway. The run keeps going; Today shows "Back to run".
@@ -206,9 +299,10 @@
     motion(true); // v2.5
     keepAwake(true);
     clearInterval(timer); timer = setInterval(paint, 1000); paint();
+    if (L.locked) lock(false); // v2.6: still locked after a reload
   }
   // function close() { clearInterval(timer); timer = 0; if (dlg) { dlg.close(); dlg.remove(); dlg = null; } }  (v2.2)
-  function close() { clearInterval(timer); timer = 0; if (dlg) { const d = dlg; dlg = null; d.close(); d.remove(); } } // v2.5: dlg cleared first so the 'close' handler knows it was on purpose
+  function close() { closeLock(); clearInterval(timer); timer = 0; if (dlg) { const d = dlg; dlg = null; d.close(); d.remove(); } } // v2.6: + closeLock // v2.5: dlg cleared first so the 'close' handler knows it was on purpose
 
   async function manual() {
     const v = await DR.numberDialog(DR.coach.t('run.manual'), 0, 0.1, 'km to add for today');
@@ -262,5 +356,5 @@
     document.addEventListener('visibilitychange', () => { if (live() && !live().paused && document.visibilityState === 'visible') { keepAwake(true); watch(true); } });
   }
 
-  DR.run = { init, start, manual, open, todayCard, statsCard, totals, haversine, dist }; // v2.5: + dist
+  DR.run = { init, start, manual, open, todayCard, statsCard, totals, haversine, dist, lock, unlock }; // v2.5: + dist, v2.6: + lock/unlock
 })();

@@ -86,6 +86,14 @@
         runMilestone: ['🎉 {km} km poore, {name}! Kya baat hai! 🔥', '🏅 {km} km! Aise hi chalte raho 💪', '🚀 {km} km cross — tum rukne wale nahi ho!'],
         runKeep: 'Yeh screen khuli rakho — phone lock karoge to GPS ruk sakta hai 🙂',
         stepsOff: '👣 Steps ke liye motion sensor nahi mila — distance se andaza dikhayenge',
+        blockDone: '🎉 {sec} poora ho gaya — shabash, {name}!', // v2.6: Now card when the current block is finished
+        // v2.6: touch lock on the run screen
+        lockTitle: ['🔒 Touch lock on — bindaas daudo, {name}!', '🔒 Screen lock hai — ab sirf daudna hai 🏃', '🔒 Locked! GPS aur steps chal rahe hain 👟'],
+        lockTap: ['Arre, lock hai 😄 — daudte raho!', 'Haha, gudgudi hui 😆', 'Main yahin hoon, tum daudo 💪', 'Touch se kuch nahi hoga 😎 — kadam badhao!', 'Pocket mein daal do, main sambhal lunga 🙌', 'Boop! 🎵', 'Wah, kya speed hai! 🔥'],
+        lockBack: '🔙 Back abhi band hai — unlock karne ke liye 🔒 dabake rakho',
+        lockHint: '🔒 ko {s} second dabake rakho to unlock',
+        unlocked: ['🔓 Unlock ho gaya — shabash, {name}!', '🔓 Touch wapas on 👍'],
+        pinTip: 'Tip: Home/Recent button bhi rokne hain? Android: Settings → Security → App pinning. iPhone: Guided Access.',
       },
     },
     english: {
@@ -169,6 +177,14 @@
         runMilestone: ['🎉 {km} km done, {name}! Amazing! 🔥', '🏅 {km} km! Keep it up 💪', "🚀 {km} km — you're unstoppable!"],
         runKeep: 'Keep this screen open — the phone may pause GPS if you lock it 🙂',
         stepsOff: '👣 No motion sensor for steps — showing an estimate from distance',
+        blockDone: '🎉 {sec} all done — well done, {name}!', // v2.6
+        // v2.6: touch lock on the run screen
+        lockTitle: ['🔒 Touch lock on — run freely, {name}!', '🔒 Screen locked — just run now 🏃', '🔒 Locked! GPS and steps keep going 👟'],
+        lockTap: ["Hey, it's locked 😄 — keep running!", 'Haha, that tickles 😆', "I've got this, you run 💪", 'Taps do nothing now 😎 — keep moving!', "Pop it in your pocket, I'll handle it 🙌", 'Boop! 🎵', 'Look at you go! 🔥'],
+        lockBack: '🔙 Back is off for now — hold 🔒 to unlock',
+        lockHint: 'Hold 🔒 for {s} seconds to unlock',
+        unlocked: ['🔓 Unlocked — great job, {name}!', '🔓 Touch is back 👍'],
+        pinTip: 'Tip: want Home/Recents blocked too? Android: Settings → Security → App pinning. iPhone: Guided Access.',
       },
     },
   };

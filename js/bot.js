@@ -64,15 +64,30 @@
     } catch (e) { /* audio not available */ }
   }
 
+  // v2.6: in its home corner Buddy speaks *inside* the greeting line next to it (nothing gets covered);
+  // dragged anywhere else it uses the floating bubble. The bubble element stays the screen-reader status either way.
+  function inlineTarget() {
+    if (pos()) return null; // moved by the user
+    const line = document.querySelector('.greet-line'); if (!line || !el) return null;
+    const a = line.getBoundingClientRect(), b = el.getBoundingClientRect();
+    return a.height && a.bottom > 0 && a.top < innerHeight && Math.abs(a.top - b.top) < C().BOT_H ? line : null;
+  }
+  function clearInline() { document.querySelectorAll('.greet-say').forEach((n) => n.remove()); }
   function say(text, withSound) {
     if (!el || !S().bot) return;
-    clearTimeout(hideT); clearInterval(typeT);
+    clearTimeout(hideT); clearInterval(typeT); clearInline();
     el.classList.add('talking');
-    placeBubble(); bubble.hidden = false; bubble.textContent = '';
+    const line = inlineTarget(), box = line ? DR.h('span.greet-say', { 'aria-hidden': 'true' }) : null; // v2.6
+    if (line) line.append(box);
+    // placeBubble(); bubble.hidden = false; bubble.textContent = ''; bubble.classList.toggle('sr-only', !!line);  (v2.3)
+    bubble.classList.toggle('sr-only', !!line); placeBubble(text); bubble.hidden = false; bubble.textContent = ''; // v2.6: sized for the whole text
     let i = 0; const chars = [...text];
-    typeT = setInterval(() => { bubble.textContent = chars.slice(0, ++i).join(''); if (i >= chars.length) { clearInterval(typeT); el.classList.remove('talking'); } }, C().BOT_TYPE_MS);
+    // typeT = setInterval(() => { bubble.textContent = chars.slice(0, ++i).join(''); if (i >= chars.length) { clearInterval(typeT); el.classList.remove('talking'); } }, C().BOT_TYPE_MS);  (v2.3)
+    if (line) bubble.textContent = text; // screen readers get the whole line at once
+    typeT = setInterval(() => { const t = chars.slice(0, ++i).join(''); if (line) box.textContent = t; else bubble.textContent = t; if (i >= chars.length) { clearInterval(typeT); el.classList.remove('talking'); } }, C().BOT_TYPE_MS);
     if (withSound) sound(text);
-    hideT = setTimeout(() => { bubble.hidden = true; el.classList.remove('talking'); }, C().BOT_SAY_MS + chars.length * C().BOT_TYPE_MS);
+    // hideT = setTimeout(() => { bubble.hidden = true; el.classList.remove('talking'); }, C().BOT_SAY_MS + chars.length * C().BOT_TYPE_MS);  (v2.3)
+    hideT = setTimeout(() => { bubble.hidden = true; el.classList.remove('talking'); if (box) { box.classList.add('out'); setTimeout(() => box.remove(), 300); } }, C().BOT_SAY_MS + chars.length * C().BOT_TYPE_MS);
   }
   function cheer(text) { if (!el) return; el.classList.remove('jump'); void el.offsetWidth; el.classList.add('jump'); if (text) say(text, true); setTimeout(() => el && el.classList.remove('jump'), 1600); }
 
@@ -82,10 +97,31 @@
   function clamp(p) { const nav = document.querySelector('.nav'), navH = nav && getComputedStyle(nav).position === 'fixed' && innerWidth < 900 ? nav.offsetHeight : 0;
     return { x: Math.min(Math.max(4, p.x), innerWidth - C().BOT_W - 4), y: Math.min(Math.max(4, p.y), innerHeight - C().BOT_H - navH - 4) }; }
   function apply(p) { p = clamp(p || pos() || defaultPos()); el.style.left = p.x + 'px'; el.style.top = p.y + 'px'; placeBubble(); return p; }
-  function placeBubble() {
-    if (!bubble || !el) return; const r = el.getBoundingClientRect(), right = r.left + r.width / 2 > innerWidth / 2;
-    bubble.classList.toggle('left', right); bubble.style.top = Math.max(8, r.top + 6) + 'px';
-    if (right) { bubble.style.right = innerWidth - r.left + 8 + 'px'; bubble.style.left = 'auto'; } else { bubble.style.left = r.right + 8 + 'px'; bubble.style.right = 'auto'; }
+  // function placeBubble() {  (v2.3: always beside Buddy — long text could run off screen or sit on content)
+  //   if (!bubble || !el) return; const r = el.getBoundingClientRect(), right = r.left + r.width / 2 > innerWidth / 2;
+  //   bubble.classList.toggle('left', right); bubble.style.top = Math.max(8, r.top + 6) + 'px';
+  //   if (right) { bubble.style.right = innerWidth - r.left + 8 + 'px'; bubble.style.left = 'auto'; } else { bubble.style.left = r.right + 8 + 'px'; bubble.style.right = 'auto'; }
+  // }
+  // v2.6: measure the full text first, then put the bubble beside, above or below Buddy — wherever it all fits on screen.
+  function placeBubble(text) {
+    if (!bubble || !el || bubble.classList.contains('sr-only')) return;
+    const r = el.getBoundingClientRect(), pad = 8, gap = 8, cl = (v, a, b) => Math.min(Math.max(v, a), Math.max(a, b));
+    const nav = document.querySelector('.nav'), navH = nav && getComputedStyle(nav).position === 'fixed' && innerWidth < 900 ? nav.offsetHeight : 0;
+    const spaceL = r.left - gap - pad, spaceR = innerWidth - r.right - gap - pad;
+    const side = Math.max(spaceL, spaceR) >= C().BOT_BUBBLE_MIN_W ? (spaceR >= spaceL ? 'right' : 'left') : (r.top > innerHeight - navH - r.bottom ? 'above' : 'below');
+    const maxW = Math.min(side === 'left' ? spaceL : side === 'right' ? spaceR : innerWidth - 2 * pad, C().BOT_BUBBLE_MAX_W);
+    const keep = bubble.textContent, wasHidden = bubble.hidden;
+    Object.assign(bubble.style, { inlineSize: '', minBlockSize: '', maxInlineSize: maxW + 'px', left: '0px', top: '0px', right: 'auto' });
+    bubble.hidden = false; if (text) bubble.textContent = text;
+    const w = bubble.offsetWidth, hh = bubble.offsetHeight;
+    bubble.textContent = keep; bubble.hidden = wasHidden;
+    let x, y;
+    if (side === 'right') { x = r.right + gap; y = r.top + 6; } else if (side === 'left') { x = r.left - gap - w; y = r.top + 6; }
+    else { x = r.left + r.width / 2 - w / 2; y = side === 'below' ? r.bottom + gap : r.top - gap - hh; }
+    x = cl(x, pad, innerWidth - w - pad); y = cl(y, pad, innerHeight - navH - hh - pad);
+    Object.assign(bubble.style, { left: x + 'px', top: y + 'px', inlineSize: w + 'px', minBlockSize: hh + 'px' }); // fixed size: no jumping while it types
+    bubble.dataset.side = side;
+    bubble.style.setProperty('--tail', side === 'left' || side === 'right' ? cl(r.top + 30 - y, 14, hh - 14) + 'px' : cl(r.left + r.width / 2 - x, 14, w - 14) + 'px');
   }
   function drag() {
     let sx = 0, sy = 0, ox = 0, oy = 0, moved = false, down = false;
@@ -113,7 +149,7 @@
     addEventListener('resize', () => el && apply());
   }
   // function unmount() { if (el) { el.remove(); bubble.remove(); el = bubble = null; } }
-  function unmount() { clearInterval(typeT); clearTimeout(hideT); if (el) { el.remove(); bubble.remove(); el = bubble = null; } } // v2.3: stop typing timers too
+  function unmount() { clearInterval(typeT); clearTimeout(hideT); clearInline(); if (el) { el.remove(); bubble.remove(); el = bubble = null; } } // v2.3: stop typing timers too
 
   // Speak on open, and when morning/afternoon/evening/night changes (called by the app's 1-minute tick).
   function tick(first) {

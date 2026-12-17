@@ -100,3 +100,8 @@ The user approved all 9 suggestions plus putting back "Go to list". They are spl
 - Run: metres → km at 1 km, km milestones, steps from motion sensor (estimate if none), Stop under 50 m cheers instead of discarding, Back to run fixed (phone Back closed the screen and the card still showed Start run).
 - All toasts now come from `coach.js` `say.*`, friendly and in Hinglish/English.
 - Still planned: animated splash + icon (next), endless online variety.
+
+## v2.6 — DONE
+- Run touch lock (taps → bubbles/buzz/pop, Back held off, hold 🔒 to unlock, auto-lock option). Home/Recents can't be blocked by a web app: tip shows App pinning / Guided Access.
+- Buddy speaks inside the greeting line when at home (user screenshot: the bubble hid the greeting text).
+- Next: animated splash + icon, then endless online variety.
