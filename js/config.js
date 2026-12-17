@@ -13,7 +13,8 @@
     // APP_VERSION: '1.5',
     // APP_VERSION: '1.6',
     // APP_VERSION: '1.7',
-    APP_VERSION: '1.8',
+    // APP_VERSION: '1.8',
+    APP_VERSION: '1.9',
     SCHEMA_VERSION: 1,
     STORAGE_KEY: 'dr.data.v1',        // synced data: settings, routine, logs
     LOCAL_KEY: 'dr.local.v1',          // device-only: sync config, token, PIN hash
@@ -41,6 +42,11 @@
     CONFETTI_COUNT: 40,               // v1.8: pieces of confetti
     SHARE_IMG_SIZE: 1080,             // v1.8: progress image is SIZE × SIZE pixels
     SHARE_COLORS: { bg: '#ffffff', head: '#ffffff', tile: '#eef3fb', label: '#475569', value: '#0f172a', bar: '#b8c7dd', foot: '#64748b' }, // v1.8: picture colours (accent comes from Settings)
+    // v1.9: ready-made accent colours (all keep white button text readable, contrast ≥ 4.5:1)
+    ACCENT_PRESETS: [
+      ['Blue', '#2370cd'], ['Sky', '#0369a1'], ['Teal', '#0f766e'], ['Green', '#15803d'], ['Indigo', '#4f46e5'],
+      ['Purple', '#7e22ce'], ['Pink', '#be185d'], ['Red', '#c62828'], ['Orange', '#c2410c'], ['Slate', '#475569'],
+    ],
     TICK_MS: 60000,                   // how often the "Now" strip refreshes (only while the app is visible)
   };
   DR.CONFIG.GUIDE_URL = 'docs/Guide-v' + DR.CONFIG.APP_VERSION + '.html';

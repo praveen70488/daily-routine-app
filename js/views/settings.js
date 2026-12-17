@@ -63,10 +63,26 @@
     const theme = h('select', { onchange: (e) => { DR.app.setTheme(e.target.value); DR.app.updateThemeBtn(); } },
       [['system', `System (currently ${sysDark ? 'dark' : 'light'})`], ['light', 'Light'], ['dark', 'Dark']]
         .map(([v, t]) => h('option', { value: v, selected: v === cur }, t)));
+    // return group('look', 'Appearance',
+    //   field('Theme', theme, 'Saved on this device only.'),
+    //   field('Accent colour', settingInput('accent', { type: 'color' })),
+    //   field('Text size %', settingInput('fontScale', { type: 'number', min: 80, max: 140, step: 5 }, num(80, 140))));  (v1.8)
+    // v1.9: ready-made colours, custom picker, and reset buttons
+    const S = DR.store.S(), D = DR.DEFAULT_SETTINGS;
+    const setAccent = (v) => { DR.store.setSetting('accent', v); DR.app.applyLook(); };
+    const swatches = h('fieldset.swatches', null, h('legend', null, 'Colour'),
+      DR.CONFIG.ACCENT_PRESETS.map(([name, hex]) => h('label.swatch', { title: name },
+        h('input', { type: 'radio', name: 'accent', value: hex, checked: S.accent.toLowerCase() === hex, onchange: () => setAccent(hex) }),
+        h('span.dot', { style: { '--c': hex }, 'aria-hidden': 'true' }), h('span.swatch-name', null, name))));
+    const custom = DR.CONFIG.ACCENT_PRESETS.some(([, x]) => x === S.accent.toLowerCase()) ? '' : ' (custom colour in use)';
     return group('look', 'Appearance',
       field('Theme', theme, 'Saved on this device only.'),
-      field('Accent colour', settingInput('accent', { type: 'color' })),
-      field('Text size %', settingInput('fontScale', { type: 'number', min: 80, max: 140, step: 5 }, num(80, 140))));
+      swatches,
+      field('Or pick any colour' + custom, settingInput('accent', { type: 'color' }), 'Very dark or very light colours make buttons hard to read — the ready-made ones above are safe.'),
+      field('Text size %', settingInput('fontScale', { type: 'number', min: 80, max: 140, step: 5 }, num(80, 140))),
+      h('div.btn-row', null,
+        h('button.btn.small.ghost', { type: 'button', disabled: S.accent.toLowerCase() === D.accent, onclick: () => { setAccent(D.accent); DR.toast('Colour reset', 'ok'); } }, 'Reset colour'),
+        h('button.btn.small.ghost', { type: 'button', disabled: Number(S.fontScale) === D.fontScale, onclick: () => { DR.store.setSetting('fontScale', D.fontScale); DR.app.applyLook(); DR.toast('Text size reset', 'ok'); } }, 'Reset text size')));
   }
 
   // ---------- Routine editor ----------

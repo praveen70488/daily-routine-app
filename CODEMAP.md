@@ -1,4 +1,4 @@
-# CODEMAP — Daily Routine v1.8
+# CODEMAP — Daily Routine v1.9
 
 Upgrade plan and progress (v1.6–v1.8): `Upgrade-Status.md`.
 
@@ -22,13 +22,13 @@ No build step: plain HTML/CSS/JS, classic scripts sharing one global `DR`. Load 
 - `views/month.js` — Grid tab (route `#month`): `period()` builds the days for Week / Month / Custom range, `controls()` = segmented switch + nav or From/To dates; sticky grid items × days grouped by section, tap to toggle, number dialog, Day % row, `exportCSV` for the shown days.
 - `views/stats.js` — 8 tiles (today, streak, this week vs last, month, 30 days, 100% days, active days, total ticks), 30-day column trend with goal line, 12-week heatmap, range select → by section, by weekday, strongest/needs attention, number goals, all items (collapsed). v1.7: `weekReportCard` (#week-report), `bodyCard` (#body, `svgLine` sparkline), `notesCard` (search). Old v1.2 `render` kept as a comment.
 - `views/help.js` — Help page: fetches `GUIDE_URL`, parses `<main>`, renders each section as an app card, English/Hinglish switch, Jump-to select, in-page # links scroll instead of routing. Not re-rendered on data changes. Old iframe version kept as a comment.
-- `views/settings.js` — text fields save while typing (debounced). Settings tab: **App status** (online/offline, saved, sync, battery), General (incl. time format), Appearance, Demo mode, PIN, GitHub sync, Backup & reset, About. Also defines the **Routine tab** (`DR.views.routine`): Routine editor (`itemEditor`, `routine`, v1.7 `dayChips`, Weekend time, Show-on days, Duplicate section; `bodyGroup` in Settings) + Reminders & notifications (`buildICS`, notification controls).
+- `views/settings.js` — text fields save while typing (debounced). Settings tab: **App status** (online/offline, saved, sync, battery), General (incl. time format), Appearance (v1.9: `CONFIG.ACCENT_PRESETS` swatches, custom picker, Reset colour / text size), Demo mode, PIN, GitHub sync, Backup & reset, About. Also defines the **Routine tab** (`DR.views.routine`): Routine editor (`itemEditor`, `routine`, v1.7 `dayChips`, Weekend time, Show-on days, Duplicate section; `bodyGroup` in Settings) + Reminders & notifications (`buildICS`, notification controls).
 
 ## css/app.css
-Tokens at top (`light-dark()`, `--accent` from Settings), then an `@supports not light-dark()` fallback with plain light/dark values — change colours in both places. Then: top bar & nav, building blocks, Today, Month grid, Stats, Settings, dialogs/toasts/lock. Then the **v1.3 block**, **v1.4 block** (Now strip/card, status) **v1.5 block** (`.ticker`/`.tick-line` slide-up, compact `.now-card`) **v1.6 block** (Undo toast, rest day, `.backup-card`) and **v1.7 block** (report, body, notes) and **v1.8 block** (`.confetti`) (compact sizes, demo bar, `.seg`, grid `.wide` week sizes, stats `.cols`/`.two-col`, native help styles) — later rules override earlier ones. Print/forced-colors at the end.
+Tokens at top (`light-dark()`, `--accent` from Settings), then an `@supports not light-dark()` fallback with plain light/dark values — change colours in both places. Then: top bar & nav, building blocks, Today, Month grid, Stats, Settings, dialogs/toasts/lock. Then the **v1.3 block**, **v1.4 block** (Now strip/card, status) **v1.5 block** (`.ticker`/`.tick-line` slide-up, compact `.now-card`) **v1.6 block** (Undo toast, rest day, `.backup-card`) and **v1.7 block** (report, body, notes) **v1.8 block** (`.confetti`) and **v1.9 block** (`.swatches`) (compact sizes, demo bar, `.seg`, grid `.wide` week sizes, stats `.cols`/`.two-col`, native help styles) — later rules override earlier ones. Print/forced-colors at the end.
 
 ## docs/
-- `Guide-v1.8.html` — user guide, English/Hinglish toggle. Shown in the Help tab and cached for offline. Rename with each version (`GUIDE_URL` follows `APP_VERSION`).
+- `Guide-v1.9.html` — user guide, English/Hinglish toggle. Shown in the Help tab and cached for offline. Rename with each version (`GUIDE_URL` follows `APP_VERSION`).
 
 ## Data shapes
 - `dr.data.v1` (synced): `{schema, settings, routine:{sections:[{id,name,time,icon,items:[{id,text,time,type,target,unit,step,freq,days,active,since}]}],updatedAt}, logs:{'YYYY-MM-DD':{v:{itemId:true|number},note,u}}}`
@@ -42,6 +42,9 @@ Tokens at top (`light-dark()`, `--accent` from Settings), then an `@supports not
 - Scoring / streak rules → `store.js` `dayScore`, `meetsGoal`, `streaks`.
 - Sync behaviour → `sync.js`; merge rules → `store.js` `merge`.
 - Release → bump `APP_VERSION` in `config.js`, rename guide file, update this header.
+
+## Test status (v1.9)
+- Colour presets: all 10 have white-text contrast ≥ 4.9:1 (computed). v1.9 test, light and dark: 10 swatches, picking Teal applies it, Reset colour goes back to the default and disables itself; axe 0 violations on Settings with Appearance open. Full run below.
 
 ## Test status (v1.8)
 - html-validate clean; axe 0 violations (light + dark, 6 pages + guide); no page overflow on 9 sizes.
