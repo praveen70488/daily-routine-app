@@ -496,6 +496,7 @@ h3.sub { font-size: .9rem; margin-top: 4px; }
 }
 .confetti i.emoji { background: none; inline-size: auto; block-size: auto; font-style: normal; font-size: 30px; line-height: 1; }
 .confetti i.petal { inline-size: 16px; block-size: 22px; border-radius: 80% 0 80% 0; background: linear-gradient(135deg, hsl(340 90% 85%), hsl(335 80% 68%)); }
+.confetti i.petal { background: linear-gradient(135deg, hsl(var(--ph, 340) 90% 86%), hsl(calc(var(--ph, 340) - 5) 80% 66%)); } /* v2.8: petals in many flower colours */
 .cheer {
   position: fixed; z-index: 71; pointer-events: none; left: 50%; top: 38%; translate: -50% -50%; max-inline-size: 88vw; text-align: center;
   background: var(--surface); color: var(--text); border: 3px solid var(--accent); border-radius: 18px; padding: 14px 22px;

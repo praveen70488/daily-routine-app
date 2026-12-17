@@ -31,6 +31,12 @@
         extra: ['Extra mile, {name}! 🔥', '{name}, aap to rukte hi nahi! 🚀', 'Bonus round! Wah {name} ⚡', 'Limit se aage, {name}! 💪'],
         birthday: ['Happy Birthday, {name}! 🎂🎉'],
       },
+      // v2.8: Buddy builds lines from these parts — 10 × 12 × 10 = 1,200 combinations
+      mix: {
+        open: ['{name},', 'Suno {name},', 'Arre {name},', 'Dekho {name},', 'Chalo {name},', 'Yaad rakho {name},', 'Sach kahoon {name}?', 'Ek baat bolun, {name}?', 'Hey {name}!', 'Pata hai {name}?'],
+        mid: ['har chhota kadam bada fark laata hai', 'aaj ka effort kal ki taakat hai', 'consistency hi asli superpower hai', 'tum soch se zyada strong ho', 'thoda thoda roz, bahut kuch saal bhar mein', 'discipline aaj, aazadi kal', 'shuruaat hi aadhi jeet hai', 'body sab yaad rakhti hai — achhe kaam bhi', 'aaj ka 1% sudhaar bhi kaafi hai', 'perfect nahi, bas lagatar raho', 'paani, neend aur mehnat — yahi magic hai', 'tumhara future self tumhe thank you bolega'],
+        end: ['💪', '🔥', '🌟', '🚀', '✨', '🙌', '🌈', '💙', '🏆', '👟'],
+      },
       thoughts: [
         'Roz thoda-thoda, saal mein bahut zyada 📈',
         'Motivation shuru karta hai, aadat aage le jaati hai 🔁',
@@ -86,6 +92,7 @@
         runMilestone: ['🎉 {km} km poore, {name}! Kya baat hai! 🔥', '🏅 {km} km! Aise hi chalte raho 💪', '🚀 {km} km cross — tum rukne wale nahi ho!'],
         runKeep: 'Yeh screen khuli rakho — phone lock karoge to GPS ruk sakta hai 🙂',
         stepsOff: '👣 Steps ke liye motion sensor nahi mila — distance se andaza dikhayenge',
+        quotesOk: '💬 {n} quotes aa gaye — ab Buddy roz kuch naya bolega!', quotesFail: '📡 Abhi quotes nahi aa paaye — internet check karo, baad mein try karenge',
         blockDone: '🎉 {sec} poora ho gaya — shabash, {name}!', // v2.6: Now card when the current block is finished
         // v2.6: touch lock on the run screen
         lockTitle: ['🔒 Touch lock on — bindaas daudo, {name}!', '🔒 Screen lock hai — ab sirf daudna hai 🏃', '🔒 Locked! GPS aur steps chal rahe hain 👟'],
@@ -121,6 +128,12 @@
         full: ['Congratulations {name}! 🎉', 'Perfect day, {name}! 🏆', '{name}, 100% today! 🤩', 'You did it, {name}! 🌟', 'Well done {name}! All done 🎊'],
         extra: ['Extra mile, {name}! 🔥', "{name}, you don't stop! 🚀", 'Bonus round! Wow {name} ⚡', 'Beyond the limit, {name}! 💪'],
         birthday: ['Happy Birthday, {name}! 🎂🎉'],
+      },
+      // v2.8: Buddy builds lines from these parts — 10 × 12 × 10 = 1,200 combinations
+      mix: {
+        open: ['{name},', 'Listen {name},', 'Hey {name},', 'Look {name},', "Come on {name},", 'Remember {name},', 'Truth is, {name},', 'Quick one, {name}:', 'Psst {name}!', 'You know what, {name}?'],
+        mid: ['small steps make a big difference', "today's effort is tomorrow's strength", 'consistency is the real superpower', "you're stronger than you think", 'a little every day adds up to a lot', 'discipline today, freedom tomorrow', 'starting is half the win', 'your body remembers every good choice', 'even 1% better today is enough', "not perfect, just steady", 'water, sleep and effort — that is the magic', 'future you will say thank you'],
+        end: ['💪', '🔥', '🌟', '🚀', '✨', '🙌', '🌈', '💙', '🏆', '👟'],
       },
       thoughts: [
         'A little every day adds up to a lot 📈',
@@ -177,6 +190,7 @@
         runMilestone: ['🎉 {km} km done, {name}! Amazing! 🔥', '🏅 {km} km! Keep it up 💪', "🚀 {km} km — you're unstoppable!"],
         runKeep: 'Keep this screen open — the phone may pause GPS if you lock it 🙂',
         stepsOff: '👣 No motion sensor for steps — showing an estimate from distance',
+        quotesOk: '💬 {n} quotes saved — Buddy has something new every day!', quotesFail: "📡 Couldn't get quotes right now — check the internet, we'll try later",
         blockDone: '🎉 {sec} all done — well done, {name}!', // v2.6
         // v2.6: touch lock on the run screen
         lockTitle: ['🔒 Touch lock on — run freely, {name}!', '🔒 Screen locked — just run now 🏃', '🔒 Locked! GPS and steps keep going 👟'],
@@ -227,8 +241,14 @@
     return lines.join(' · ');
   }
   const thought = () => dayPick(M().thoughts, 'th');
+  // v2.8: a generated line; parts come from no-repeat shuffle bags when variety.js is loaded
+  function mix() {
+    const m = M().mix, V = DR.variety, p = (n, l) => (V ? V.bagPick('mix-' + lang() + '-' + n, l) : l[Math.floor(Math.random() * l.length)]);
+    const mid = p('mid', m.mid); return fill(`${p('open', m.open)} ${mid} ${p('end', m.end)}`);
+  }
   const mood = (pct) => { let e = MOOD[0][1]; for (const [m, x] of MOOD) if (pct >= m) e = x; return e; };
   const needsProfile = () => !name();
 
-  DR.coach = { MSG, t, fill, name, greeting, coachLine, thought, mood, isBirthday, needsProfile, lang, part };
+  // DR.coach = { MSG, t, fill, name, greeting, coachLine, thought, mood, isBirthday, needsProfile, lang, part };  (v2.1)
+  DR.coach = { MSG, t, fill, name, greeting, coachLine, thought, mood, isBirthday, needsProfile, lang, part, mix }; // v2.8: + mix
 })();

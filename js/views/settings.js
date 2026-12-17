@@ -58,6 +58,11 @@
       // v2.3: Buddy bot + greeting size
       h('label.check', null, settingInput('bot', { type: 'checkbox' }), ' Show Buddy 🤖 (tap to talk, drag to move, double-tap to send it home)'),
       h('label.check', null, settingInput('splash', { type: 'checkbox' }), ' Welcome animation when the app opens ✨'), // v2.7
+      // v2.8: fresh quotes from the internet (kept on this device for offline use)
+      h('label.check', null, settingInput('onlineQuotes', { type: 'checkbox' }), ' Fresh quotes from the internet for Buddy 💬 (only when online; saved for offline)'),
+      h('div.btn-row', null,
+        h('span.muted.small', null, DR.variety && DR.variety.quotes().length ? `${DR.variety.quotes().length.toLocaleString()} quotes saved on this device` : 'No quotes saved yet'),
+        h('button.btn.small.ghost', { type: 'button', onclick: async (e) => { e.target.disabled = true; const ok = DR.variety && await DR.variety.refresh(true); DR.toast(DR.coach.t(ok ? 'say.quotesOk' : 'say.quotesFail', { n: DR.variety ? DR.variety.quotes().length : 0 }), ok ? 'ok' : 'warn'); DR.app.render(); } }, 'Get quotes now')),
       field('Buddy sound', h('select', { onchange: (e) => DR.store.setSetting('botVoice', e.target.value) },
         // [['beep', 'Beep-boop 🔊'], ['speak', 'Speak the message (phone voice) 🗣️'], ['off', 'Silent 🔇']]
         [['beep', 'Beep-boop 🔊'], ['speak', 'Speaks aloud 🗣️'], ['off', 'Silent 🔇']].map(([v, t]) => h('option', { value: v, selected: (S.botVoice || 'beep') === v }, t)))),

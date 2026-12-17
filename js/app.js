@@ -199,14 +199,15 @@
     const text = DR.coach ? DR.coach.t('cheer.' + kind, { pct }) : pick(C.CELEBRATE_TEXT[kind] || C.CELEBRATE_TEXT.full); // v2.1: with the user's name
     const keys = Object.keys(C.CELEBRATIONS);
     const style = C.CELEBRATIONS[S.celebrateStyle] ? S.celebrateStyle : pick(keys);
-    const items = C.CELEBRATIONS[style].items;
+    // const items = C.CELEBRATIONS[style].items;  (v2.0)
+    const items = C.CELEBRATIONS[style].items.concat(DR.variety ? DR.variety.pool(C.CELEBRATIONS[style].pool) : []); // v2.8: + a whole emoji pool
     document.querySelectorAll('.confetti, .cheer').forEach((x) => x.remove());
     const box = DR.h('div.confetti', { 'aria-hidden': 'true' });
     const n = Math.round(rnd(C.CELEBRATE_PIECES[0], C.CELEBRATE_PIECES[1]));
     for (let i = 0; i < n; i++) {
       const it = pick(items);
       const st = { left: rnd(0, 100) + '%', '--d': rnd(0, 0.9).toFixed(2) + 's', '--t': rnd(2, 3.2).toFixed(2) + 's',
-        '--x': rnd(-80, 80).toFixed(0) + 'px', '--r': rnd(-540, 540).toFixed(0) + 'deg', '--s': rnd(0.7, 1.4).toFixed(2), '--h': Math.floor(rnd(0, 360)) };
+        '--x': rnd(-80, 80).toFixed(0) + 'px', '--r': rnd(-540, 540).toFixed(0) + 'deg', '--s': rnd(0.7, 1.4).toFixed(2), '--h': Math.floor(rnd(0, 360)), '--ph': pick(C.PETAL_HUES || [340]) }; // v2.8: --ph petal colour
       box.append(it === 'confetti' ? DR.h('i', { style: st }) : it === 'petal' ? DR.h('i.petal', { style: st }) : DR.h('i.emoji', { style: st }, it));
     }
     // box.append(DR.h('div.cheer', null, text)); document.body.append(box); DR.toast(text, 'ok');  (first draft: toasts piled up)
@@ -468,6 +469,7 @@
     DR.lock.init();
     onboard(); birthdayCheck(); // v2.1
     if (DR.run) DR.run.init(); // v2.2: resumes a run that was in progress
+    if (DR.variety) DR.variety.init(); // v2.8: fresh quotes when online
     // if (DR.bot) DR.bot.tick(true); // v2.3: Buddy says hello
     splash(() => { if (DR.bot) DR.bot.tick(true); }); // v2.7: welcome animation first, then Buddy says hello
     render();

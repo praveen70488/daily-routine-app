@@ -111,3 +111,8 @@ The user approved all 9 suggestions plus putting back "Go to list". They are spl
 - Welcome animation on open (logo draws itself, greeting by name, tap to skip, setting). Logo itself unchanged (needs owner approval to redesign).
 - GPS Kalman smoothing (wobbly 200 m test: 321 m → 219 m). Step counter checked against the user's research (min gap, 2 s max, 8-step rhythm, debounce, GPS cap).
 - Next: v2.8 endless variety (online quotes, more emojis/petals).
+
+## v2.8 — DONE
+- Endless variety: online quotes (cached, no repeats), generated Buddy lines (1,200 combos per language), bigger emoji pools, petal colours.
+- Not done: GIFs (need a Tenor/Giphy API key from the owner).
+- All planned items v2.3–v2.8 complete. Open questions: rewrite history to remove old 'Claude' author (force-push)? Licence file?

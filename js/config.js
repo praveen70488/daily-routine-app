@@ -18,7 +18,8 @@
     // APP_VERSION: '2.0',
     // APP_VERSION: '2.1',
     // APP_VERSION: '2.2',
-    APP_VERSION: '2.7',
+    APP_VERSION: '2.8',
+    // APP_VERSION: '2.7',
     // APP_VERSION: '2.6',
     // APP_VERSION: '2.5',
     // APP_VERSION: '2.4',
@@ -52,12 +53,25 @@
     CONFETTI_COUNT: 40,               // v1.8: pieces of confetti
     // v2.0: falling celebrations — one is picked at random each time (or the one chosen in Settings)
     CELEBRATIONS: {
-      petals: { label: 'Flower petals 🌸', items: ['🌸', '🌺', '🌼', '🌷', '🏵️', 'petal', 'petal', 'petal'] },
-      hearts: { label: 'Hearts ❤️', items: ['❤️', '💖', '💕', '💗', '💛', '💚', '💙', '💜'] },
-      smileys: { label: 'Smileys 😄', items: ['😀', '😄', '😁', '🥳', '😍', '🤩', '😎', '🙌'] },
-      clap: { label: 'Clapping 👏', items: ['👏', '👏🏻', '👏🏽', '🙌', '💪', '⭐', '🌟'] },
-      party: { label: 'Party 🎉', items: ['🎉', '🎊', '🥳', '✨', '🎈', 'confetti', 'confetti', 'confetti'] },
+      petals: { label: 'Flower petals 🌸', items: ['🌸', '🌺', '🌼', '🌷', '🏵️', 'petal', 'petal', 'petal'] , pool: 'flowers' },
+      hearts: { label: 'Hearts ❤️', items: ['❤️', '💖', '💕', '💗', '💛', '💚', '💙', '💜'] , pool: 'hearts' },
+      smileys: { label: 'Smileys 😄', items: ['😀', '😄', '😁', '🥳', '😍', '🤩', '😎', '🙌'] , pool: 'smileys' },
+      clap: { label: 'Clapping 👏', items: ['👏', '👏🏻', '👏🏽', '🙌', '💪', '⭐', '🌟'] , pool: 'fun' },
+      party: { label: 'Party 🎉', items: ['🎉', '🎊', '🥳', '✨', '🎈', 'confetti', 'confetti', 'confetti'] , pool: 'fun' },
       confetti: { label: 'Confetti', items: ['confetti'] },
+    },
+    // v2.8: endless variety (variety.js)
+    QUOTES_URL: 'https://dummyjson.com/quotes?limit=0', // free, no key, ~1,400 quotes with authors
+    QUOTES_REFRESH_DAYS: 7,
+    QUOTES_TIMEOUT_MS: 12000,
+    QUOTE_MAX_LEN: 160,               // longer quotes don't fit Buddy's bubble nicely
+    PETAL_HUES: [340, 350, 355, 0, 10, 25, 45, 280, 300, 320], // v2.8: pinks, reds, peach, yellow, lilac petals
+    EMOJI_POOLS: {                    // v2.8: Unicode code points / ranges — cheerful ones only
+      smileys: [[0x1F600, 0x1F606], [0x1F609, 0x1F60E], [0x1F617, 0x1F61B], 0x1F642, 0x1F643, 0x1F917, 0x1F929, 0x1F970, 0x1F973, 0x1F60A, 0x1F607],
+      // (v2.8: emoji newer than 2020 left out — older phones show them as empty boxes)
+      flowers: [[0x1F337, 0x1F33C], 0x1F490, 0x1F4AE, 0x1F340, 0x1F33F],
+      hearts: [0x2764, [0x1F493, 0x1F493], [0x1F495, 0x1F49F], 0x1F9E1, 0x1F90D, 0x1F49D],
+      fun: [0x1F389, 0x1F38A, 0x1F388, 0x2728, 0x1F31F, 0x2B50, 0x1F3C6, 0x1F947, 0x1F3C5, 0x1F4AA, 0x1F44F, 0x1F64C, 0x1F525, 0x1F680, 0x1F308, 0x1F381, 0x1F451, 0x1F48E, 0x1F3AF, 0x1F4AF, 0x1F44D, 0x1F918, 0x1F57A, 0x1F483],
     },
     CELEBRATE_PIECES: [28, 46],       // v2.0: random number of falling pieces between these
     CELEBRATE_TEXT: {                 // v2.0: banner text, picked at random
@@ -147,6 +161,7 @@
     profile: { name: '', goal: '', birthday: '' }, // v2.1: asked on first open; only name is required
     msgLang: 'hinglish',
     bot: true,              // v2.3: Buddy bot on screen
+    onlineQuotes: true,     // v2.8: fetch fresh quotes when online (kept on this device for offline)
     splash: true,           // v2.7: animated welcome when the app opens
     botVoice: 'beep',       // v2.3: 'beep' | 'speak' (phone voice) | 'off'
     greetStyle: 'compact',  // v2.3: greeting on Today: 'off' | 'compact' (one line) | 'full' (card)

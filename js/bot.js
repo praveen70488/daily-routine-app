@@ -40,7 +40,9 @@
   const clean = (t) => t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim(); // for the voice
   function lines() {
     const c = DR.coach, g = c.greeting(), k = DR.store.today();
-    return [`${g.title} ${g.emoji} ${g.sub}`, c.coachLine(k), '💭 ' + c.thought(), DR.coach.t('cheer.step', { pct: DR.store.dayScore(k).pct })];
+    // return [`${g.title} ${g.emoji} ${g.sub}`, c.coachLine(k), '💭 ' + c.thought(), DR.coach.t('cheer.step', { pct: DR.store.dayScore(k).pct })];  (v2.3)
+    const V = DR.variety, q = V && V.quote(); // v2.8: online quote (no repeats) and generated lines
+    return [`${g.title} ${g.emoji} ${g.sub}`, c.coachLine(k), q ? '💬 ' + q : '💭 ' + c.thought(), c.mix(), DR.store.dayScore(k).pct > 0 ? DR.coach.t('cheer.step', { pct: DR.store.dayScore(k).pct }) : c.mix(), c.mix()]; // no "0%! keep going"
   }
   function nextLine() { const L = lines(); const t = L[turn % L.length]; turn++; return t; }
 
