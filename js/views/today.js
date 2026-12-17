@@ -214,7 +214,8 @@
     // root.replaceChildren(nav, nowCard(k) || '', head, ...list.filter(Boolean), note);  (v1.5)
     // root.replaceChildren(nav, (k === t && DR.app.backupCard()) || '', score.rest ? '' : nowCard(k) || '', head, ...list.filter(Boolean), note);  (v1.6)
     // (v2.0 order had no greeting)
-    root.replaceChildren(greetCard(k), nav, (k === t && DR.app.backupCard()) || '', reportCard(k) || '', score.rest ? '' : nowCard(k) || '', head, ...list.filter(Boolean), note);
+    // root.replaceChildren(greetCard(k), nav, (k === t && DR.app.backupCard()) || '', reportCard(k) || '', score.rest ? '' : nowCard(k) || '', head, ...list.filter(Boolean), note);  (v2.1)
+    root.replaceChildren(greetCard(k), nav, (k === t && DR.app.backupCard()) || '', reportCard(k) || '', score.rest ? '' : nowCard(k) || '', (k === t && DR.run && DR.run.todayCard()) || '', head, ...list.filter(Boolean), note); // v2.2: Running card
     if (!list.some(Boolean)) root.append(h('p.empty', null, 'No routine items for this day. Add them in Settings → Routine.'));
   }
 

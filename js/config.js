@@ -16,7 +16,8 @@
     // APP_VERSION: '1.8',
     // APP_VERSION: '1.9',
     // APP_VERSION: '2.0',
-    APP_VERSION: '2.1',
+    // APP_VERSION: '2.1',
+    APP_VERSION: '2.2',
     SCHEMA_VERSION: 1,
     STORAGE_KEY: 'dr.data.v1',        // synced data: settings, routine, logs
     LOCAL_KEY: 'dr.local.v1',          // device-only: sync config, token, PIN hash
@@ -68,6 +69,15 @@
     GREET_HOURS: { morning: 4, afternoon: 12, evening: 17, night: 21 }, // v2.1: greeting starts at these hours
     NAME_MAX: 40,
     DEMO_PROFILE: { name: 'Friend', goal: 'Fit body & clear skin', birthday: '' }, // v2.1: profile used inside the demo                     // v2.1: longest name accepted
+    // v2.2: running tracker (js/run.js)
+    RUN_MAX_ACC_M: 35,                // ignore GPS fixes less accurate than this
+    RUN_MIN_STEP_M: 4,                // ignore movement smaller than this (standing still)
+    RUN_MAX_SPEED: 9,                 // m/s; faster jumps are bad fixes or a vehicle
+    RUN_MIN_SAVE_M: 50,               // shorter runs are not saved
+    RUN_PACE_MIN_M: 50,               // show pace after this distance
+    RUN_GPS_TIMEOUT_MS: 20000,
+    RUN_LIST_MAX: 10,                 // runs listed in Stats
+    RUN_ITEM: { section: 'exercise', text: 'Running', target: 2, step: 0.5 }, // item created if missing (target in km)
     TICK_MS: 60000,                   // how often the "Now" strip refreshes (only while the app is visible)
   };
   DR.CONFIG.GUIDE_URL = 'docs/Guide-v' + DR.CONFIG.APP_VERSION + '.html';
@@ -91,13 +101,16 @@
     ui: { gridMode: 'month', rangeStart: '', rangeEnd: '', reportSeen: '' }, // Grid tab choices; v1.7 reportSeen = week start whose report card was closed
     notify: { enabled: false },       // app notifications on this device
     backup: { last: 0, snoozeUntil: 0 }, // v1.6: when a backup file was last made on this device
+    runLive: null,                    // v2.2: a run in progress on this device
   };
 
   // Synced settings defaults.
   DR.DEFAULT_SETTINGS = {
     title: 'Daily Routine',
     profile: { name: '', goal: '', birthday: '' }, // v2.1: asked on first open; only name is required
-    msgLang: 'hinglish',    // v2.1: 'hinglish' or 'english' — language of greetings and motivation (coach.js)
+    msgLang: 'hinglish',
+    runTracker: true,       // v2.2: Running card on Today
+    runItemId: '',          // v2.2: id of the Running number item    // v2.1: 'hinglish' or 'english' — language of greetings and motivation (coach.js)
     motto: 'Discipline + Consistency = Transformation',
     startDate: '',          // set to the first day the app is used
     weekStart: 1,           // 0 = Sunday, 1 = Monday

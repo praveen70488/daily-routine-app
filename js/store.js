@@ -34,6 +34,7 @@
     local.sync = Object.assign(DR.clone(DR.LOCAL_DEFAULTS.sync), l.sync || {});
     local.ui = Object.assign(DR.clone(DR.LOCAL_DEFAULTS.ui), l.ui || {});
     local.backup = Object.assign(DR.clone(DR.LOCAL_DEFAULTS.backup), l.backup || {}); // v1.6
+    if (!('runLive' in l)) local.runLive = null; // v2.2
     if (!data.settings.startDate) { data.settings.startDate = DR.todayKey(data.settings.dayStartHour); persist(); }
   }
   // function persist() { localStorage.setItem(C.STORAGE_KEY, JSON.stringify(data)); }  (v1.2)

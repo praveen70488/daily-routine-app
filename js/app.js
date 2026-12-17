@@ -457,6 +457,7 @@
     updateNowStrip(); updateNet();
     DR.lock.init();
     onboard(); birthdayCheck(); // v2.1
+    if (DR.run) DR.run.init(); // v2.2: resumes a run that was in progress
     render();
     DR.sync.init();
     if (DR.notify) DR.notify.init();
@@ -469,6 +470,6 @@
   // DR.app = { render, setTheme, applyLook, applyTitle, setDemo, updateThemeBtn, updateNowStrip, skipRender: false, lastRoute: '' };  (v1.4)
   // DR.app = { render, setTheme, applyLook, applyTitle, setDemo, updateThemeBtn, updateNowStrip, ticker, nowLines, skipRender: false, lastRoute: '' };  (v1.5)
   DR.app = { render, setTheme, applyLook, applyTitle, setDemo, updateThemeBtn, updateNowStrip, ticker, nowLines,
-    setVal, backupCard, shareBackup, downloadBackup, lastBackupText, celebrate, markDone, shareProgress, onboard, skipRender: false, lastRoute: '' };
+    setVal, backupCard, shareBackup, downloadBackup, lastBackupText, celebrate, checkCelebrate, markDone, shareProgress, onboard, skipRender: false, lastRoute: '' };
   document.addEventListener('DOMContentLoaded', init);
 })();

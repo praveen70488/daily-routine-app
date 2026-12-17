@@ -67,7 +67,7 @@ The user approved all 9 suggestions plus putting back "Go to list". They are spl
   - Settings → Profile; the demo uses `CONFIG.DEMO_PROFILE`
   - GIFs not used: external GIF services need an API key and internet, and break offline. Animated emoji stickers are used instead.
 
-## Next — v2.2 Running tracker (user said "dono karde")
+## v2.2 Running tracker ✅ done (user said "dono karde")
 1. Manual: a "Running" number item (km) that the user can tick with +/− (already possible through the Routine editor). The app creates it automatically in the Exercise section if it is missing, the first time a run is saved.
 2. GPS tracker:
    - Start / Pause / Stop on a Run screen (Today card → "🏃 Start run")
@@ -76,3 +76,5 @@ The user approved all 9 suggestions plus putting back "Go to list". They are spl
    - on Stop, km are added to the Running item for today, the run is saved in `logs[k].runs` and a celebration plays
    - limits to explain: tracking stops if the screen locks or the app is switched (browser limit); GPS uses battery
    - Stats: runs list and total km
+- Built as `js/run.js` (`DR.run`): `local.runLive` keeps a run going across reloads, `settings.runItemId`, `settings.runTracker`, `CONFIG.RUN_*`, coach `run.*` messages. The Today `todayCard`, Stats `statsCard` (#runs) and run screen are `dialog.run` (Esc cannot close it).
+- Tested with simulated GPS: 12 × 10 m = 0.12 km, a 1 km jump ignored, pace shown, resume after a reload, pause, save into the item and `logs[k].runs`, manual +1.5 km, Stats card. axe 0 on the run screen.

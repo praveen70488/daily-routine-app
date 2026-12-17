@@ -55,6 +55,7 @@
       // h('label.check', null, settingInput('celebrate', { type: 'checkbox' }), ' Celebrate a 100% day (confetti)')); // v1.8
       // v2.0: celebrations at every step, at 100% and for each extra tick after 100%
       h('label.check', null, settingInput('celebrate', { type: 'checkbox' }), ' Celebrations (falling petals, hearts, smileys…)'),
+      h('label.check', null, settingInput('runTracker', { type: 'checkbox' }), ' Show the Running card on Today (GPS run + add km)'), // v2.2
       field('Celebrate every (%)', h('select', { onchange: (e) => DR.store.setSetting('celebrateStep', Number(e.target.value)) },
         [[10, 'Every 10%'], [20, 'Every 20%'], [25, 'Every 25%'], [50, 'Every 50%'], [0, 'Only at 100%']].map(([v, t]) => h('option', { value: v, selected: Number(S.celebrateStep) === v }, t))),
         'After 100%, every extra tick (more water, a weekly task) also celebrates.'),

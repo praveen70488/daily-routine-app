@@ -536,6 +536,30 @@ h3.sub { font-size: .9rem; margin-top: 4px; }
 @keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-10deg); } }
 .btn.big { font-size: 1.05rem; padding: 12px 18px; }
 
+/* ================= v2.2: running tracker ================= */
+.run-card { display: grid; gap: 8px; }
+.run-card-main { display: flex; align-items: center; gap: 10px; }
+.run-card-icon { font-size: 1.8rem; animation: floaty 2.4s ease-in-out infinite; }
+.run-card .btn-row { margin: 0; }
+.run { border: 0; padding: 22px; inline-size: min(96vw, 460px); border-radius: 24px; background: var(--surface); color: var(--text); box-shadow: var(--shadow); text-align: center; }
+.run::backdrop { background: color-mix(in oklab, var(--accent) 50%, black 45%); }
+.run-head { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.run-head h2 { margin: 0; font-size: 1.2rem; }
+.run-runner { font-size: 2.4rem; display: inline-block; animation: runbob .5s ease-in-out infinite alternate; }
+.run.paused .run-runner { animation: none; filter: grayscale(1); }
+@keyframes runbob { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-5px) rotate(4deg); } }
+.run-gps { margin: 6px 0 0; font-size: .85rem; color: var(--muted); }
+.run-big { margin: 14px 0 6px; display: flex; align-items: baseline; justify-content: center; gap: 6px; }
+.run-km { font-size: 4.2rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; color: var(--accent-ink); }
+.run-unit { font-size: 1.3rem; font-weight: 700; color: var(--muted); }
+.run-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0; }
+.run-row > div { background: var(--accent-soft); border-radius: 14px; padding: 10px; display: grid; }
+.run-row span { font-size: 1.6rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+.run-row small { color: var(--muted); }
+.run-btns { justify-content: center; }
+.run-stop { background: var(--danger); border-color: var(--danger); color: var(--on-danger, #fff); }
+.run-list { display: grid; gap: 6px; margin-top: 10px; font-size: .9rem; }
+
 @media (forced-colors: active) {
   .cell.done, .b1, .b2, .b3, .b4, .bar-fill { forced-color-adjust: none; }
 }

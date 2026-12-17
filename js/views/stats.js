@@ -198,6 +198,7 @@
       weekReportCard(), // v1.7
       heatmap(),
       bodyCard(), // v1.7
+      DR.run ? DR.run.statsCard() : null, // v2.2
       h('div.card-head.range-bar', null, h('h2.card-title', null, 'Breakdown'), pick),
       h('div.two-col', null,
         card('By section', listBars(st.sections().filter((x) => x.items.some((i) => i.active)).map((x) => ({ label: (x.icon ? x.icon + ' ' : '') + x.name, pct: st.sectionRate(x, range) })))),
