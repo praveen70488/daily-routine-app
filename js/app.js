@@ -468,13 +468,28 @@
     DR.lock.init();
     onboard(); birthdayCheck(); // v2.1
     if (DR.run) DR.run.init(); // v2.2: resumes a run that was in progress
-    if (DR.bot) DR.bot.tick(true); // v2.3: Buddy says hello
+    // if (DR.bot) DR.bot.tick(true); // v2.3: Buddy says hello
+    splash(() => { if (DR.bot) DR.bot.tick(true); }); // v2.7: welcome animation first, then Buddy says hello
     render();
     DR.sync.init();
     if (DR.notify) DR.notify.init();
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('sw.js').catch((e) => console.warn('SW not registered', e));
     }
+  }
+
+  // ---------- v2.7: welcome animation on open ----------
+  // The markup is in index.html so it shows on the very first paint; here it gets the title + greeting and leaves.
+  function splash(done) {
+    const el = DR.$('#splash'), S = DR.store.S();
+    if (!el) return done();
+    if (!S.splash || DR.coach.needsProfile() || document.documentElement.classList.contains('no-splash')) { el.remove(); return done(); } // first start: the name dialog is the welcome
+    el.querySelector('.sp-title').textContent = S.title;
+    if (!DR.coach.needsProfile()) { const g = DR.coach.greeting(); el.querySelector('.sp-hello').textContent = `${g.emoji} ${g.title}`; }
+    let gone = false;
+    const leave = () => { if (gone) return; gone = true; el.classList.add('out'); setTimeout(() => { el.remove(); done(); }, 380); };
+    el.addEventListener('pointerdown', leave); // tap to skip
+    setTimeout(leave, DR.CONFIG.SPLASH_MS);
   }
 
   // DR.app = { render, setTheme, applyLook, applyTitle, skipRender: false, lastRoute: '' };  (v1.2)

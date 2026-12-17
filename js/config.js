@@ -18,7 +18,8 @@
     // APP_VERSION: '2.0',
     // APP_VERSION: '2.1',
     // APP_VERSION: '2.2',
-    APP_VERSION: '2.6',
+    APP_VERSION: '2.7',
+    // APP_VERSION: '2.6',
     // APP_VERSION: '2.5',
     // APP_VERSION: '2.4',
     // APP_VERSION: '2.3',
@@ -84,6 +85,7 @@
     RUN_GPS_TIMEOUT_MS: 20000,
     RUN_LIST_MAX: 10,                 // runs listed in Stats
     RUN_ITEM: { section: 'exercise', text: 'Running', target: 2, step: 0.5 }, // item created if missing (target in km)
+    RUN_KALMAN_Q: 4,                  // v2.7: GPS smoothing — how fast (m/s) the runner can change position; lower = smoother, more lag
     RUN_KM_FROM_M: 1000,              // v2.5: below this the run shows metres, then km
     // RUN_STEP_THRESH: 1.6,          // v2.5 (too sensitive: a light shake counted)
     RUN_STEP_THRESH: 2.2,             // v2.6: smoothed m/s² above the average needed for a footstep peak
@@ -110,6 +112,7 @@
     BOT_SAY_MS: 4500,                 // bubble stays this long (+ typing time)
     BOT_DRAG_PX: 6,                   // finger movement that counts as a drag, not a tap
     BOT_FIRST_MS: 900,                // first greeting after opening
+    SPLASH_MS: 1700,                  // v2.7: welcome animation length on app open (tap skips it)
     BOT_BUBBLE_MIN_W: 170,            // v2.6: narrower space beside Buddy → the bubble goes above/below instead
     BOT_BUBBLE_MAX_W: 300,            // v2.6: widest a floating bubble gets
     TICK_MS: 60000,                   // how often the "Now" strip refreshes (only while the app is visible)
@@ -144,6 +147,7 @@
     profile: { name: '', goal: '', birthday: '' }, // v2.1: asked on first open; only name is required
     msgLang: 'hinglish',
     bot: true,              // v2.3: Buddy bot on screen
+    splash: true,           // v2.7: animated welcome when the app opens
     botVoice: 'beep',       // v2.3: 'beep' | 'speak' (phone voice) | 'off'
     greetStyle: 'compact',  // v2.3: greeting on Today: 'off' | 'compact' (one line) | 'full' (card)
     runTracker: true,       // v2.2: Running card on Today

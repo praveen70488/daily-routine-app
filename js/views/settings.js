@@ -57,6 +57,7 @@
       h('label.check', null, settingInput('celebrate', { type: 'checkbox' }), ' Celebrations (falling petals, hearts, smileys…)'),
       // v2.3: Buddy bot + greeting size
       h('label.check', null, settingInput('bot', { type: 'checkbox' }), ' Show Buddy 🤖 (tap to talk, drag to move, double-tap to send it home)'),
+      h('label.check', null, settingInput('splash', { type: 'checkbox' }), ' Welcome animation when the app opens ✨'), // v2.7
       field('Buddy sound', h('select', { onchange: (e) => DR.store.setSetting('botVoice', e.target.value) },
         // [['beep', 'Beep-boop 🔊'], ['speak', 'Speak the message (phone voice) 🗣️'], ['off', 'Silent 🔇']]
         [['beep', 'Beep-boop 🔊'], ['speak', 'Speaks aloud 🗣️'], ['off', 'Silent 🔇']].map(([v, t]) => h('option', { value: v, selected: (S.botVoice || 'beep') === v }, t)))),

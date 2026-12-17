@@ -106,3 +106,8 @@ The user approved all 9 suggestions plus putting back "Go to list". They are spl
 - Buddy speaks inside the greeting line when at home (user screenshot: the bubble hid the greeting text).
 - Next: animated splash + icon, then endless online variety.
 - Step counter rewritten (user: a light shake added steps): smoothing, push-phase length, rhythm confirmation, GPS cap.
+
+## v2.7 — DONE
+- Welcome animation on open (logo draws itself, greeting by name, tap to skip, setting). Logo itself unchanged (needs owner approval to redesign).
+- GPS Kalman smoothing (wobbly 200 m test: 321 m → 219 m). Step counter checked against the user's research (min gap, 2 s max, 8-step rhythm, debounce, GPS cap).
+- Next: v2.8 endless variety (online quotes, more emojis/petals).

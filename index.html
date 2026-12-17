@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
   <script>try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark'; } catch (e) {}</script>
+  <!-- v2.7: skip the welcome animation before first paint when it is turned off -->
+  <script>try { const d = JSON.parse(localStorage.getItem('dr.data.v1') || '{}'); if (d.settings && d.settings.splash === false) document.documentElement.classList.add('no-splash'); } catch (e) {}</script>
   <title>Daily Routine</title>
   <!-- <meta name="description" content="Daily routine tracker"> -->
   <meta name="description" content="Daily routine tracker by Praveen Sharma">
@@ -22,6 +24,18 @@
   <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
+  <!-- v2.7: welcome animation (the app logo draws itself), removed by app.js -->
+  <div id="splash" aria-hidden="true">
+    <svg class="sp-logo" viewBox="0 0 512 512" focusable="false">
+      <rect class="sp-tile" width="512" height="512" rx="112" fill="#2370cd"/>
+      <circle cx="256" cy="256" r="150" fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-width="36"/>
+      <path class="sp-ring" d="M256 106 a150 150 0 1 1 -141 99" fill="none" stroke="#ffffff" stroke-width="36" stroke-linecap="round" pathLength="100"/>
+      <path class="sp-check" d="M188 262 l48 48 l92 -100" fill="none" stroke="#ffffff" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" pathLength="100"/>
+    </svg>
+    <p class="sp-title">Daily Routine</p>
+    <p class="sp-hello"></p>
+    <span class="sp-dots"><i></i><i></i><i></i></span>
+  </div>
   <a class="skip" href="#view">Skip to content</a>
 
   <header class="topbar">

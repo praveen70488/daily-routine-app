@@ -649,6 +649,26 @@ body:has(> .bot) .greet-line { padding-inline-end: 84px; } /* keep the line clea
 .bot-bubble[data-side="above"]::after { bottom: -7px; left: calc(var(--tail, 20px) - 5px); border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); }
 .bot-bubble.sr-only::after { display: none; }
 
+/* ================= v2.7: welcome animation ================= */
+#splash { position: fixed; inset: 0; z-index: 200; display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center;
+  background: radial-gradient(circle at 50% 40%, var(--accent-soft, #e3edfb), var(--bg, #f4f6fa) 70%); transition: opacity .35s ease, transform .35s ease; }
+.no-splash #splash { display: none; }
+#splash.out { opacity: 0; pointer-events: none; } /* v2.7: fade only — scaling up overflowed the screen edge for a moment */
+.sp-logo { inline-size: 112px; block-size: 112px; filter: drop-shadow(0 12px 24px rgb(35 112 205 / .35)); animation: sp-in .6s cubic-bezier(.2, 1.6, .4, 1) both; }
+.sp-tile { fill: var(--accent, #2370cd); }
+.sp-ring { stroke-dasharray: 100; stroke-dashoffset: 100; animation: sp-draw .7s .25s ease-out forwards; }
+.sp-check { stroke-dasharray: 100; stroke-dashoffset: 100; animation: sp-draw .35s .85s ease-out forwards; }
+.sp-title { margin: 6px 0 0; font-size: 1.5rem; font-weight: 800; color: var(--text, #14223b); animation: sp-up .5s .35s ease both; }
+.sp-hello { margin: 0; min-block-size: 1.4em; font-weight: 600; color: var(--accent-ink, #1a4f91); animation: sp-up .5s .6s ease both; }
+.sp-dots { display: flex; gap: 6px; margin-top: 8px; }
+.sp-dots i { inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--accent, #2370cd); animation: sp-dot 1s ease-in-out infinite; }
+.sp-dots i:nth-child(2) { animation-delay: .15s; } .sp-dots i:nth-child(3) { animation-delay: .3s; }
+@keyframes sp-in { 0% { transform: scale(.3) rotate(-20deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes sp-draw { to { stroke-dashoffset: 0; } }
+@keyframes sp-up { from { transform: translateY(12px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes sp-dot { 0%, 100% { transform: translateY(0); opacity: .4; } 50% { transform: translateY(-6px); opacity: 1; } }
+@media print { #splash { display: none; } }
+
 @media (forced-colors: active) {
   .cell.done, .b1, .b2, .b3, .b4, .bar-fill { forced-color-adjust: none; }
 }

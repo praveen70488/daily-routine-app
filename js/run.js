@@ -74,15 +74,35 @@
     const c = p.coords, pt = { lat: c.latitude, lon: c.longitude, t: p.timestamp || Date.now(), acc: c.accuracy };
     L.gps = Math.round(c.accuracy);
     if (c.accuracy > C().RUN_MAX_ACC_M) { saveLive(L); return paint(); } // too rough: wait for a better fix
+    // if (L.last) {  (v2.2 — raw GPS points; wobble could add false metres)
+    //   const d = haversine(L.last, pt), dt = Math.max(1, (pt.t - L.last.t) / 1000);
+    //   if (d / dt > C().RUN_MAX_SPEED) { saveLive(L); return paint(); }
+    //   if (d < Math.max(C().RUN_MIN_STEP_M, c.accuracy / 2)) { saveLive(L); return paint(); }
+    // v2.7: a jump is still rejected on the raw point, then the point goes through a small Kalman filter
+    // (each fix weighted by its accuracy) and distance is measured on the smoothed path.
+    if (L.last) { const dt = Math.max(1, (pt.t - L.last.t) / 1000); if (haversine(L.last, pt) / dt > C().RUN_MAX_SPEED) { saveLive(L); return paint(); } } // a jump (bad fix or vehicle)
+    const f = kalman(L, pt);
     if (L.last) {
-      const d = haversine(L.last, pt), dt = Math.max(1, (pt.t - L.last.t) / 1000);
-      if (d / dt > C().RUN_MAX_SPEED) { saveLive(L); return paint(); } // a jump (bad fix or vehicle): ignore this point
-      if (d < Math.max(C().RUN_MIN_STEP_M, c.accuracy / 2)) { saveLive(L); return paint(); } // standing still / jitter
+      const d = haversine(L.last, f);
+      if (d < Math.max(C().RUN_MIN_STEP_M, f.acc / 2)) { saveLive(L); return paint(); } // standing still / jitter: wait until we really moved
       const kmBefore = Math.floor(L.m / 1000);
       L.m += d;
       if (Math.floor(L.m / 1000) > kmBefore) milestone(Math.floor(L.m / 1000)); // v2.5: every whole km
     }
-    L.last = pt; saveLive(L); paint();
+    // L.last = pt; saveLive(L); paint();  (v2.2)
+    L.last = f; saveLive(L); paint();
+  }
+  // v2.7: 1-D Kalman filter on lat/lon (the usual approach in running apps); state kept in runLive.kf so a reload continues it
+  function kalman(L, pt) {
+    const acc2 = Math.max(1, pt.acc) ** 2, q = C().RUN_KALMAN_Q;
+    let k = L.kf;
+    if (!k) k = L.kf = { lat: pt.lat, lon: pt.lon, v: acc2, t: pt.t };
+    else {
+      const dt = Math.max(0, (pt.t - k.t) / 1000); k.v += dt * q * q;
+      const g = k.v / (k.v + acc2);
+      k.lat += g * (pt.lat - k.lat); k.lon += g * (pt.lon - k.lon); k.v *= 1 - g; k.t = pt.t;
+    }
+    return { lat: k.lat, lon: k.lon, t: pt.t, acc: Math.sqrt(k.v) };
   }
   function onErr(e) {
     // const msg = e.code === 1 ? 'Location permission denied — allow it for this site in browser settings.' : e.code === 2 ? 'No GPS signal yet. Go outside / turn on Location.' : 'Waiting for GPS…';  (v2.2)
@@ -265,7 +285,7 @@
     open();
     if (st().S().runAutoLock) lock(true); // v2.6
   }
-  function pause() { const L = live(); L.acc = elapsed(L); L.paused = true; L.segStart = 0; L.last = null; saveLive(L); watch(false); paint(); }
+  function pause() { const L = live(); L.acc = elapsed(L); L.paused = true; L.segStart = 0; L.last = null; L.kf = null; saveLive(L); watch(false); paint(); }
   function resume() { const L = live(); L.paused = false; L.segStart = Date.now(); saveLive(L); watch(true); paint(); }
   function finish(save) {
     const L = live(); if (!L) return close();
