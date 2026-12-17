@@ -405,9 +405,13 @@
       h('button.btn' + (on ? '.ghost' : ''), { type: 'button', onclick: () => DR.app.setDemo(!on) }, on ? 'Exit demo' : 'Start demo'));
   }
 
+  // v2.4: '2026' or '2026–2027'
+  function copyYears() { const a = DR.CONFIG.COPYRIGHT_YEAR, b = new Date().getFullYear(); return b > a ? a + '–' + b : String(a); }
+
   function about() {
     return group('about', 'About & help',
       h('p', null, `Daily Routine v${DR.CONFIG.APP_VERSION}`),
+      h('p.muted', null, `Made by ${DR.CONFIG.APP_AUTHOR} · © ${copyYears()} ${DR.CONFIG.APP_AUTHOR}. All rights reserved.`), // v2.4
       // h('p', null, h('a', { href: DR.CONFIG.GUIDE_URL, target: '_blank', rel: 'noopener' }, 'Open the user guide (English / Hinglish)')));
       h('div.btn-row', null,
         h('a.btn', { href: '#help' }, 'Open user guide here'),

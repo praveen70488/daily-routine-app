@@ -1,4 +1,4 @@
-# CODEMAP — Daily Routine v2.3
+# CODEMAP — Daily Routine v2.4
 
 Upgrade plan and progress (v1.6–v1.8): `Upgrade-Status.md`.
 
@@ -31,7 +31,7 @@ No build step: plain HTML/CSS/JS, classic scripts sharing one global `DR`. Load 
 Tokens at top (`light-dark()`, `--accent` from Settings), then an `@supports not light-dark()` fallback with plain light/dark values — change colours in both places. Then: top bar & nav, building blocks, Today, Month grid, Stats, Settings, dialogs/toasts/lock. Then the **v1.3 block**, **v1.4 block** (Now strip/card, status) **v1.5 block** (`.ticker`/`.tick-line` slide-up, compact `.now-card`) **v1.6 block** (Undo toast, rest day, `.backup-card`) and **v1.7 block** (report, body, notes) **v1.8 block** (`.confetti`) and **v1.9 block** (`.swatches`), **v2.1 block** (greeting, `.onboard`, stickers), **v2.2 block** (`.run`, `.run-card`), **v2.3 block** (`.bot`, `.bot-bubble`, `.greet-line`) (compact sizes, demo bar, `.seg`, grid `.wide` week sizes, stats `.cols`/`.two-col`, native help styles) — later rules override earlier ones. Print/forced-colors at the end.
 
 ## docs/
-- `Guide-v2.3.html` — user guide, English/Hinglish toggle. Shown in the Help tab and cached for offline. Rename with each version (`GUIDE_URL` follows `APP_VERSION`).
+- `Guide-v2.4.html` — user guide, English/Hinglish toggle. Shown in the Help tab and cached for offline. Rename with each version (`GUIDE_URL` follows `APP_VERSION`).
 
 ## Data shapes
 - `dr.data.v1` (synced): `{schema, settings, routine:{sections:[{id,name,time,icon,items:[{id,text,time,type,target,unit,step,freq,days,active,since}]}],updatedAt}, logs:{'YYYY-MM-DD':{v:{itemId:true|number},note,u}}}`
@@ -45,6 +45,9 @@ Tokens at top (`light-dark()`, `--accent` from Settings), then an `@supports not
 - Scoring / streak rules → `store.js` `dayScore`, `meetsGoal`, `streaks`.
 - Sync behaviour → `sync.js`; merge rules → `store.js` `merge`.
 - Release → bump `APP_VERSION` in `config.js`, rename guide file, update this header.
+
+## Test status (v2.4)
+- Branding only: html-validate clean, full device + axe run pass, About shows "Made by Praveen Sharma · © 2026 …", v23 pass.
 
 ## Test status (v2.3)
 - v2.3 Buddy test (Pixel 7 + desktop): sits top right, greets in a bubble on open and hides it, tap gives a new line, drag saves the position and survives a reload, double-tap resets, jumps on celebrations, the Settings switch removes/returns it, one-line greeting on Today. axe 0. v15–v22 and the full device + axe run pass. Not tested: real phone sound/voice, touch dragging on a real phone.

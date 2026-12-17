@@ -18,7 +18,10 @@
     // APP_VERSION: '2.0',
     // APP_VERSION: '2.1',
     // APP_VERSION: '2.2',
-    APP_VERSION: '2.3',
+    APP_VERSION: '2.4',
+    // APP_VERSION: '2.3',
+    APP_AUTHOR: 'Praveen Sharma',   // v2.4: shown in About, guide and metadata
+    COPYRIGHT_YEAR: 2026,           // v2.4: first year; About shows 'first–current'
     SCHEMA_VERSION: 1,
     STORAGE_KEY: 'dr.data.v1',        // synced data: settings, routine, logs
     LOCAL_KEY: 'dr.local.v1',          // device-only: sync config, token, PIN hash

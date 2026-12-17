@@ -1,7 +1,7 @@
 {
   "name": "Daily Routine",
   "short_name": "Routine",
-  "description": "Daily routine tracker",
+  "description": "Daily routine tracker by Praveen Sharma",
   "id": "./",
   "start_url": "./#today",
   "scope": "./",

@@ -86,7 +86,7 @@ The user approved all 9 suggestions plus putting back "Go to list". They are spl
    - tap → it speaks again (new line) with a sound: beep, or a spoken voice via speechSynthesis (setting)
    - idle animations (blink, wave), and it jumps during celebrations
    - the greeting card becomes optional (off by default) or a slim one-line version
-2. v2.4 **Branding and metadata**:
+2. v2.4 **Branding and metadata** — **DONE** except the history rewrite (meta author/copyright in index.html and the guide, manifest, README, guide footer, Settings → About; `CONFIG.APP_AUTHOR`, `CONFIG.COPYRIGHT_YEAR`; no AI mentions left in the files; no LICENSE file yet, the licence type is the owner's choice):
    - "Praveen Sharma" as author and copyright: meta author, manifest, README, guide footer, About, LICENSE
    - no AI mentions anywhere
    - commit history still shows the earlier "Claude" author: rewriting it needs a force-push, so ask the user first
