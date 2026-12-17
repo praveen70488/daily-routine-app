@@ -116,3 +116,6 @@ The user approved all 9 suggestions plus putting back "Go to list". They are spl
 - Endless variety: online quotes (cached, no repeats), generated Buddy lines (1,200 combos per language), bigger emoji pools, petal colours.
 - Not done: GIFs (need a Tenor/Giphy API key from the owner).
 - All planned items v2.3–v2.8 complete. Open questions: rewrite history to remove old 'Claude' author (force-push)? Licence file?
+
+## Licence — DONE
+- Owner chose: nobody may use the code. Added a proprietary `LICENSE` (all rights reserved) and a README line. Repo is still public (needed for free GitHub Pages).
