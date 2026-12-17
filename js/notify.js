@@ -15,7 +15,8 @@
   function todayList() {
     const st = DR.store, k = st.today(), S = st.S(), out = [];
     const minus = (t, m) => { const [H, M] = t.split(':').map(Number); const x = H * 60 + M - m; if (x < 0) return null; return DR.pad(Math.floor(x / 60)) + ':' + DR.pad(x % 60); };
-    for (const s of st.sections()) {
+    // for (const s of st.sections()) {  (v1.6)
+    for (const s of st.sectionsFor(k)) { // v1.7: weekend times, section days
       const items = s.items.map((i) => Object.assign({ section: s }, i)).filter((i) => i.freq !== 'weekly' && st.isScheduled(k, i));
       for (const it of items.filter((i) => i.time)) out.push({ at: minus(it.time, S.reminderMinutes), time: it.time, title: it.text, body: `${s.icon || ''} ${s.name} · ${DR.fmtTime(it.time)}`, items: [it] });
       const untimed = items.filter((i) => !i.time);

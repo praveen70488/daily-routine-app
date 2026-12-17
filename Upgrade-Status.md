@@ -16,15 +16,25 @@ The user approved all 9 suggestions plus putting back "Go to list". They are spl
   - Today reminder card `backupCard()` when sync is off and the last backup is older than `backupReminderDays`; "Later" snoozes it.
   - `local.backup {last, snoozeUntil}`. Restore accepts .txt.
 
-## Part 2 — v1.7 (next)
+## Part 2 — v1.7 ✅ done
 - 3: Body tracker. Settings list of measurements (default Weight kg, Waist/Chest/Arms cm). Entry on Today (or a Stats card) and a line chart in Stats.
 - 5: Weekend routine. `weekendTime` on sections and items, plus section `days` and "Duplicate section". Used in `currentBlock`, Today, notify and .ics.
 - 6: Weekly report card (Sunday, or the first open of the week) and a notes history with search.
+- Built as:
+  - `store.sectionsFor(k)`: section days filter plus a weekend time swap, used by `currentBlock`, Today and notify.
+  - `isScheduled` checks section days. `buildICS` splits weekday and weekend into BYDAY rules.
+  - Editor: Weekend time on sections and items, "Show this section on" chips, Duplicate section. Settings: `weekendDays` chips.
+  - Body: `settings.measures`, `logs[k].m`, `store.setMeasure/measureSeries`, Stats `#body` card with an SVG sparkline, Settings → Body tracker group.
+  - Report: `store.weekReport(ws)`, Stats `#week-report` (‹ › weeks), Today `reportCard` once per week (`local.ui.reportSeen`).
+  - Notes: Stats → Notes `<details>` with search.
 
-## Part 3 — v1.8
+## Part 3 — v1.8 (next)
 - 2: "Done" action on the notification (Android Chrome; iOS has no actions). The SW posts to the client, or opens `./?done=<id>#today`.
 - 7: Celebration at 100% (respects reduced motion) and a shareable progress image (canvas → Web Share).
 - 9: Guide note: PIN + private data is the protection; Pages stays public.
 
 ## Files changed in v1.6
 `js/config.js`, `js/store.js`, `js/util.js`, `js/app.js`, `js/views/today.js`, `js/views/month.js`, `js/views/stats.js`, `js/views/settings.js`, `css/app.css`, `docs/Guide-v1.6.html`, `README.md`, `CODEMAP.md`
+
+## Files changed in v1.7
+`js/config.js`, `js/store.js`, `js/notify.js`, `js/views/today.js`, `js/views/stats.js`, `js/views/settings.js`, `css/app.css`, `docs/Guide-v1.7.html`, `README.md`, `CODEMAP.md`

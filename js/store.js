@@ -48,10 +48,22 @@
   function requestPersist() { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); }
 
   // Current time block for today: the last section (with a time) that has started, until the next one starts.
+  // ---------- v1.7: weekend times and section days ----------
+  const dow = (k) => DR.parseKey(k).getDay();
+  const isWeekend = (k) => (S().weekendDays || []).includes(dow(k));
+  const secOn = (k, s) => !(s.days && s.days.length) || s.days.includes(dow(k));
+  // Sections as they apply on date k: hidden sections dropped, weekend times swapped in (copies; ids unchanged).
+  function sectionsFor(k) {
+    const wk = isWeekend(k);
+    return sections().filter((s) => secOn(k, s)).map((s) => !wk ? s : Object.assign({}, s, {
+      time: s.wkTime || s.time, items: s.items.map((i) => (i.wkTime ? Object.assign({}, i, { time: i.wkTime }) : i)) }));
+  }
+
   function currentBlock() {
     if (!data.settings.highlightCurrent) return null;
     const k = today(), hm = DR.nowHM();
-    const secs = sections().filter((s) => s.time && s.items.some((i) => isScheduled(k, Object.assign({ section: s }, i)))).slice().sort((a, b) => a.time.localeCompare(b.time));
+    // const secs = sections().filter((s) => s.time ...  (v1.6)
+    const secs = sectionsFor(k).filter((s) => s.time && s.items.some((i) => isScheduled(k, Object.assign({ section: s }, i)))).slice().sort((a, b) => a.time.localeCompare(b.time));
     if (!secs.length) return null;
     let idx = -1; secs.forEach((s, i) => { if (s.time <= hm) idx = i; });
     const info = (s, i) => {
@@ -130,6 +142,32 @@
     if (on) e.rest = true; else delete e.rest;
     e.u = Date.now(); changed('log');
   }
+  // v1.7: body measurements, stored per day in logs[k].m = { measureId: number }
+  function setMeasure(k, id, v) {
+    const e = data.logs[k] || (data.logs[k] = { v: {}, note: '', u: 0 });
+    e.m = e.m || {};
+    if (v === '' || v == null || isNaN(v)) delete e.m[id]; else e.m[id] = Number(v);
+    e.u = Date.now(); changed('log');
+  }
+  const measureSeries = (id) => Object.keys(data.logs).sort().filter((k) => data.logs[k].m && data.logs[k].m[id] != null).map((k) => ({ k, v: data.logs[k].m[id] }));
+
+  // v1.7: weekly report for the week starting ws
+  function weekReport(ws) {
+    const t = today(), keys = [];
+    for (let i = 0; i < 7; i++) { const k = DR.addDays(ws, i); if (k <= t && k >= S().startDate) keys.push(k); }
+    const days = keys.map((k) => Object.assign({ k }, dayScore(k)));
+    const scored = days.filter((d) => d.total);
+    const best = scored.slice().sort((a, b) => b.pct - a.pct)[0] || null, worst = scored.slice().sort((a, b) => a.pct - b.pct)[0] || null;
+    const items = allItems().filter((i) => i.active && i.freq !== 'weekly').map((i) => {
+      let tot = 0, ok = 0; for (const k of keys) { if (isRest(k) || !isScheduled(k, i)) continue; tot++; if (isDone(k, i)) ok++; }
+      return { label: i.text, pct: tot ? Math.round((ok / tot) * 100) : null };
+    }).filter((x) => x.pct != null).sort((a, b) => b.pct - a.pct);
+    const prevKeys = []; for (let i = 7; i >= 1; i--) { const k = DR.addDays(ws, -i); if (k >= S().startDate) prevKeys.push(k); }
+    return { ws, keys, avg: avgOf(keys), prev: avgOf(prevKeys), best, worst, goalDays: scored.filter((d) => d.pct >= S().goalPercent).length,
+      perfect: scored.filter((d) => d.pct === 100).length, rest: days.filter((d) => d.rest).length, scored: scored.length,
+      top: items.slice(0, 3), low: items.slice(-3).reverse(), notes: keys.filter((k) => data.logs[k] && data.logs[k].note).length };
+  }
+
   function setNote(k, note) {
     const e = data.logs[k] || (data.logs[k] = { v: {}, note: '', u: 0 });
     e.note = note; e.u = Date.now(); changed('log');
@@ -142,6 +180,7 @@
   // Is the item expected on date k? Weekly items are handled per week, not per day.
   function isScheduled(k, item) {
     if (!item.active) return false;
+    if (item.section && !secOn(k, item.section)) return false; // v1.7: section shown only on some days
     if (item.since && k < item.since) return false;
     if (item.freq === 'days') return (item.days || []).includes(DR.parseKey(k).getDay());
     return true;
@@ -297,7 +336,7 @@
   DR.store = {
     load, persistLocal, onChange, changed, get data() { return data; }, get local() { return local; },
     S, sections, allItems, findItem, today, setSetting, routineChanged,
-    entry, val, setVal, setNote, isRest, setRest, isDone, isDoneVal, isScheduled, weeklyDoneOn, dayScore, meetsGoal,
+    entry, val, setVal, setNote, isRest, setRest, sectionsFor, isWeekend, setMeasure, measureSeries, weekReport, isDone, isDoneVal, isScheduled, weeklyDoneOn, dayScore, meetsGoal,
     streaks, avgPct, itemRate, rangeKeys, avgOf, weekCompare, monthAvg, weekdayAvg, sectionRate, countSummary, totals,
     get demo() { return demo; }, setDemo, merge, currentBlock, requestPersist,
     get lastSaved() { return lastSaved; }, get saveError() { return saveError; }, replaceData, exportJSON, importJSON, resetRoutine, resetSettings, clearAll,

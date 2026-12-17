@@ -89,6 +89,89 @@
       h('span.bar-track', null, h('span.bar-fill', { style: { inlineSize: (r.pct || 0) + '%' } })),
       h('span.bar-val', null, pctTxt(r.pct)))));
   }
+  // ---------- v1.7: weekly report ----------
+  let reportWs = ''; // week start shown in the report ('' = last full week)
+  function weekReportCard() {
+    const st = DR.store, S = st.S(), thisWs = DR.weekStartKey(st.today(), S.weekStart);
+    if (!reportWs) reportWs = DR.addDays(thisWs, -7);
+    const r = st.weekReport(reportWs), names = DR.weekdayNames('short');
+    const dayTxt = (d) => d ? `${names[DR.parseKey(d.k).getDay()]} ${DR.fmtDate(d.k, { day: 'numeric', month: 'short' })} · ${d.pct}%` : '—';
+    const go = (n) => { reportWs = DR.addDays(reportWs, 7 * n); DR.app.render(); };
+    const title = `${DR.fmtDate(reportWs, { day: 'numeric', month: 'short' })} – ${DR.fmtDate(DR.addDays(reportWs, 6), { day: 'numeric', month: 'short' })}`;
+    const row = (k, v) => h('li', null, h('span', null, k), h('b', null, v));
+    return h('section.card#week-report', null,
+      h('div.card-head', null, h('h2.card-title', null, 'Weekly report'),
+        h('div.btn-row', null,
+          h('button.icon-btn', { type: 'button', 'aria-label': 'Previous week', disabled: DR.addDays(reportWs, 6) < S.startDate, onclick: () => go(-1) }, '‹'),
+          h('span.muted', null, title),
+          h('button.icon-btn', { type: 'button', 'aria-label': 'Next week', disabled: reportWs >= thisWs, onclick: () => go(1) }, '›'))),
+      !r.keys.length ? h('p.muted', null, 'Not tracked in this week.') :
+        h('ul.status-list', null,
+          row('Average', h('span', null, pctTxt(r.avg), delta(r.avg, r.prev) ? ' · ' : '', delta(r.avg, r.prev) || '')),
+          row('Goal met', `${r.goalDays} of ${r.scored} days`),
+          row('100% days', String(r.perfect)),
+          r.rest ? row('Rest days', String(r.rest)) : null,
+          row('Best day', dayTxt(r.best)),
+          row('Weakest day', dayTxt(r.worst)),
+          row('Days with a note', String(r.notes))),
+      r.top.length ? h('div.two-col', null, card('Did best', listBars(r.top)), card('Needs work', listBars(r.low))) : null);
+  }
+
+  // ---------- v1.7: body tracker ----------
+  function svgLine(vals, label) {
+    const NS = 'http://www.w3.org/2000/svg', W = 120, H = 32;
+    const svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('class', 'spark'); svg.setAttribute('role', 'img'); svg.setAttribute('aria-label', label);
+    if (vals.length < 2) return svg;
+    const min = Math.min(...vals), max = Math.max(...vals), span = max - min || 1;
+    const pts = vals.map((v, i) => `${(i / (vals.length - 1)) * (W - 4) + 2},${H - 3 - ((v - min) / span) * (H - 6)}`).join(' ');
+    const pl = document.createElementNS(NS, 'polyline'); pl.setAttribute('points', pts); svg.append(pl);
+    return svg;
+  }
+  let bodyDate = '';
+  function bodyCard() {
+    const st = DR.store, list = st.S().measures || [];
+    if (!list.length) return null;
+    if (!bodyDate) bodyDate = st.today();
+    const cur = (st.entry(bodyDate) || {}).m || {};
+    const inputs = list.map((m) => { const last = st.measureSeries(m.id).slice(-1)[0];
+      return h('input', { type: 'number', step: 'any', min: 0, inputmode: 'decimal', value: cur[m.id] ?? '', placeholder: last ? String(last.v) : '', 'aria-label': `${m.name} (${m.unit})` }); });
+    const form = h('form.body-form', { onsubmit: (e) => { e.preventDefault();
+        list.forEach((m, i) => st.setMeasure(bodyDate, m.id, inputs[i].value === '' ? '' : Number(inputs[i].value)));
+        DR.toast('Measurements saved', 'ok'); } },
+      h('label.field', null, h('span', null, 'Date'), h('input', { type: 'date', value: bodyDate, max: st.today(), onchange: (e) => { bodyDate = e.target.value || st.today(); DR.app.render(); } })),
+      h('div.body-inputs', null, list.map((m, i) => h('label.field', null, h('span', null, `${m.name} (${m.unit})`), inputs[i]))),
+      h('button.btn', { type: 'submit' }, 'Save'));
+    const rows = list.map((m) => {
+      const ser = st.measureSeries(m.id), last = ser.slice(-1)[0], first = ser[0];
+      const ch = last && first && ser.length > 1 ? DR.round(last.v - first.v, 1) : null;
+      return h('li.body-row', null,
+        h('span.bar-label', null, m.name),
+        svgLine(ser.slice(-DR.CONFIG.BODY_CHART_POINTS).map((x) => x.v), `${m.name} trend`),
+        h('span', null, last ? h('b', null, `${last.v} ${m.unit}`) : h('span.muted', null, 'no entry'),
+          ch != null ? h('small.muted', null, ` ${ch > 0 ? '+' : ''}${ch} since ${DR.fmtDate(first.k, { day: 'numeric', month: 'short' })}`) : null));
+    });
+    return h('section.card#body', null, h('h2.card-title', null, 'Body'), h('ul.plain.body-list', null, rows), form,
+      h('p.muted.small', null, 'Leave a box empty to skip it. Edit the list in Settings → Body tracker.'));
+  }
+
+  // ---------- v1.7: notes history with search ----------
+  function notesCard() {
+    const st = DR.store;
+    const all = Object.keys(st.data.logs).filter((k) => st.data.logs[k].note).sort().reverse();
+    const ul = h('ul.plain.notes-list');
+    const fill = (q) => {
+      q = q.trim().toLowerCase();
+      const hits = all.filter((k) => !q || st.data.logs[k].note.toLowerCase().includes(q)).slice(0, DR.CONFIG.NOTES_MAX);
+      ul.replaceChildren(...(hits.length ? hits.map((k) => h('li', null,
+        h('button.linkish', { type: 'button', onclick: () => { DR.views.today.setDate(k); location.hash = '#today'; } }, DR.fmtDate(k, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })),
+        h('p', null, st.data.logs[k].note))) : [h('li.muted', null, q ? 'No note matches.' : 'No notes yet. Write one at the bottom of Today.')]));
+    };
+    fill('');
+    return h('details.card.all-items', null, h('summary', null, h('h2.card-title', null, `Notes (${all.length})`)),
+      h('input', { type: 'search', placeholder: 'Search notes…', 'aria-label': 'Search notes', oninput: (e) => fill(e.target.value) }), ul);
+  }
+
   function render(root) {
     const st = DR.store, s = st.streaks(), today = st.dayScore(st.today());
     const wk = st.weekCompare(), tot = st.totals();
@@ -111,7 +194,9 @@
         tile('Active days', String(tot.active), `${tot.zero} missed fully` + (tot.rest ? ` · ${tot.rest} rest` : '')),
         tile('Total ticks', String(tot.ticks), 'since ' + DR.fmtDate(st.S().startDate, { day: 'numeric', month: 'short' }))),
       trend(),
+      weekReportCard(), // v1.7
       heatmap(),
+      bodyCard(), // v1.7
       h('div.card-head.range-bar', null, h('h2.card-title', null, 'Breakdown'), pick),
       h('div.two-col', null,
         card('By section', listBars(st.sections().filter((x) => x.items.some((i) => i.active)).map((x) => ({ label: (x.icon ? x.icon + ' ' : '') + x.name, pct: st.sectionRate(x, range) })))),
@@ -122,7 +207,8 @@
       counts.length ? card('Number goals', h('ul.plain', null, counts.map((c) => { const x = st.countSummary(c, range);
         return h('li', null, h('b', null, c.text), h('span.muted', null, ` — avg ${x.avg} ${c.unit || ''}/day · target met ${x.met} of ${x.days} days`)); }))) : null,
       h('details.card.all-items', null, h('summary', null, h('h2.card-title', null, `All items (${items.length})`)),
-        h('p.muted.small', null, 'Lowest first.'), listBars(items)));
+        h('p.muted.small', null, 'Lowest first.'), listBars(items)),
+      notesCard()); // v1.7
   }
 
   DR.views.stats = { title: 'Stats', render };

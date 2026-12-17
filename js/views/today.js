@@ -86,6 +86,23 @@
       b.next ? h('span.now-next', null, `Next: ${b.next.icon || ''} ${b.next.name} at ${DR.fmtTime(b.next.time)}`) : null);
   }
 
+  // v1.7: on the first days of a new week, a short card with last week's result (once per week, this device).
+  function reportCard(k) {
+    const st = DR.store; if (k !== st.today()) return null;
+    const ws = DR.weekStartKey(k, st.S().weekStart), ui = st.local.ui;
+    if (ui.reportSeen === ws) return null;
+    const r = st.weekReport(DR.addDays(ws, -7));
+    if (!r.scored) return null;
+    const close = () => { ui.reportSeen = ws; st.persistLocal(); };
+    const d = r.prev == null || r.avg == null ? '' : ` (${r.avg - r.prev >= 0 ? '▲' : '▼'} ${Math.abs(r.avg - r.prev)} pts)`;
+    return h('section.card.report-card', { 'aria-label': 'Last week' },
+      h('p', null, h('strong', null, `📊 Last week: ${r.avg}% average${d}`), h('br'),
+        h('span.muted', null, `Goal met ${r.goalDays} of ${r.scored} days · ${r.perfect} perfect day${r.perfect === 1 ? '' : 's'}` + (r.top[0] ? ` · Best habit: ${r.top[0].label}` : ''))),
+      h('div.btn-row', null,
+        h('button.btn.small', { type: 'button', onclick: () => { close(); location.hash = '#stats'; setTimeout(() => { const el = document.getElementById('week-report'); if (el) el.scrollIntoView({ block: 'start' }); }, 60); } }, 'Open report'),
+        h('button.btn.small.ghost', { type: 'button', onclick: () => { close(); DR.app.render(); } }, 'Dismiss')));
+  }
+
   function ring(pct) {
     return h('div.ring', { style: { '--p': pct }, role: 'img', 'aria-label': `${pct}% done` },
       h('span', null, pct + '%'));
@@ -150,7 +167,8 @@
       // ring(score.pct));  (v1.5)
       score.rest ? h('div.ring.rest', { role: 'img', 'aria-label': 'Rest day' }, h('span', null, '😴')) : ring(score.pct));
 
-    const list = st.sections().map((s) => {
+    // const list = st.sections().map((s) => {  (v1.6)
+    const list = st.sectionsFor(k).map((s) => { // v1.7: weekend times, section days
       const items = s.items.map((i) => Object.assign({ section: s }, i)).filter((i) => i.freq === 'weekly' ? i.active && (!i.since || k >= i.since) : st.isScheduled(k, i));
       if (!items.length) return null;
       const d = items.filter((i) => st.isDone(k, i) || (i.freq === 'weekly' && st.weeklyDoneOn(k, i))).length;
@@ -176,7 +194,8 @@
 
     // root.replaceChildren(nav, head, ...list.filter(Boolean), note);  (v1.3)
     // root.replaceChildren(nav, nowCard(k) || '', head, ...list.filter(Boolean), note);  (v1.5)
-    root.replaceChildren(nav, (k === t && DR.app.backupCard()) || '', score.rest ? '' : nowCard(k) || '', head, ...list.filter(Boolean), note);
+    // root.replaceChildren(nav, (k === t && DR.app.backupCard()) || '', score.rest ? '' : nowCard(k) || '', head, ...list.filter(Boolean), note);  (v1.6)
+    root.replaceChildren(nav, (k === t && DR.app.backupCard()) || '', reportCard(k) || '', score.rest ? '' : nowCard(k) || '', head, ...list.filter(Boolean), note);
     if (!list.some(Boolean)) root.append(h('p.empty', null, 'No routine items for this day. Add them in Settings → Routine.'));
   }
 

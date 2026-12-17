@@ -48,6 +48,7 @@
       // h('label.check', null, settingInput('highlightCurrent', { type: 'checkbox' }), ' Highlight the current time block on Today'));  (v1.4)
       h('label.check', null, settingInput('highlightCurrent', { type: 'checkbox' }), ' Highlight the current time block on Today'),
       field('Now ticker speed (seconds)', settingInput('tickerSeconds', { type: 'number', min: 0, max: 30 }, num(0, 30)), 'Pending tasks of the current block slide up one by one in the Now strip and card. 0 = off.'),
+      h('div.field', null, h('span', null, 'Weekend days (use "Weekend time")'), dayChips(S, 'weekendDays', () => quiet(() => DR.store.setSetting('weekendDays', S.weekendDays)))), // v1.7
       // v1.6
       h('label.check', null, settingInput('undoToast', { type: 'checkbox' }), ' Show "Undo" after each tick'),
       h('label.check', null, settingInput('haptics', { type: 'checkbox' }), ' Short vibration on tick (Android)'));
@@ -84,6 +85,14 @@
     h('button.icon-btn', { type: 'button', 'aria-label': 'Move down ' + label, disabled: i === arr.length - 1, onclick: () => move(arr, i, 1) }, '↓'),
     h('button.icon-btn.danger', { type: 'button', 'aria-label': 'Delete ' + label, onclick: onDelete }, '✕'));
 
+  // v1.7: weekday chips bound to an array property (e.g. section.days, settings.weekendDays)
+  function dayChips(obj, key, onSave) {
+    return h('div.days', null, DR.weekdayNames('short').map((n, d) =>
+      h('label.chip', null, h('input', { type: 'checkbox', checked: (obj[key] || []).includes(d), onchange: (e) => {
+        obj[key] = (obj[key] || []).filter((x) => x !== d); if (e.target.checked) obj[key].push(d);
+        obj[key].sort(); onSave(); } }), n)));
+  }
+
   function itemEditor(sec, it, i) {
     const days = h('div.days', { hidden: it.freq !== 'days' }, DR.weekdayNames('short').map((n, d) =>
       h('label.chip', null, h('input', { type: 'checkbox', checked: (it.days || []).includes(d), onchange: (e) => {
@@ -103,6 +112,7 @@
       })),
       h('div.inline', null,
         field('Time (optional)', bind(it, 'time', { type: 'time' })),
+        field('Weekend time', bind(it, 'wkTime', { type: 'time' })), // v1.7
         field('Type', type), field('Repeat', freq),
         h('label.check', null, bind(it, 'active', { type: 'checkbox' }), ' Active')),
       countBox, days);
@@ -116,15 +126,23 @@
         field('Icon', bind(s, 'icon', { maxlength: 4, size: 3 })),
         field('Section name', bind(s, 'name', { maxlength: 80 })),
         field('Time (optional)', bind(s, 'time', { type: 'time' })),
+        field('Weekend time', bind(s, 'wkTime', { type: 'time' })), // v1.7
         ctrl(secs, i, s.name, async () => {
           if (await DR.confirmDialog('Delete section?', `"${s.name}" and its ${s.items.length} items will be removed.`, 'Delete')) { secs.splice(i, 1); DR.store.routineChanged(); }
         })),
+      // v1.7: section only on some days; duplicate (e.g. a separate weekend version)
+      h('div.field', null, h('span', null, 'Show this section on (none ticked = every day)'), dayChips(s, 'days', () => quiet(() => DR.store.routineChanged()))),
+      h('button.btn.small.ghost', { type: 'button', onclick: () => {
+        const c = DR.clone(s); c.id = DR.uid('s'); c.name = s.name + ' (copy)';
+        c.items.forEach((x) => { x.id = DR.uid('i'); x.since = DR.store.today(); });
+        secs.splice(i + 1, 0, c); open.add(c.id); DR.store.routineChanged(); DR.toast('Section copied — pick its days above', 'ok'); } }, 'Duplicate section'),
       h('ol.item-list', null, s.items.map((it, j) => itemEditor(s, it, j))),
       h('button.btn.small', { type: 'button', onclick: () => {
         s.items.push({ id: DR.uid('i'), text: 'New item', time: '', type: 'check', target: 1, unit: '', step: 1, freq: 'daily', days: [], active: true, since: DR.store.today() });
         open.add(s.id); DR.store.routineChanged(); } }, '+ Add item')));
     return group('routine', 'Routine (sections & items)',
       h('p.muted', null, 'Changes save automatically. New items count from today, so old days are not marked as missed.'),
+      h('p.muted', null, 'Weekend time (optional) replaces the time on weekend days — set which days are the weekend in Settings → General.'),
       list,
       h('button.btn', { type: 'button', onclick: () => {
         const id = DR.uid('s'); secs.push({ id, name: 'New section', time: '', icon: '⭐', items: [] }); open.add(id); DR.store.routineChanged(); } }, '+ Add section'));
@@ -139,21 +157,49 @@
     const stamp = new Date().toISOString().replace(/[-:]/g, '').replace(/\.\d+/, '');
     const out = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Daily Routine//EN', 'CALSCALE:GREGORIAN', 'X-WR-CALNAME:' + esc(S.title)];
     let n = 0;
+    // for (const s of st.sections()) {
+    //   const items = s.items.filter((i) => i.active && i.freq !== 'weekly');
+    //   const timed = items.filter((i) => i.time);
+    //   const groups = timed.map((i) => ({ time: i.time, title: i.text, freq: i.freq, days: i.days }));
+    //   const untimed = items.filter((i) => !i.time);
+    //   if (s.time && untimed.length) groups.push({ time: s.time, title: s.name, desc: untimed.map((i) => '• ' + i.text).join('\n'), freq: 'daily' });
+    //   for (const g of groups) {
+    //     if (g.freq === 'days' && !(g.days || []).length) continue;
+    //     const rule = g.freq === 'days' ? 'RRULE:FREQ=WEEKLY;BYDAY=' + g.days.map((d) => by[d]).join(',') : 'RRULE:FREQ=DAILY';
+    //     out.push('BEGIN:VEVENT', `UID:${DR.uid('ev')}-${n++}@daily-routine`, 'DTSTAMP:' + stamp,
+    //       `DTSTART:${start}T${g.time.replace(':', '')}00`, 'DURATION:PT15M', rule, 'SUMMARY:' + esc(g.title));
+    //     if (g.desc) out.push('DESCRIPTION:' + esc(g.desc));
+    //     if (S.reminderMinutes >= 0) out.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(g.title), `TRIGGER:-PT${Number(S.reminderMinutes) || 0}M`, 'END:VALARM');
+    //     out.push('END:VEVENT');
+    //   }
+    // }
+    // (v1.6)
+    // v1.7: one event per time; weekend times and section days become separate BYDAY rules.
+    const wkd = S.weekendDays || [];
+    const all = [0, 1, 2, 3, 4, 5, 6];
+    const emit = (time, days, title, desc) => {
+      if (!time || !days.length) return;
+      const rule = days.length === 7 ? 'RRULE:FREQ=DAILY' : 'RRULE:FREQ=WEEKLY;BYDAY=' + days.map((d) => by[d]).join(',');
+      out.push('BEGIN:VEVENT', `UID:${DR.uid('ev')}-${n++}@daily-routine`, 'DTSTAMP:' + stamp,
+        `DTSTART:${start}T${time.replace(':', '')}00`, 'DURATION:PT15M', rule, 'SUMMARY:' + esc(title));
+      if (desc) out.push('DESCRIPTION:' + esc(desc));
+      if (S.reminderMinutes >= 0) out.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(title), `TRIGGER:-PT${Number(S.reminderMinutes) || 0}M`, 'END:VALARM');
+      out.push('END:VEVENT');
+    };
+    const split = (time, wkTime, days, title, desc) => {
+      if (!wkTime || wkTime === time) return emit(time, days, title, desc);
+      emit(time, days.filter((d) => !wkd.includes(d)), title, desc);
+      emit(wkTime, days.filter((d) => wkd.includes(d)), title, desc);
+    };
     for (const s of st.sections()) {
+      const secDays = s.days && s.days.length ? s.days : all;
       const items = s.items.filter((i) => i.active && i.freq !== 'weekly');
-      const timed = items.filter((i) => i.time);
-      const groups = timed.map((i) => ({ time: i.time, title: i.text, freq: i.freq, days: i.days }));
-      const untimed = items.filter((i) => !i.time);
-      if (s.time && untimed.length) groups.push({ time: s.time, title: s.name, desc: untimed.map((i) => '• ' + i.text).join('\n'), freq: 'daily' });
-      for (const g of groups) {
-        if (g.freq === 'days' && !(g.days || []).length) continue;
-        const rule = g.freq === 'days' ? 'RRULE:FREQ=WEEKLY;BYDAY=' + g.days.map((d) => by[d]).join(',') : 'RRULE:FREQ=DAILY';
-        out.push('BEGIN:VEVENT', `UID:${DR.uid('ev')}-${n++}@daily-routine`, 'DTSTAMP:' + stamp,
-          `DTSTART:${start}T${g.time.replace(':', '')}00`, 'DURATION:PT15M', rule, 'SUMMARY:' + esc(g.title));
-        if (g.desc) out.push('DESCRIPTION:' + esc(g.desc));
-        if (S.reminderMinutes >= 0) out.push('BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:' + esc(g.title), `TRIGGER:-PT${Number(S.reminderMinutes) || 0}M`, 'END:VALARM');
-        out.push('END:VEVENT');
+      for (const i of items.filter((x) => x.time)) {
+        const days = i.freq === 'days' ? secDays.filter((d) => (i.days || []).includes(d)) : secDays;
+        split(i.time, i.wkTime, days, i.text);
       }
+      const untimed = items.filter((i) => !i.time);
+      if (s.time && untimed.length) split(s.time, s.wkTime, secDays, s.name, untimed.map((i) => '• ' + i.text).join('\n'));
     }
     out.push('END:VCALENDAR');
     return { text: out.join('\r\n'), count: n };
@@ -257,6 +303,21 @@
       status);
   }
 
+  // ---------- v1.7: Body tracker measures ----------
+  function bodyGroup() {
+    const S = DR.store.S(), list = S.measures || (S.measures = []);
+    const save = () => quiet(() => DR.store.setSetting('measures', list));
+    const row = (m, i) => h('li.inline', null,
+      field('Name', (() => { const el = h('input', { value: m.name, maxlength: 30 }); el.addEventListener('change', () => { m.name = el.value.trim() || m.name; save(); }); return el; })()),
+      field('Unit', (() => { const el = h('input', { value: m.unit, maxlength: 8, size: 5 }); el.addEventListener('change', () => { m.unit = el.value.trim(); save(); }); return el; })()),
+      h('button.icon-btn.danger', { type: 'button', 'aria-label': 'Delete ' + m.name, onclick: async () => {
+        if (await DR.confirmDialog('Delete measurement?', `"${m.name}" leaves the list. Saved values stay in your data.`, 'Delete')) { list.splice(i, 1); DR.store.setSetting('measures', list); } } }, '✕'));
+    return group('body', 'Body tracker',
+      h('p.muted', null, 'Measurements you log in Stats → Body. Add, rename or remove them here.'),
+      h('ul.plain', null, list.map(row)),
+      h('button.btn.small', { type: 'button', onclick: () => { list.push({ id: DR.uid('m'), name: 'New', unit: 'cm' }); DR.store.setSetting('measures', list); } }, '+ Add measurement'));
+  }
+
   // ---------- Data ----------
   function dataGroup() {
     // const file = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: async (e) => {  (v1.5)
@@ -306,7 +367,8 @@
   function render(root) {
     // root.replaceChildren(general(), appearance(), routine(), reminders(), security(), sync(), dataGroup(), about());  (v1.2)
     // root.replaceChildren(general(), appearance(), demoGroup(), security(), sync(), dataGroup(), about());  (v1.3)
-    root.replaceChildren(statusGroup(), general(), appearance(), demoGroup(), security(), sync(), dataGroup(), about());
+    // root.replaceChildren(statusGroup(), general(), appearance(), demoGroup(), security(), sync(), dataGroup(), about());  (v1.6)
+    root.replaceChildren(statusGroup(), general(), appearance(), bodyGroup(), demoGroup(), security(), sync(), dataGroup(), about());
   }
 
   DR.views.settings = { title: 'Settings', render };

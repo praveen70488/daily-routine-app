@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Daily Routine — User Guide v1.6</title>
+<title>Daily Routine — User Guide v1.7</title>
 <style>
   :root { color-scheme: light dark; --accent: #2370cd; --bg: light-dark(#fff, #121418); --side: light-dark(#f3f5f9, #1a1d23);
     --text: light-dark(#16191e, #e7eaf0); --muted: light-dark(#5b6472, #9aa3b2); --line: light-dark(#dfe3ea, #2f3440); --note: light-dark(#fff7e6, #2b2414); }
@@ -46,7 +46,7 @@
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="toc">☰ Menu</button>
 <nav id="toc" aria-label="Guide sections">
   <h2>Daily Routine</h2>
-  <p>User Guide v1.6</p>
+  <p>User Guide v1.7</p>
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-lang="en" aria-pressed="true">English</button>
     <button type="button" data-lang="hi" aria-pressed="false">Hinglish</button>
@@ -110,6 +110,7 @@
   <tr><td>Grid</td><td class="en">Excel-style grid: items (grouped by section) × dates. Choose <b>Week</b>, <b>Month</b> or <b>Custom</b> (pick From and To dates, up to 92 days). Tap a cell to tick. Bottom row shows Day %. Export CSV (opens in Excel).</td><td class="hi">Excel jaisa grid: items (section-wise) × dates. <b>Week</b>, <b>Month</b> ya <b>Custom</b> chuno (From aur To date, 92 din tak). Cell tap karo to tick. Neeche Day % row. CSV export (Excel mein khulta hai).</td></tr>
   <tr><td>Stats</td><td class="en">Today %, streak (current and best), this week vs last week, this month, last 30 days, 100% days, active and fully missed days, total ticks, 30-day trend chart with goal line, 12-week heatmap, and for a chosen range: by section, by weekday, strongest and weakest items, number goals (e.g. average water per day), all items.</td><td class="hi">Aaj ka %, streak (current aur best), is hafte vs pichla hafta, is mahine, last 30 din, 100% wale din, active aur poore miss hue din, total ticks, goal line ke saath 30 din ka trend chart, 12 hafte ka heatmap, aur chune hue range ke liye: section-wise, weekday-wise, sabse strong aur weak items, number goals (jaise roz ka average paani), saare items.</td></tr>
   <tr><td>Routine</td><td class="en">Edit sections and items (name, time, tick or number, repeat days, on/off, order) and download calendar reminders.</td><td class="hi">Sections aur items edit karo (naam, time, tick ya number, repeat din, on/off, order) aur calendar reminders download karo.</td></tr>
+  <tr><td>Weekly report · Body · Notes</td><td class="en"><b>Weekly report</b> (Stats): average vs the week before, goal days, 100% days, rest days, best and weakest day, best habits and habits that need work; ‹ › moves between weeks. On the first open of a new week, Today shows a short "Last week" card. <b>Body</b> (Stats): log Weight, Waist, Chest and Arms for any date and see a small trend line and the change since your first entry; edit the list in Settings → Body tracker. <b>Notes</b> (Stats, bottom): every daily note with a search box; tap a date to open that day.</td><td class="hi"><b>Weekly report</b> (Stats): pichhle hafte se tulna, goal wale din, 100% din, rest din, sabse achha aur kamzor din, best habits aur jinpar kaam chahiye; ‹ › se hafte badlo. Naye hafte mein pehli baar app kholne par Today par chhota "Last week" card aata hai. <b>Body</b> (Stats): kisi bhi date ka Weight, Waist, Chest, Arms likho aur chhoti trend line aur pehli entry se badlav dekho; list Settings → Body tracker mein badlo. <b>Notes</b> (Stats, sabse neeche): saare daily notes search box ke saath; date tap karo to wo din khulta hai.</td></tr>
   <tr><td>Settings</td><td class="en">General (title, motto, start date, goal), appearance, demo mode, PIN, GitHub sync, backup and reset.</td><td class="hi">General (title, motto, start date, goal), appearance, demo mode, PIN, GitHub sync, backup aur reset.</td></tr>
   <tr><td>☀️ / 🌙 &nbsp; ?</td><td class="en">Top bar: one tap to switch light/dark theme; <b>?</b> opens this guide inside the app.</td><td class="hi">Top bar: ek tap mein light/dark theme; <b>?</b> se ye guide app ke andar khulti hai.</td></tr>
   <tr><td>Demo</td><td class="en">Settings → Demo mode → <b>Start demo</b>: the app fills with 60 days of sample ticks so you can see Today, Grid and Stats without entering anything. Your real data is kept aside and comes back when you tap <b>Exit demo</b>. Sync is paused during the demo.</td><td class="hi">Settings → Demo mode → <b>Start demo</b>: app 60 din ke sample ticks se bhar jaata hai, taaki bina kuch bhare Today, Grid aur Stats dekh sako. Aapka asli data alag safe rehta hai aur <b>Exit demo</b> dabane par wapas aa jaata hai. Demo ke dauran sync ruka rehta hai.</td></tr>
@@ -245,6 +246,8 @@
     <li>Open <b>Today</b>. The current time block has a <b>Now</b> badge.</li>
     <li>Tick items as you finish them. For number items (water), tap <b>+</b> / <b>−</b>. Ticked by mistake? Tap <b>Undo</b> in the message at the bottom (shown for 5 seconds). Android phones also give a short vibration.</li>
     <li><b>Sick, travelling or a planned break?</b> On Today tap <b>Mark as rest day</b>. That day is not scored and does not break your streak. Grid shows 😴 and Stats shows it in the heatmap. Tap <b>Undo rest day</b> to change it back.</li>
+    <li><b>Different weekend timing?</b> Routine → open a section → <b>Weekend time</b> (for the section, or for an item). On weekend days that time is used everywhere: Today, Now, notifications and the calendar file. Choose which days are the weekend in Settings → General → <b>Weekend days</b> (default Saturday and Sunday).</li>
+    <li><b>Completely different tasks on some days?</b> Routine → open a section → <b>Duplicate section</b>, then under <b>Show this section on</b> tick the days for each copy (for example the original on Mon–Sat and the copy on Sunday). Nothing ticked = every day.</li>
     <li>Weekly items (face pack) count once per week; the app shows the day you did it.</li>
     <li>Forgot to tick yesterday? Use <b>‹</b> or the date box, or tap the cell in <b>Grid</b> (Week view is easiest on a phone).</li>
     <li>Check <b>Stats</b> for streaks. A day counts toward the streak when it reaches the <b>Daily goal %</b> (default 80%, change it in Settings).</li>
@@ -255,6 +258,8 @@
     <li><b>Today</b> kholo. Abhi jo time block chal raha hai uspar <b>Now</b> badge hoga.</li>
     <li>Kaam khatam hote hi tick karo. Number wale items (paani) ke liye <b>+</b> / <b>−</b> dabao. Galti se tick ho gaya? Neeche aaye message mein <b>Undo</b> dabao (5 second tak dikhta hai). Android phone halka vibrate bhi karta hai.</li>
     <li><b>Bimaar ho, travel mein ho ya chhutti hai?</b> Today par <b>Mark as rest day</b> dabao. Us din ka score nahi gina jaata aur streak nahi tootti. Grid mein 😴 dikhega aur Stats ke heatmap mein bhi. Wapas karne ke liye <b>Undo rest day</b>.</li>
+    <li><b>Weekend par alag time?</b> Routine → section kholo → <b>Weekend time</b> (section ya item ke liye). Weekend ke din wahi time har jagah lagega: Today, Now, notifications aur calendar file. Weekend ke din Settings → General → <b>Weekend days</b> mein chuno (default Saturday aur Sunday).</li>
+    <li><b>Kuch din bilkul alag kaam?</b> Routine → section kholo → <b>Duplicate section</b>, phir <b>Show this section on</b> mein har copy ke din tick karo (jaise original Mon–Sat aur copy Sunday). Kuch tick nahi = har din.</li>
     <li>Weekly items (face pack) hafte mein ek baar count hote hain; app dikhata hai kis din kiya.</li>
     <li>Kal tick karna bhool gaye? <b>‹</b> ya date box use karo, ya <b>Grid</b> mein cell tap karo (phone par Week view sabse aasaan).</li>
     <li>Streak ke liye <b>Stats</b> dekho. Din streak mein tab count hota hai jab wo <b>Daily goal %</b> tak pahunche (default 80%, Settings mein badlo).</li>
@@ -274,6 +279,8 @@
   <tr><td>Now ticker speed</td><td class="en">Seconds between each pending task sliding up in the Now strip and card. 0 turns it off.</td><td class="hi">Now strip aur card mein har baaki task kitne second baad upar slide ho. 0 = band.</td><td>3</td></tr>
   <tr><td>Undo / vibration</td><td class="en">Show an Undo message after each tick; short vibration on tick (Android only).</td><td class="hi">Har tick ke baad Undo message; tick par halka vibration (sirf Android).</td><td>On</td></tr>
   <tr><td>Backup reminder (days)</td><td class="en">Today reminds you to save a backup file after this many days (only when GitHub sync is off). 0 = off.</td><td class="hi">Itne din baad Today par backup ki yaad (sirf jab GitHub sync band ho). 0 = band.</td><td>7</td></tr>
+  <tr><td>Weekend days</td><td class="en">Days that use "Weekend time" from the Routine tab.</td><td class="hi">Jin dino Routine ka "Weekend time" lagega.</td><td>Sat, Sun</td></tr>
+  <tr><td>Body tracker</td><td class="en">Names and units of the body measurements in Stats → Body.</td><td class="hi">Stats → Body mein measurements ke naam aur unit.</td><td>Weight kg, Waist / Chest / Arms cm</td></tr>
   <tr><td>Week starts on</td><td class="en">For weekly items and the heatmap.</td><td class="hi">Weekly items aur heatmap ke liye.</td><td>Monday</td></tr>
   <tr><td>Day starts at (hour)</td><td class="en">If you sleep after midnight, set 2–3 so late-night ticks count for the previous day.</td><td class="hi">Raat 12 ke baad sote ho to 2–3 rakho, taaki late night ke ticks pichle din mein count hon.</td><td>0</td></tr>
   <tr><td>Daily goal %</td><td class="en">Minimum % for a streak day.</td><td class="hi">Streak wale din ke liye minimum %.</td><td>80</td></tr>
@@ -426,7 +433,7 @@
     </tbody>
   </table>
 </div>
-<p class="muted footer">Daily Routine · Guide v1.6</p>
+<p class="muted footer">Daily Routine · Guide v1.7</p>
 </main>
 
 <script>

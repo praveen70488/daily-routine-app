@@ -463,6 +463,24 @@ h3.sub { font-size: .9rem; margin-top: 4px; }
 .backup-card { border: 2px dashed var(--warn); }
 .backup-card p { margin: 0 0 8px; }
 
+/* ================= v1.7: weekly report, body tracker, notes, weekend editor ================= */
+.report-card { border: 2px solid var(--accent-soft); }
+.report-card p { margin: 0 0 8px; }
+#week-report .card-head { flex-wrap: wrap; gap: 8px; }
+#week-report .btn-row { align-items: center; gap: 6px; margin: 0; }
+.body-list { display: grid; gap: 6px; margin-bottom: 12px; }
+.body-row { display: grid; grid-template-columns: minmax(60px, 1fr) 120px minmax(0, 1.4fr); align-items: center; gap: 10px; }
+.spark { inline-size: 120px; block-size: 32px; background: var(--accent-soft); border-radius: 6px; }
+.spark polyline { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.body-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+.body-form { display: grid; gap: 8px; }
+.body-form .btn { justify-self: start; }
+.notes-list { display: grid; gap: 10px; margin-top: 10px; }
+.notes-list p { margin: 2px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.linkish { border: 0; background: none; padding: 0; font: inherit; font-weight: 700; color: var(--accent-ink); text-decoration: underline; cursor: pointer; min-block-size: 24px; }
+.all-items input[type=search] { inline-size: 100%; margin-top: 10px; }
+@media (max-width: 400px) { .body-row { grid-template-columns: 1fr 96px; } .body-row > span:last-child { grid-column: 1 / -1; } .spark { inline-size: 96px; } }
+
 @media (forced-colors: active) {
   .cell.done, .b1, .b2, .b3, .b4, .bar-fill { forced-color-adjust: none; }
 }

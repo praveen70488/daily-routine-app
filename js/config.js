@@ -11,7 +11,8 @@
     // APP_VERSION: '1.3',
     // APP_VERSION: '1.4',
     // APP_VERSION: '1.5',
-    APP_VERSION: '1.6',
+    // APP_VERSION: '1.6',
+    APP_VERSION: '1.7',
     SCHEMA_VERSION: 1,
     STORAGE_KEY: 'dr.data.v1',        // synced data: settings, routine, logs
     LOCAL_KEY: 'dr.local.v1',          // device-only: sync config, token, PIN hash
@@ -33,6 +34,8 @@
     UNDO_MS: 5000,                    // v1.6: how long the Undo message stays
     BACKUP_SNOOZE_MS: 86400000,       // v1.6: "Later" on the backup reminder hides it for this long
     BACKUP_MIN_DAYS: 3,               // v1.6: no backup reminder until this many days have ticks
+    BODY_CHART_POINTS: 30,            // v1.7: last N entries drawn in each body chart
+    NOTES_MAX: 200,                   // v1.7: most notes listed in Stats → Notes
     TICK_MS: 60000,                   // how often the "Now" strip refreshes (only while the app is visible)
   };
   DR.CONFIG.GUIDE_URL = 'docs/Guide-v' + DR.CONFIG.APP_VERSION + '.html';
@@ -52,7 +55,8 @@
     },
     pinHash: '',
     pinSalt: '',
-    ui: { gridMode: 'month', rangeStart: '', rangeEnd: '' }, // Grid tab choices on this device
+    // ui: { gridMode: 'month', rangeStart: '', rangeEnd: '' }, // Grid tab choices on this device  (v1.6)
+    ui: { gridMode: 'month', rangeStart: '', rangeEnd: '', reportSeen: '' }, // Grid tab choices; v1.7 reportSeen = week start whose report card was closed
     notify: { enabled: false },       // app notifications on this device
     backup: { last: 0, snoozeUntil: 0 }, // v1.6: when a backup file was last made on this device
   };
@@ -74,6 +78,13 @@
     haptics: true,          // v1.6: short vibration on tick (Android; iPhone ignores it)
     undoToast: true,        // v1.6: "Undo" message after each tick
     backupReminderDays: 7,  // v1.6: remind to save a backup file every N days when GitHub sync is off (0 = never)
+    weekendDays: [0, 6],    // v1.7: days that use "weekend time" (0 = Sunday … 6 = Saturday)
+    measures: [             // v1.7: body tracker (Stats) — edit in Settings → Body tracker
+      { id: 'm_weight', name: 'Weight', unit: 'kg' },
+      { id: 'm_waist', name: 'Waist', unit: 'cm' },
+      { id: 'm_chest', name: 'Chest', unit: 'cm' },
+      { id: 'm_arms', name: 'Arms', unit: 'cm' },
+    ],
     tickerSeconds: 3,       // v1.5: Now strip/card shows the next pending task every N seconds (0 = off)
     updatedAt: 0,
   };
