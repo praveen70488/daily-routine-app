@@ -15,7 +15,8 @@
     // APP_VERSION: '1.7',
     // APP_VERSION: '1.8',
     // APP_VERSION: '1.9',
-    APP_VERSION: '2.0',
+    // APP_VERSION: '2.0',
+    APP_VERSION: '2.1',
     SCHEMA_VERSION: 1,
     STORAGE_KEY: 'dr.data.v1',        // synced data: settings, routine, logs
     LOCAL_KEY: 'dr.local.v1',          // device-only: sync config, token, PIN hash
@@ -64,6 +65,9 @@
       ['Blue', '#2370cd'], ['Sky', '#0369a1'], ['Teal', '#0f766e'], ['Green', '#15803d'], ['Indigo', '#4f46e5'],
       ['Purple', '#7e22ce'], ['Pink', '#be185d'], ['Red', '#c62828'], ['Orange', '#c2410c'], ['Slate', '#475569'],
     ],
+    GREET_HOURS: { morning: 4, afternoon: 12, evening: 17, night: 21 }, // v2.1: greeting starts at these hours
+    NAME_MAX: 40,
+    DEMO_PROFILE: { name: 'Friend', goal: 'Fit body & clear skin', birthday: '' }, // v2.1: profile used inside the demo                     // v2.1: longest name accepted
     TICK_MS: 60000,                   // how often the "Now" strip refreshes (only while the app is visible)
   };
   DR.CONFIG.GUIDE_URL = 'docs/Guide-v' + DR.CONFIG.APP_VERSION + '.html';
@@ -92,6 +96,8 @@
   // Synced settings defaults.
   DR.DEFAULT_SETTINGS = {
     title: 'Daily Routine',
+    profile: { name: '', goal: '', birthday: '' }, // v2.1: asked on first open; only name is required
+    msgLang: 'hinglish',    // v2.1: 'hinglish' or 'english' — language of greetings and motivation (coach.js)
     motto: 'Discipline + Consistency = Transformation',
     startDate: '',          // set to the first day the app is used
     weekStart: 1,           // 0 = Sunday, 1 = Monday

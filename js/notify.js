@@ -50,7 +50,8 @@
       shown.add(k + '|' + next.at + '|' + next.title);
       // if (next.items.some((i) => !DR.store.isDone(k, i))) { try { await show(next.title, next.body); } catch (e) { console.warn(e); } }  (v1.7)
       const open = next.items.filter((i) => !DR.store.isDone(k, i));
-      if (open.length) { try { await show(next.title, next.body, { k, items: open }); } catch (e) { console.warn(e); } }
+      // if (open.length) { try { await show(next.title, next.body, { k, items: open }); } catch (e) { console.warn(e); } }  (v2.0)
+      if (open.length) { try { await show(DR.coach.t('notify', { title: next.title }), next.body, { k, items: open }); } catch (e) { console.warn(e); } } // v2.1: "{name}, Mandir"
       schedule();
     }, Math.max(0, when - Date.now()));
   }

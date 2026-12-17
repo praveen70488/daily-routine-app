@@ -52,3 +52,27 @@ The user approved all 9 suggestions plus putting back "Go to list". They are spl
 - Uploaded Excel + screenshots: they sit in read-only system folders (/root/.claude/uploads, /var/lib/claude-uploads) that cannot be deleted from the session. No copy is in the repo or its history. They go away when the user deletes this session.
 - Real phone test: the notification button (Android), Web Share, vibration, Safari.
 - Android/Supabase plan: the user chose to keep the app personal (no Supabase or Play Store for now).
+
+## Later requests (after v1.8)
+- v1.9 ✅ Appearance: 10 ready-made accent colours (contrast ≥ 4.9:1), Reset colour, Reset text size.
+- v2.0 ✅ Celebrations:
+  - random style (petals, hearts, smileys, clapping, party, confetti) and banner text
+  - fires every `celebrateStep`% (default 25), at 100%, and on each extra tick after 100%
+  - plays even with reduce motion on (the user asked for this)
+  - share picture rebuilt at 1080×1350 with all Stats numbers, chart scale, goal line and dates
+- v2.1 ✅ Profile and "human" coach (`js/coach.js`, messages in Hinglish + English, `settings.msgLang`):
+  - welcome dialog on first open: name required (Esc cannot skip it); goal, birthday and language optional
+  - name used in: the greeting card ("Good morning, {name}"), coach line (progress/streak/goal), thought of the day, celebrations, notifications, weekly report, backup card, share picture title
+  - birthday wish and celebration once a day; mood emoji in the ring; 🎯 sticker on complete sections
+  - Settings → Profile; the demo uses `CONFIG.DEMO_PROFILE`
+  - GIFs not used: external GIF services need an API key and internet, and break offline. Animated emoji stickers are used instead.
+
+## Next — v2.2 Running tracker (user said "dono karde")
+1. Manual: a "Running" number item (km) that the user can tick with +/− (already possible through the Routine editor). The app creates it automatically in the Exercise section if it is missing, the first time a run is saved.
+2. GPS tracker:
+   - Start / Pause / Stop on a Run screen (Today card → "🏃 Start run")
+   - live distance (haversine over `watchPosition`, ignore jumps and poor accuracy), time, pace
+   - screen Wake Lock while running
+   - on Stop, km are added to the Running item for today, the run is saved in `logs[k].runs` and a celebration plays
+   - limits to explain: tracking stops if the screen locks or the app is switched (browser limit); GPS uses battery
+   - Stats: runs list and total km

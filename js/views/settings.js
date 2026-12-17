@@ -64,6 +64,22 @@
       h('button.btn.small.ghost', { type: 'button', onclick: () => DR.app.celebrate('full') }, 'Preview celebration'));
   }
 
+  // ---------- v2.1: Profile (name is required; used in greetings, cheers, notifications, picture) ----------
+  function profileGroup() {
+    const S = DR.store.S(), p = Object.assign({ name: '', goal: '', birthday: '' }, S.profile);
+    const save = () => quiet(() => DR.store.setSetting('profile', Object.assign({}, p)));
+    const inp = (key, attrs, check) => { const el = h('input', Object.assign({ value: p[key] || '' }, attrs));
+      el.addEventListener('change', () => { const v = el.value.trim(); if (check && !check(v)) { el.value = p[key]; DR.toast('Name cannot be empty 🙂', 'warn'); return; } p[key] = v; save(); });
+      if (!attrs.type) el.addEventListener('input', DR.debounce(() => { if (!check || check(el.value.trim())) el.dispatchEvent(new Event('change')); }, DR.CONFIG.INPUT_SAVE_MS));
+      return el; };
+    return group('profile', `Profile — ${DR.coach.name() || 'you'} 🙂`,
+      field('Name *', inp('name', { maxlength: DR.CONFIG.NAME_MAX, required: true, autocomplete: 'given-name' }, (v) => !!v), 'Used in greetings, celebrations, reminders and the share picture.'),
+      field('Goal (optional)', inp('goal', { maxlength: 80, placeholder: 'e.g. Fit body & clear skin' }), 'The coach reminds you of it on Today.'),
+      field('Birthday (optional)', inp('birthday', { type: 'date' }), 'A birthday wish and celebration on the day 🎂'),
+      field('Message language', h('select', { onchange: (e) => DR.store.setSetting('msgLang', e.target.value) },
+        [['hinglish', 'Hinglish'], ['english', 'English']].map(([v, t]) => h('option', { value: v, selected: (S.msgLang || 'hinglish') === v }, t)))));
+  }
+
   // ---------- Appearance ----------
   function appearance() {
     const cur = localStorage.getItem(DR.CONFIG.THEME_KEY) || 'system';
@@ -394,7 +410,8 @@
     // root.replaceChildren(general(), appearance(), routine(), reminders(), security(), sync(), dataGroup(), about());  (v1.2)
     // root.replaceChildren(general(), appearance(), demoGroup(), security(), sync(), dataGroup(), about());  (v1.3)
     // root.replaceChildren(statusGroup(), general(), appearance(), demoGroup(), security(), sync(), dataGroup(), about());  (v1.6)
-    root.replaceChildren(statusGroup(), general(), appearance(), bodyGroup(), demoGroup(), security(), sync(), dataGroup(), about());
+    // root.replaceChildren(statusGroup(), general(), appearance(), bodyGroup(), demoGroup(), security(), sync(), dataGroup(), about());  (v2.0)
+    root.replaceChildren(profileGroup(), statusGroup(), general(), appearance(), bodyGroup(), demoGroup(), security(), sync(), dataGroup(), about());
   }
 
   DR.views.settings = { title: 'Settings', render };

@@ -514,6 +514,28 @@ h3.sub { font-size: .9rem; margin-top: 4px; }
 .swatch input:checked ~ .swatch-name { color: var(--text); font-weight: 700; }
 .swatch input:focus-visible + .dot { outline: 3px solid var(--accent); outline-offset: 4px; }
 
+/* ================= v2.1: greeting, coach, mood, stickers, welcome screen ================= */
+.greet-card { display: flex; gap: 14px; align-items: flex-start; background: linear-gradient(135deg, var(--accent-soft), var(--surface) 75%); border: 1px solid var(--accent-soft); }
+.greet-emoji { font-size: 2.6rem; line-height: 1; animation: floaty 3s ease-in-out infinite; flex: none; }
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-6px) rotate(-6deg); } }
+.greet-body { min-width: 0; }
+.greet-title { margin: 0; font-size: 1.25rem; line-height: 1.25; overflow-wrap: anywhere; }
+.greet-sub { margin: 2px 0 6px; }
+.coach { margin: 0; font-weight: 600; color: var(--accent-ink); }
+.thought { margin: 8px 0 0; font-size: .88rem; font-style: italic; color: var(--muted); }
+.ring span { align-content: center; line-height: 1.05; }
+.ring .mood { display: block; font-size: 1.05rem; animation: pop .5s ease both; }
+.sec-done { font-size: 1.15rem; animation: pop .5s cubic-bezier(.2, 1.6, .5, 1) both; }
+@keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+.onboard { border: 0; border-radius: 22px; padding: 0; inline-size: min(94vw, 460px); max-block-size: 92dvh; background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.onboard::backdrop { background: color-mix(in oklab, var(--accent) 45%, black 40%); backdrop-filter: blur(3px); }
+.onboard form { display: grid; gap: 10px; padding: 22px; }
+.onboard h2 { margin: 0; font-size: 1.4rem; }
+.onboard p { margin: 0; }
+.ob-wave { font-size: 3.2rem; line-height: 1; transform-origin: 70% 70%; animation: wave 1.6s ease-in-out infinite; justify-self: start; }
+@keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(16deg); } 20%, 40% { transform: rotate(-10deg); } }
+.btn.big { font-size: 1.05rem; padding: 12px 18px; }
+
 @media (forced-colors: active) {
   .cell.done, .b1, .b2, .b3, .b4, .bar-fill { forced-color-adjust: none; }
 }

@@ -164,7 +164,8 @@
   function backupCard() {
     if (!backupDue()) return null;
     return DR.h('section.card.backup-card', { 'aria-label': 'Backup reminder' },
-      DR.h('p', null, DR.h('strong', null, '💾 Time for a backup'), DR.h('br'),
+      // DR.h('p', null, DR.h('strong', null, '💾 Time for a backup'), DR.h('br'),  (v2.0)
+      DR.h('p', null, DR.h('strong', null, DR.coach.t('backup')), DR.h('br'),
         DR.h('span.muted', null, `Your ticks are saved only on this phone. Last backup: ${lastBackupText()}. Save a copy to Google Drive, WhatsApp or Files, or turn on GitHub sync.`)),
       DR.h('div.btn-row', null,
         DR.h('button.btn.small', { type: 'button', onclick: shareBackup }, 'Back up now'),
@@ -190,7 +191,8 @@
   function celebrate(kind, pct) {
     const C = DR.CONFIG, S = DR.store.S();
     kind = kind || 'full';
-    const text = kind === 'step' ? `${pct}% done — ${pick(C.CELEBRATE_TEXT.step)}` : pick(C.CELEBRATE_TEXT[kind]);
+    // const text = kind === 'step' ? `${pct}% done — ${pick(C.CELEBRATE_TEXT.step)}` : pick(C.CELEBRATE_TEXT[kind]);  (v2.0)
+    const text = DR.coach ? DR.coach.t('cheer.' + kind, { pct }) : pick(C.CELEBRATE_TEXT[kind] || C.CELEBRATE_TEXT.full); // v2.1: with the user's name
     const keys = Object.keys(C.CELEBRATIONS);
     const style = C.CELEBRATIONS[S.celebrateStyle] ? S.celebrateStyle : pick(keys);
     const items = C.CELEBRATIONS[style].items;
@@ -215,6 +217,46 @@
     if (before === 100 && after === 100) return celebrate('extra');
     if (after === 100 && before < 100) return celebrate('full');
     if (step > 0 && Math.floor(after / step) > Math.floor(before / step)) return celebrate('step', Math.floor(after / step) * step);
+  }
+
+  // ---------- v2.1: welcome screen — asks the name (required) and optional details once ----------
+  function onboard() {
+    const st = DR.store;
+    if (!DR.coach.needsProfile() || st.demo || document.querySelector('.onboard')) return;
+    if (document.body.classList.contains('locked')) { // wait for the PIN screen to close
+      const mo = new MutationObserver(() => { if (!document.body.classList.contains('locked')) { mo.disconnect(); onboard(); } });
+      mo.observe(document.body, { attributes: true, attributeFilter: ['class'] }); return;
+    }
+    const S = st.S(), C = DR.CONFIG, h = DR.h;
+    const nameIn = h('input', { name: 'name', required: true, maxlength: C.NAME_MAX, autocomplete: 'given-name', placeholder: 'e.g. Praveen' });
+    const goalIn = h('input', { name: 'goal', maxlength: 80, placeholder: 'e.g. Fit body & clear skin' });
+    const bdayIn = h('input', { name: 'birthday', type: 'date' });
+    const langIn = h('select', { name: 'lang' }, [['hinglish', 'Hinglish (Namaste! Chalo shuru karein)'], ['english', "English (Hello! Let's begin)"]].map(([v, t]) => h('option', { value: v, selected: S.msgLang === v }, t)));
+    const dlg = h('dialog.onboard', { 'aria-labelledby': 'ob-title' },
+      h('form', { method: 'dialog', onsubmit: (e) => {
+        const n = nameIn.value.trim();
+        if (!n) { e.preventDefault(); nameIn.focus(); return; }
+        st.setSetting('profile', { name: n, goal: goalIn.value.trim(), birthday: bdayIn.value || '' });
+        st.setSetting('msgLang', langIn.value);
+        setTimeout(() => { dlg.remove(); DR.toast(DR.coach.t('welcome'), 'ok'); celebrate('full'); }, 0);
+      } },
+        h('div.ob-wave', { 'aria-hidden': 'true' }, '👋'),
+        h('h2#ob-title', null, 'Namaste! Welcome 🙏'),
+        h('p.muted', null, `${S.title} aapke saath roz chalega — cheer karega, yaad dilayega, aur aapki jeet celebrate karega. Pehle thoda parichay ho jaaye 🙂`),
+        h('label.field', null, h('span', null, 'Aapka naam * (Your name)'), nameIn),
+        h('label.field', null, h('span', null, 'Aapka goal — optional'), goalIn),
+        h('label.field', null, h('span', null, 'Janamdin — optional (birthday wish ke liye 🎂)'), bdayIn),
+        h('label.field', null, h('span', null, 'Messages ki bhasha'), langIn),
+        h('p.muted.small', null, 'Sab kuch sirf aapke phone (aur aapke private sync) mein rehta hai. Settings → Profile mein kabhi bhi badlo.'),
+        h('button.btn.big', { type: 'submit' }, "Chalo shuru karein 🚀")));
+    dlg.addEventListener('cancel', (e) => e.preventDefault()); // the name is required: Esc / Back does not skip it
+    document.body.append(dlg); dlg.showModal(); nameIn.focus();
+  }
+  // Birthday: one celebration on the first open of the day.
+  function birthdayCheck() {
+    const st = DR.store, ui = st.local.ui;
+    if (!DR.coach.isBirthday() || ui.bdayShown === st.today() || st.demo) return;
+    ui.bdayShown = st.today(); st.persistLocal(); setTimeout(() => celebrate('birthday'), 900);
   }
 
   // ---------- v1.8: "Mark done" from a notification ----------
@@ -282,7 +324,8 @@
     // background + header
     g.fillStyle = P.bg; g.fillRect(0, 0, W, H);
     g.fillStyle = accent; g.fillRect(0, 0, W, 190);
-    g.fillStyle = P.head; g.fillText(fit(S.title, W - 120, 64, 800), 60, 100);
+    // g.fillStyle = P.head; g.fillText(fit(S.title, W - 120, 64, 800), 60, 100);  (v2.0)
+    g.fillStyle = P.head; g.fillText(fit(DR.coach.name() ? DR.coach.t('pictureTitle') : S.title, W - 120, 64, 800), 60, 100); // v2.1: "{name} ki progress"
     g.font = font(500, 34); g.fillText(DR.fmtDate(t), 60, 155);
     // today ring
     const cx = 170, cy = 345, R = 105;
@@ -382,6 +425,7 @@
     DR.store.onChange(() => {
       // if (DR.app.skipRender) { DR.app.skipRender = false; if (route() !== 'settings') render(); return; }  (v1.3)
       updateNowStrip(); if (DR.notify) DR.notify.schedule();
+      if (DR.coach.needsProfile()) onboard(); // v2.1: e.g. after "Delete all data" or leaving the demo
       if (DR.app.skipRender) { DR.app.skipRender = false; return; } // quiet save: keep focus and cursor
       if (document.body.classList.contains('locked')) return;
       render(); applyTitle(); applyLook();
@@ -412,6 +456,7 @@
     initBackGuard();
     updateNowStrip(); updateNet();
     DR.lock.init();
+    onboard(); birthdayCheck(); // v2.1
     render();
     DR.sync.init();
     if (DR.notify) DR.notify.init();
@@ -424,6 +469,6 @@
   // DR.app = { render, setTheme, applyLook, applyTitle, setDemo, updateThemeBtn, updateNowStrip, skipRender: false, lastRoute: '' };  (v1.4)
   // DR.app = { render, setTheme, applyLook, applyTitle, setDemo, updateThemeBtn, updateNowStrip, ticker, nowLines, skipRender: false, lastRoute: '' };  (v1.5)
   DR.app = { render, setTheme, applyLook, applyTitle, setDemo, updateThemeBtn, updateNowStrip, ticker, nowLines,
-    setVal, backupCard, shareBackup, downloadBackup, lastBackupText, celebrate, markDone, shareProgress, skipRender: false, lastRoute: '' };
+    setVal, backupCard, shareBackup, downloadBackup, lastBackupText, celebrate, markDone, shareProgress, onboard, skipRender: false, lastRoute: '' };
   document.addEventListener('DOMContentLoaded', init);
 })();

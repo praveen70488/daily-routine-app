@@ -84,6 +84,7 @@
     const settings = Object.assign(DR.clone(DR.DEFAULT_SETTINGS), { updatedAt: 0 });
     const t = DR.todayKey(settings.dayStartHour);
     settings.startDate = DR.addDays(t, -(C.DEMO_DAYS - 1));
+    settings.profile = DR.clone(C.DEMO_PROFILE); // v2.1
     const routine = DR.clone(DR.DEFAULT_ROUTINE);
     const items = routine.sections.flatMap((s) => s.items);
     const logs = {};

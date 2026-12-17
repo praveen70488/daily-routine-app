@@ -96,16 +96,33 @@
     const close = () => { ui.reportSeen = ws; st.persistLocal(); };
     const d = r.prev == null || r.avg == null ? '' : ` (${r.avg - r.prev >= 0 ? '▲' : '▼'} ${Math.abs(r.avg - r.prev)} pts)`;
     return h('section.card.report-card', { 'aria-label': 'Last week' },
-      h('p', null, h('strong', null, `📊 Last week: ${r.avg}% average${d}`), h('br'),
+      // h('p', null, h('strong', null, `📊 Last week: ${r.avg}% average${d}`), h('br'),  (v2.0)
+      h('p', null, h('strong', null, DR.coach.t('report', { pct: r.avg }) + d), h('br'),
         h('span.muted', null, `Goal met ${r.goalDays} of ${r.scored} days · ${r.perfect} perfect day${r.perfect === 1 ? '' : 's'}` + (r.top[0] ? ` · Best habit: ${r.top[0].label}` : ''))),
       h('div.btn-row', null,
         h('button.btn.small', { type: 'button', onclick: () => { close(); location.hash = '#stats'; setTimeout(() => { const el = document.getElementById('week-report'); if (el) el.scrollIntoView({ block: 'start' }); }, 60); } }, 'Open report'),
         h('button.btn.small.ghost', { type: 'button', onclick: () => { close(); DR.app.render(); } }, 'Dismiss')));
   }
 
-  function ring(pct) {
+  // function ring(pct) {
+  //   return h('div.ring', { style: { '--p': pct }, role: 'img', 'aria-label': `${pct}% done` },
+  //     h('span', null, pct + '%'));
+  // }  (v2.0)
+  function ring(pct) { // v2.1: mood emoji under the %
     return h('div.ring', { style: { '--p': pct }, role: 'img', 'aria-label': `${pct}% done` },
-      h('span', null, pct + '%'));
+      h('span', null, pct + '%', h('small.mood', null, DR.coach.mood(pct))));
+  }
+
+  // v2.1: human greeting — "Good morning, {name}", a progress-aware coach line and the thought of the day.
+  function greetCard(k) {
+    const C = DR.coach, isToday = k === DR.store.today(), g = C.greeting();
+    return h('section.card.greet-card', { 'aria-label': 'Greeting' },
+      h('span.greet-emoji', { 'aria-hidden': 'true' }, isToday ? g.emoji : '📅'),
+      h('div.greet-body', null,
+        isToday ? h('h2.greet-title', null, g.title) : null,
+        isToday ? h('p.muted.greet-sub', null, g.sub) : null,
+        h('p.coach', null, C.coachLine(k)),
+        isToday ? h('p.thought', null, h('span', { 'aria-hidden': 'true' }, '💭 '), C.thought()) : null));
   }
 
   function itemRow(k, it, future) {
@@ -177,7 +194,8 @@
         h('header.section-head', null,
           h('h3', { id: 'sec-' + s.id }, h('span.sec-icon', { 'aria-hidden': 'true' }, s.icon || '•'), s.name),
           h('span.muted', null, (s.time ? DR.fmtTime(s.time) + ' · ' : '') + `${d}/${items.length}`),
-          s.id === cur ? h('span.badge', null, 'Now') : null),
+          s.id === cur ? h('span.badge', null, 'Now') : null,
+          d === items.length ? h('span.sec-done', { title: 'Section complete', 'aria-label': 'Section complete' }, '🎯') : null), // v2.1
         h('ul.items', null, items.map((it) => itemRow(k, it, future))));
     });
 
@@ -195,7 +213,8 @@
     // root.replaceChildren(nav, head, ...list.filter(Boolean), note);  (v1.3)
     // root.replaceChildren(nav, nowCard(k) || '', head, ...list.filter(Boolean), note);  (v1.5)
     // root.replaceChildren(nav, (k === t && DR.app.backupCard()) || '', score.rest ? '' : nowCard(k) || '', head, ...list.filter(Boolean), note);  (v1.6)
-    root.replaceChildren(nav, (k === t && DR.app.backupCard()) || '', reportCard(k) || '', score.rest ? '' : nowCard(k) || '', head, ...list.filter(Boolean), note);
+    // (v2.0 order had no greeting)
+    root.replaceChildren(greetCard(k), nav, (k === t && DR.app.backupCard()) || '', reportCard(k) || '', score.rest ? '' : nowCard(k) || '', head, ...list.filter(Boolean), note);
     if (!list.some(Boolean)) root.append(h('p.empty', null, 'No routine items for this day. Add them in Settings → Routine.'));
   }
 
