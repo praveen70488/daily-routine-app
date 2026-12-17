@@ -18,7 +18,8 @@
     // APP_VERSION: '2.0',
     // APP_VERSION: '2.1',
     // APP_VERSION: '2.2',
-    APP_VERSION: '2.9',
+    APP_VERSION: '3.0',
+    // APP_VERSION: '2.9',
     // APP_VERSION: '2.8',
     // APP_VERSION: '2.7',
     // APP_VERSION: '2.6',
@@ -39,13 +40,18 @@
     DEMO_KEY: 'dr.demo.v1',           // demo data (separate from real data)
     DEMO_FLAG_KEY: 'dr.demo.on',
     DEMO_DAYS: 60,                    // days of sample ticks in demo mode
-    BACK_EXIT_MS: 2000,               // press Back twice within this time to leave the app
+    // BACK_EXIT_MS: 2000,            // (v1.x)
+    BACK_EXIT_MS: 3500,               // v3.0: press Back twice within this time to leave the app (matches the longer message)
     INPUT_SAVE_MS: 500,               // text fields save this long after you stop typing
     KEEPALIVE_MAX_BYTES: 60000,       // sync upload may finish after the app closes if smaller than this
     NOTIFY_TAG: 'dr-reminder',        // app notifications replace each other instead of piling up
     TICK_ANIM_MS: 400,                // v1.5: slide-up time of one ticker step (keep in step with .ticker CSS)
     HAPTIC_MS: 15,                    // v1.6: vibration length on tick
-    UNDO_MS: 5000,                    // v1.6: how long the Undo message stays
+    // UNDO_MS: 5000,                 // v1.6 (user: messages vanished before they could be read)
+    UNDO_MS: 7000,                    // v3.0: how long the Undo message stays (at least)
+    TOAST_MIN_MS: 4500,               // v3.0: every message stays at least this long…
+    TOAST_PER_CHAR_MS: 55,            // …plus this per character, so longer messages stay longer…
+    TOAST_MAX_MS: 10000,              // …up to this. Tap a message to close it sooner.
     BACKUP_SNOOZE_MS: 86400000,       // v1.6: "Later" on the backup reminder hides it for this long
     BACKUP_MIN_DAYS: 3,               // v1.6: no backup reminder until this many days have ticks
     BODY_CHART_POINTS: 30,            // v1.7: last N entries drawn in each body chart
@@ -134,6 +140,22 @@
     BOT_DRAG_PX: 6,                   // finger movement that counts as a drag, not a tap
     BOT_FIRST_MS: 900,                // first greeting after opening
     SPLASH_MS: 1700,                  // v2.7: welcome animation length on app open (tap skips it)
+    BOT_DANCE_MS: 3200,               // v3.0: Buddy dances this long in the middle of the screen on an achievement
+    BOT_DANCE_SCALE: 1.7,             // v3.0: how big Buddy gets while dancing
+    BOT_DANCE_Y: 0.64,                // v3.0: dance spot (share of screen height) — below the cheer banner at 38%
+    TUNE_BPM: 168,                    // v3.0: tempo of the little celebration tunes (sound.js)
+    TUNE_BASE_HZ: 523.25,             // v3.0: C5 — notes below are semitones from this
+    TUNES: [                          // v3.0: [semitones, beats]; one is picked at random
+      [[0, .5], [4, .5], [7, .5], [12, 1.5]],
+      [[7, .5], [9, .5], [11, .5], [12, .5], [14, .5], [12, .5], [16, 1.5]],
+      [[0, .25], [0, .25], [7, .5], [5, .25], [4, .25], [5, .5], [7, 1.5]],
+      [[12, .5], [11, .25], [9, .25], [7, .5], [9, .5], [12, 1.5]],
+      [[4, .5], [7, .5], [4, .5], [9, .5], [7, .5], [12, 1.5]],
+      [[0, .5], [2, .5], [4, .5], [7, .5], [9, .5], [7, .25], [9, .25], [12, 1.5]],
+    ],
+    INSTALL_SNOOZE_MS: 86400000,      // v3.0: "Later" hides the install bar for a day
+    INSTALL_SHOW_DELAY_MS: 2500,      // v3.0: show the install bar after the welcome animation
+    PIECE_SPARKS: 7,                  // v3.0: sparks when a falling petal/emoji is touched
     BOT_MINI_SCROLL: 140,             // v2.9: scrolled further than this → Buddy tucks into the edge (tap brings it back)
     BOT_BUBBLE_MIN_W: 170,            // v2.6: narrower space beside Buddy → the bubble goes above/below instead
     BOT_BUBBLE_MAX_W: 300,            // v2.6: widest a floating bubble gets
@@ -157,7 +179,7 @@
     pinHash: '',
     pinSalt: '',
     // ui: { gridMode: 'month', rangeStart: '', rangeEnd: '' }, // Grid tab choices on this device  (v1.6)
-    ui: { gridMode: 'month', rangeStart: '', rangeEnd: '', reportSeen: '', botPos: null }, // Grid tab choices; v1.7 reportSeen = week start whose report card was closed
+    ui: { gridMode: 'month', rangeStart: '', rangeEnd: '', reportSeen: '', botPos: null, installSnooze: 0 }, // Grid tab choices; v1.7 reportSeen = week start whose report card was closed
     notify: { enabled: false },       // app notifications on this device
     backup: { last: 0, snoozeUntil: 0 }, // v1.6: when a backup file was last made on this device
     runLive: null,                    // v2.2: a run in progress on this device
@@ -169,6 +191,10 @@
     profile: { name: '', goal: '', birthday: '' }, // v2.1: asked on first open; only name is required
     msgLang: 'hinglish',
     bot: true,              // v2.3: Buddy bot on screen
+    botDance: true,         // v3.0: Buddy dances in the middle of the screen on achievements
+    danceMusic: true,       // v3.0: …with a short light tune
+    installBar: true,       // v3.0: show the 'Install app' bar when opened in a browser
+    petalTouch: true,       // v3.0: falling petals/emojis burst when touched
     onlineQuotes: true,     // v2.8: fetch fresh quotes when online (kept on this device for offline)
     splash: true,           // v2.7: animated welcome when the app opens
     botVoice: 'beep',       // v2.3: 'beep' | 'speak' (phone voice) | 'off'

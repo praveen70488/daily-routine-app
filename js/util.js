@@ -91,7 +91,11 @@
     const t = h('div.toast' + (kind ? '.' + kind : '') + (action ? '.has-action' : ''), { role: 'status' }, h('span', null, msg),
       action ? h('button.toast-btn', { type: 'button', onclick: () => { t.remove(); action.fn(); } }, action.label) : null);
     box.append(t);
-    setTimeout(() => t.remove(), (action && action.ms) || 3500);
+    // setTimeout(() => t.remove(), (action && action.ms) || 3500);  (v1.6: too quick to read)
+    const C = DR.CONFIG, len = String(msg).length; // v3.0: time to read, based on length; tap to close
+    const ms = Math.min(C.TOAST_MAX_MS, Math.max((action && action.ms) || 0, C.TOAST_MIN_MS + len * C.TOAST_PER_CHAR_MS));
+    t.addEventListener('click', (e) => { if (!e.target.closest('.toast-btn')) t.remove(); });
+    setTimeout(() => t.remove(), ms);
   }
 
   // ---------- dialogs (native <dialog>, see index.html) ----------

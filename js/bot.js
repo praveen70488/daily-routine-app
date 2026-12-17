@@ -3,6 +3,7 @@
    Position is saved on this device (local.ui.botPos). Jumps during celebrations (DR.bot.cheer). */
 (function () {
   const DR = window.DR;
+  let partying = false; // v3.0
   let el = null, bubble = null, hideT = 0, typeT = 0, lastPart = '', audio = null, turn = 0;
   const C = () => DR.CONFIG;
   const S = () => DR.store.S();
@@ -76,7 +77,8 @@
   }
   function clearInline() { document.querySelectorAll('.greet-say').forEach((n) => n.remove()); }
   function say(text, withSound) {
-    if (!el || !S().bot) return;
+    // if (!el || !S().bot) return;  (v2.3)
+    if (!el || !S().bot || partying) return; // v3.0: no talking mid-dance
     clearTimeout(hideT); clearInterval(typeT); clearInline();
     el.classList.add('talking');
     const line = inlineTarget(), box = line ? DR.h('span.greet-say', { 'aria-hidden': 'true' }) : null; // v2.6
@@ -90,6 +92,22 @@
     if (withSound) sound(text);
     // hideT = setTimeout(() => { bubble.hidden = true; el.classList.remove('talking'); }, C().BOT_SAY_MS + chars.length * C().BOT_TYPE_MS);  (v2.3)
     hideT = setTimeout(() => { bubble.hidden = true; el.classList.remove('talking'); if (box) { box.classList.add('out'); setTimeout(() => box.remove(), 300); } }, C().BOT_SAY_MS + chars.length * C().BOT_TYPE_MS);
+  }
+  // v3.0: party — Buddy hops to the middle, grows, dances with a little tune, then goes home.
+  function party() {
+    if (!el || partying || !S().botDance || document.querySelector('dialog[open]') || document.body.classList.contains('locked')) return cheer();
+    partying = true; holdUntil = Date.now() + C().BOT_DANCE_MS + 2000; el.classList.remove('mini', 'mini-left');
+    const home = { x: parseFloat(el.style.left), y: parseFloat(el.style.top) };
+    el.style.setProperty('--dance-scale', C().BOT_DANCE_SCALE);
+    el.classList.add('party-move');
+    clearInterval(typeT); clearTimeout(hideT); if (bubble) bubble.hidden = true; el.classList.remove('talking'); // no stray bubble mid-dance
+    el.style.left = Math.round(innerWidth / 2 - C().BOT_W / 2) + 'px'; el.style.top = Math.round(innerHeight * C().BOT_DANCE_Y - C().BOT_H / 2) + 'px';
+    setTimeout(() => { if (!el) return; el.classList.add('dancing'); if (S().danceMusic && DR.sound) DR.sound.tune(); }, 550);
+    setTimeout(() => {
+      if (!el) { partying = false; return; }
+      el.classList.remove('dancing'); el.style.left = home.x + 'px'; el.style.top = home.y + 'px';
+      setTimeout(() => { if (el) { el.classList.remove('party-move'); placeBubble(); } partying = false; tuck(); }, 650);
+    }, 550 + C().BOT_DANCE_MS);
   }
   function cheer(text) { if (!el) return; el.classList.remove('jump'); void el.offsetWidth; el.classList.add('jump'); if (text) say(text, true); setTimeout(() => el && el.classList.remove('jump'), 1600); }
 
@@ -172,5 +190,5 @@
     if (first || p !== lastPart) { lastPart = p; const g = DR.coach.greeting(); setTimeout(() => say(`${g.title} ${g.emoji} ${g.sub}`, false), first ? C().BOT_FIRST_MS : 0); }
   }
 
-  DR.bot = { tick, say, cheer, mount, unmount, nextLine };
+  DR.bot = { party, tick, say, cheer, mount, unmount, nextLine };
 })();

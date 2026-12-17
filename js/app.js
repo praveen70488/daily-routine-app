@@ -212,10 +212,29 @@
     }
     // box.append(DR.h('div.cheer', null, text)); document.body.append(box); DR.toast(text, 'ok');  (first draft: toasts piled up)
     const cheer = DR.h('div.cheer', { role: 'status' }, text); // one banner, read out by screen readers
-    if (DR.bot) DR.bot.cheer(); // v2.3: Buddy jumps with you
+    // if (DR.bot) DR.bot.cheer(); // v2.3: Buddy jumps with you
+    if (DR.bot) DR.bot.party(); // v3.0: Buddy dances in the middle with a tune (falls back to a jump)
+    if (S.petalTouch) { box.classList.add('touchable'); box.addEventListener('pointerdown', burst); } // v3.0
     document.body.append(box, cheer);
     setTimeout(() => { box.remove(); cheer.remove(); }, C.CELEBRATE_MS + 900);
   }
+  // v3.0: touching a falling petal/emoji bursts it into sparks with a pop, a buzz and a floating "+1"
+  function burst(e) {
+    const p = e.target.closest('.confetti i'); if (!p) return;
+    e.preventDefault(); const C = DR.CONFIG, r = p.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    const look = p.classList.contains('emoji') ? p.textContent : '🌸';
+    p.remove();
+    for (let i = 0; i < C.PIECE_SPARKS; i++) {
+      const a = (i / C.PIECE_SPARKS) * Math.PI * 2, d = 40 + Math.random() * 30;
+      const s = DR.h('span.spark', { 'aria-hidden': 'true', style: { left: x + 'px', top: y + 'px', '--sx': Math.cos(a) * d + 'px', '--sy': Math.sin(a) * d + 'px', '--h': Math.floor(Math.random() * 360) } });
+      document.body.append(s); setTimeout(() => s.remove(), 700);
+    }
+    const plus = DR.h('span.plus-one', { 'aria-hidden': 'true', style: { left: x + 'px', top: y + 'px' } }, '+1 ' + look);
+    document.body.append(plus); setTimeout(() => plus.remove(), 900);
+    if (DR.sound) DR.sound.pop();
+    if (navigator.vibrate) { try { navigator.vibrate(12); } catch (x) { /* ignore */ } }
+  }
+
   // Called after any change that made progress on day k (before = % before the change).
   function checkCelebrate(k, before, up) {
     const st = DR.store, S = st.S(); if (!S.celebrate || !up || st.isRest(k)) return;
@@ -470,6 +489,7 @@
     onboard(); birthdayCheck(); // v2.1
     if (DR.run) DR.run.init(); // v2.2: resumes a run that was in progress
     if (DR.variety) DR.variety.init(); // v2.8: fresh quotes when online
+    if (DR.install) DR.install.init(); // v3.0: Install app bar in the browser
     // if (DR.bot) DR.bot.tick(true); // v2.3: Buddy says hello
     splash(() => { if (DR.bot) DR.bot.tick(true); }); // v2.7: welcome animation first, then Buddy says hello
     render();

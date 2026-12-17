@@ -58,6 +58,10 @@
       // v2.3: Buddy bot + greeting size
       h('label.check', null, settingInput('bot', { type: 'checkbox' }), ' Show Buddy 🤖 (tap to talk, drag to move, double-tap to send it home)'),
       h('label.check', null, settingInput('splash', { type: 'checkbox' }), ' Welcome animation when the app opens ✨'), // v2.7
+      h('label.check', null, settingInput('botDance', { type: 'checkbox' }), ' Buddy dances on achievements 💃'), // v3.0
+      h('label.check', null, settingInput('danceMusic', { type: 'checkbox' }), ' …with a short light tune 🎶'), // v3.0
+      h('label.check', null, settingInput('petalTouch', { type: 'checkbox' }), ' Touch falling petals to burst them 🌸'), // v3.0
+      h('label.check', null, settingInput('installBar', { type: 'checkbox' }), ' Show the "Install app" bar when opened in a browser 📲'), // v3.0
       // v2.8: fresh quotes from the internet (kept on this device for offline use)
       h('label.check', null, settingInput('onlineQuotes', { type: 'checkbox' }), ' Fresh quotes from the internet for Buddy 💬 (only when online; saved for offline)'),
       h('div.btn-row', null,
@@ -70,7 +74,8 @@
         [['compact', 'One line (small)'], ['full', 'Full card'], ['off', 'Off — Buddy says it']].map(([v, t]) => h('option', { value: v, selected: (S.greetStyle || 'compact') === v }, t)))),
       h('label.check', null, settingInput('runTracker', { type: 'checkbox' }), ' Show the Running card on Today (GPS run + add km)'), // v2.2
       field('Step counting', h('select', { onchange: (e) => DR.store.setSetting('stepMode', e.target.value) },
-        [['normal', 'Normal — counts easily (recommended)'], ['strict', 'Strict — ignores more shaking']].map(([v, t]) => h('option', { value: v, selected: (S.stepMode || 'normal') === v }, t))),
+        // [['normal', 'Normal — counts easily (recommended)'], ['strict', 'Strict — ignores more shaking']]  (v2.9: too wide on 320px phones)
+        [['normal', 'Normal (recommended)'], ['strict', 'Strict']].map(([v, t]) => h('option', { value: v, selected: (S.stepMode || 'normal') === v }, t))),
         'Normal starts after 4 steps in a rhythm. Strict waits for 8 and, with good GPS, never counts more steps than the distance allows.'), // v2.9
       field('Step length (cm)', settingInput('strideCm', { type: 'number', min: 30, max: 200 }, num(30, 200)), 'Used only to estimate steps when the phone has no motion sensor. Running ≈ 100, walking ≈ 70.'), // v2.5
       h('label.check', null, settingInput('runAutoLock', { type: 'checkbox' }), ' Lock touch automatically when a run starts 🔒'), // v2.6

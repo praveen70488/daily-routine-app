@@ -93,6 +93,10 @@
         runMilestone: ['🎉 {km} km poore, {name}! Kya baat hai! 🔥', '🏅 {km} km! Aise hi chalte raho 💪', '🚀 {km} km cross — tum rukne wale nahi ho!'],
         runKeep: 'Yeh screen khuli rakho — phone lock karoge to GPS ruk sakta hai 🙂',
         stepsOff: '👣 Steps ke liye motion sensor nahi mila — distance se andaza dikhayenge',
+        installTitle: 'Daily Routine app install karo', installText: 'Ek tap mein home screen par — full screen, offline aur fast 🚀', installBtn: '📲 Install',
+        installIos: 'Safari mein Share ⬆️ dabao, phir "Add to Home Screen" ➕', installLater: 'Baad mein',
+        installedTitle: 'App pehle se install hai ✅', installedText: 'Home screen par Daily Routine icon se kholo — wahan full app milega',
+        installDone: '🎉 App install ho gaya — ab home screen se kholo!',
         weekDone: '✓ Is hafte ho gaya · {day}', // v2.9: weekly item done on another day
         quotesOk: '💬 {n} quotes aa gaye — ab Buddy roz kuch naya bolega!', quotesFail: '📡 Abhi quotes nahi aa paaye — internet check karo, baad mein try karenge',
         blockDone: '🎉 {sec} poora ho gaya — shabash, {name}!', // v2.6: Now card when the current block is finished
@@ -193,6 +197,10 @@
         runMilestone: ['🎉 {km} km done, {name}! Amazing! 🔥', '🏅 {km} km! Keep it up 💪', "🚀 {km} km — you're unstoppable!"],
         runKeep: 'Keep this screen open — the phone may pause GPS if you lock it 🙂',
         stepsOff: '👣 No motion sensor for steps — showing an estimate from distance',
+        installTitle: 'Install the Daily Routine app', installText: 'One tap to your home screen — full screen, offline and fast 🚀', installBtn: '📲 Install',
+        installIos: 'In Safari tap Share ⬆️, then "Add to Home Screen" ➕', installLater: 'Later',
+        installedTitle: 'App already installed ✅', installedText: 'Open it from the Daily Routine icon on your home screen for the full app',
+        installDone: '🎉 App installed — open it from your home screen!',
         weekDone: '✓ Done this week · {day}', // v2.9
         quotesOk: '💬 {n} quotes saved — Buddy has something new every day!', quotesFail: "📡 Couldn't get quotes right now — check the internet, we'll try later",
         blockDone: '🎉 {sec} all done — well done, {name}!', // v2.6
