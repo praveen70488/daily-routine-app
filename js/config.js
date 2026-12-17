@@ -9,7 +9,8 @@
     // APP_VERSION: '1.1',
     // APP_VERSION: '1.2',
     // APP_VERSION: '1.3',
-    APP_VERSION: '1.4',
+    // APP_VERSION: '1.4',
+    APP_VERSION: '1.5',
     SCHEMA_VERSION: 1,
     STORAGE_KEY: 'dr.data.v1',        // synced data: settings, routine, logs
     LOCAL_KEY: 'dr.local.v1',          // device-only: sync config, token, PIN hash
@@ -26,6 +27,7 @@
     INPUT_SAVE_MS: 500,               // text fields save this long after you stop typing
     KEEPALIVE_MAX_BYTES: 60000,       // sync upload may finish after the app closes if smaller than this
     NOTIFY_TAG: 'dr-reminder',        // app notifications replace each other instead of piling up
+    TICK_ANIM_MS: 400,                // v1.5: slide-up time of one ticker step (keep in step with .ticker CSS)
     TICK_MS: 60000,                   // how often the "Now" strip refreshes (only while the app is visible)
   };
   DR.CONFIG.GUIDE_URL = 'docs/Guide-v' + DR.CONFIG.APP_VERSION + '.html';
@@ -63,6 +65,7 @@
     autoLockMinutes: 5,     // PIN lock after the app is hidden this long (0 = every time)
     highlightCurrent: true, // highlight the section whose time is now
     timeFormat: '12h',      // '12h' (4:00 AM) or '24h' (04:00)
+    tickerSeconds: 3,       // v1.5: Now strip/card shows the next pending task every N seconds (0 = off)
     updatedAt: 0,
   };
 

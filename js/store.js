@@ -55,7 +55,9 @@
     let idx = -1; secs.forEach((s, i) => { if (s.time <= hm) idx = i; });
     const info = (s, i) => {
       const items = s.items.map((x) => Object.assign({ section: s }, x)).filter((x) => x.freq !== 'weekly' && isScheduled(k, x));
-      return { section: s, start: s.time, end: (secs[i + 1] || {}).time || '', total: items.length, done: items.filter((x) => isDone(k, x)).length };
+      // return { section: s, start: s.time, end: (secs[i + 1] || {}).time || '', total: items.length, done: items.filter((x) => isDone(k, x)).length };  (v1.4)
+      const pending = items.filter((x) => !isDone(k, x)); // v1.5: shown one by one in the Now ticker
+      return { section: s, start: s.time, end: (secs[i + 1] || {}).time || '', total: items.length, done: items.length - pending.length, pending };
     };
     if (idx < 0) return Object.assign(info(secs[0], 0), { upcoming: true });
     return Object.assign(info(secs[idx], idx), { next: secs[idx + 1] || null });

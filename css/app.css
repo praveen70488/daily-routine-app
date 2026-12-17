@@ -424,6 +424,27 @@ body.demo .help-sec h2 { scroll-margin-top: 150px; }
 .status-list li b { text-align: right; }
 h3.sub { font-size: .9rem; margin-top: 4px; }
 
+/* ================= v1.5: Now ticker (tasks slide up one by one), compact Now card ================= */
+.ticker { position: relative; display: block; flex: 1; min-width: 0; block-size: 1.4em; overflow: hidden; font-weight: 600; }
+.tick-line { position: absolute; inset: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.tick-line.out { visibility: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .tick-line.in { animation: tick-in .4s ease-out both; }   /* .4s = CONFIG.TICK_ANIM_MS */
+  .tick-line.out { visibility: visible; animation: tick-out .4s ease-in both; }
+}
+@keyframes tick-in { from { transform: translateY(100%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes tick-out { to { transform: translateY(-100%); opacity: 0; } }
+.now-card { inline-size: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; gap: 4px; padding-block: 10px; }
+.now-main { gap: 10px; }
+.now-body { display: block; flex: 1; min-width: 0; }
+.now-card .now-label { display: block; font-size: .7rem; }
+.now-card .now-name { font-size: 1.05rem; }
+.now-icon { font-size: 1.6rem; }
+.now-go { font-size: 1.6rem; color: var(--accent-ink); flex: none; }
+.now-card .ticker { flex: none; color: var(--accent-ink); font-size: .9rem; }
+.now-next { display: block; }
+.now-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
 @media (forced-colors: active) {
   .cell.done, .b1, .b2, .b3, .b4, .bar-fill { forced-color-adjust: none; }
 }

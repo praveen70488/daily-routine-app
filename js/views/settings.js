@@ -45,7 +45,9 @@
         [['12h', '12-hour (4:00 AM)'], ['24h', '24-hour (04:00)']].map(([v, t]) => h('option', { value: v, selected: (S.timeFormat || '12h') === v }, t)))),
       field('Day starts at (hour)', settingInput('dayStartHour', { type: 'number', min: 0, max: 6 }, num(0, 6)), 'Example: 3 means 2 AM still counts as the previous day.'),
       field('Daily goal %', settingInput('goalPercent', { type: 'number', min: 1, max: 100 }, num(1, 100)), 'A day at or above this % keeps your streak alive.'),
-      h('label.check', null, settingInput('highlightCurrent', { type: 'checkbox' }), ' Highlight the current time block on Today'));
+      // h('label.check', null, settingInput('highlightCurrent', { type: 'checkbox' }), ' Highlight the current time block on Today'));  (v1.4)
+      h('label.check', null, settingInput('highlightCurrent', { type: 'checkbox' }), ' Highlight the current time block on Today'),
+      field('Now ticker speed (seconds)', settingInput('tickerSeconds', { type: 'number', min: 0, max: 30 }, num(0, 30)), 'Pending tasks of the current block slide up one by one in the Now strip and card. 0 = off.'));
   }
 
   // ---------- Appearance ----------

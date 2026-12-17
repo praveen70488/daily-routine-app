@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Daily Routine — User Guide v1.4</title>
+<title>Daily Routine — User Guide v1.5</title>
 <style>
   :root { color-scheme: light dark; --accent: #2370cd; --bg: light-dark(#fff, #121418); --side: light-dark(#f3f5f9, #1a1d23);
     --text: light-dark(#16191e, #e7eaf0); --muted: light-dark(#5b6472, #9aa3b2); --line: light-dark(#dfe3ea, #2f3440); --note: light-dark(#fff7e6, #2b2414); }
@@ -46,7 +46,7 @@
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="toc">☰ Menu</button>
 <nav id="toc" aria-label="Guide sections">
   <h2>Daily Routine</h2>
-  <p>User Guide v1.4</p>
+  <p>User Guide v1.5</p>
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-lang="en" aria-pressed="true">English</button>
     <button type="button" data-lang="hi" aria-pressed="false">Hinglish</button>
@@ -105,7 +105,7 @@
   <tr><th scope="col" class="en">Screen</th><th scope="col" class="hi">Screen</th><th scope="col" class="en">What it does</th><th scope="col" class="hi">Kya karta hai</th></tr>
   </thead>
   <tbody>
-  <tr><td>▶ Now</td><td class="en">A highlighted strip at the top of every screen shows the activity running now (or the next one), its time and how many items are left. Tap it to jump to that list. Today also shows a big Now card, and the running section is highlighted in Today and Grid.</td><td class="hi">Har screen ke top par highlighted strip abhi chal rahi activity (ya agli) dikhati hai: time aur kitne items baaki. Tap karo to us list par pahunch jaoge. Today par bada Now card bhi hai, aur chalu section Today aur Grid mein highlight hota hai.</td></tr>
+  <tr><td>▶ Now</td><td class="en">A highlighted strip at the top of every screen (except Today) shows the activity running now (or the next one) and how many items are left. Its text slides up one by one through the tasks still to do. Tap it to jump to that list. Today shows a compact Now card instead, with the same sliding task list; tap the card to jump to the list. The running section is highlighted in Today and Grid. Change the slide speed in Settings → General → Now ticker speed (0 = off). If your phone has "reduce motion" on, the text changes without sliding.</td><td class="hi">Har screen ke top par (Today ko chhodkar) highlighted strip abhi chal rahi activity (ya agli) aur baaki items dikhati hai. Iska text baaki tasks ko ek-ek karke upar slide karke dikhata hai. Tap karo to us list par pahunch jaoge. Today par iski jagah chhota Now card hai, usme bhi tasks slide hote hain; card tap karo to list par pahunch jaoge. Chalu section Today aur Grid mein highlight hota hai. Slide ki speed Settings → General → Now ticker speed mein badlo (0 = band). Phone mein "reduce motion" on ho to text bina slide ke badalta hai.</td></tr>
   <tr><td>Today</td><td class="en">Checklist for the day, grouped by time blocks (Morning, Exercise, Breakfast…). Progress ring, "Now" highlight, number items (e.g. water in litres), daily note. Use ‹ › or the date box to see other days.</td><td class="hi">Din ki checklist, time blocks ke hisaab se (Morning, Exercise, Breakfast…). Progress ring, "Now" highlight, number wale items (jaise paani litre mein), daily note. ‹ › ya date box se dusre din dekho.</td></tr>
   <tr><td>Grid</td><td class="en">Excel-style grid: items (grouped by section) × dates. Choose <b>Week</b>, <b>Month</b> or <b>Custom</b> (pick From and To dates, up to 92 days). Tap a cell to tick. Bottom row shows Day %. Export CSV (opens in Excel).</td><td class="hi">Excel jaisa grid: items (section-wise) × dates. <b>Week</b>, <b>Month</b> ya <b>Custom</b> chuno (From aur To date, 92 din tak). Cell tap karo to tick. Neeche Day % row. CSV export (Excel mein khulta hai).</td></tr>
   <tr><td>Stats</td><td class="en">Today %, streak (current and best), this week vs last week, this month, last 30 days, 100% days, active and fully missed days, total ticks, 30-day trend chart with goal line, 12-week heatmap, and for a chosen range: by section, by weekday, strongest and weakest items, number goals (e.g. average water per day), all items.</td><td class="hi">Aaj ka %, streak (current aur best), is hafte vs pichla hafta, is mahine, last 30 din, 100% wale din, active aur poore miss hue din, total ticks, goal line ke saath 30 din ka trend chart, 12 hafte ka heatmap, aur chune hue range ke liye: section-wise, weekday-wise, sabse strong aur weak items, number goals (jaise roz ka average paani), saare items.</td></tr>
@@ -269,6 +269,7 @@
   <tr><td>App title / Motto</td><td class="en">Shown at the top.</td><td class="hi">Upar dikhta hai.</td><td>Daily Routine / Discipline + Consistency = Transformation</td></tr>
   <tr><td>Tracking start date</td><td class="en">Stats count from this date.</td><td class="hi">Stats is date se count hote hain.</td><td class="en">First day you open the app</td><td class="hi">Jis din app pehli baar khola</td></tr>
   <tr><td>Time format</td><td class="en">12-hour (4:00 AM) or 24-hour (04:00).</td><td class="hi">12-hour (4:00 AM) ya 24-hour (04:00).</td><td>12-hour</td></tr>
+  <tr><td>Now ticker speed</td><td class="en">Seconds between each pending task sliding up in the Now strip and card. 0 turns it off.</td><td class="hi">Now strip aur card mein har baaki task kitne second baad upar slide ho. 0 = band.</td><td>3</td></tr>
   <tr><td>Week starts on</td><td class="en">For weekly items and the heatmap.</td><td class="hi">Weekly items aur heatmap ke liye.</td><td>Monday</td></tr>
   <tr><td>Day starts at (hour)</td><td class="en">If you sleep after midnight, set 2–3 so late-night ticks count for the previous day.</td><td class="hi">Raat 12 ke baad sote ho to 2–3 rakho, taaki late night ke ticks pichle din mein count hon.</td><td>0</td></tr>
   <tr><td>Daily goal %</td><td class="en">Minimum % for a streak day.</td><td class="hi">Streak wale din ke liye minimum %.</td><td>80</td></tr>
@@ -398,7 +399,7 @@
     <tr><td>Does it work offline?</td><td>Yes. After you open the app once from its link with internet, everything works without internet: ticks, Grid, Stats, Routine, Settings, Help. Only GitHub sync needs internet, and it catches up by itself when you are back online. A small "Offline · saved on device" label appears at the top while you are offline.</td></tr>
     <tr><td>Is everything saved?</td><td>Yes, on this device, the moment you tap. Text (notes, names) saves while you type. When you switch apps or close it, the field you were typing in is saved and a waiting sync is sent. If saving ever fails (for example the phone is full), the app shows a red message — download a backup then.</td></tr>
     <tr><td>Where can I check this?</td><td>Settings → <b>App status</b>: internet now, ready offline, last saved time, sync status.</td></tr>
-    <tr><td>Does it run in the background? Battery?</td><td>No. Phones do not let web apps run after you close them, so the app uses no battery or processor when closed. While open, it only wakes once a minute to update the Now strip, and stops when hidden. Reminders that must always ring use your phone calendar (section 9).</td></tr>
+    <tr><td>Does it run in the background? Battery?</td><td>No. Phones do not let web apps run after you close them, so the app uses no battery or processor when closed. While open, it only wakes once a minute to update the Now strip (plus the small Now ticker every few seconds), and both stop when hidden. Reminders that must always ring use your phone calendar (section 9).</td></tr>
     <tr><td>Back button</td><td>Back goes to the previous screen inside the app. From another tab it returns to Today. On Today, Back shows "Press Back again to close the app" — press it again within 2 seconds to leave.</td></tr>
     <tr><td>Bottom menu</td><td>Always visible on phones (on computers it is the left side menu).</td></tr>
     </tbody>
@@ -411,13 +412,13 @@
     <tr><td>Kya offline chalti hai?</td><td>Haan. Ek baar internet ke saath link se kholne ke baad sab kuch bina internet chalta hai: ticks, Grid, Stats, Routine, Settings, Help. Sirf GitHub sync ko internet chahiye, aur internet aate hi wo apne aap update ho jaata hai. Offline hone par top par chhota "Offline · saved on device" label dikhta hai.</td></tr>
     <tr><td>Kya sab save hota hai?</td><td>Haan, isi device par, tap karte hi. Text (notes, naam) type karte-karte save hota hai. Dusri app par jaane ya band karne par jo field type ho raha tha wo save ho jaata hai aur pending sync bhej diya jaata hai. Agar kabhi save fail ho (jaise phone full), app laal message dikhayega — tab backup download kar lo.</td></tr>
     <tr><td>Ye kahan check karun?</td><td>Settings → <b>App status</b>: abhi internet, offline ready, last saved time, sync status.</td></tr>
-    <tr><td>Background mein chalti hai? Battery?</td><td>Nahi. Phone web apps ko band hone ke baad chalne nahi dete, isliye band app battery ya processor use nahi karti. Khuli rehne par bhi sirf minute mein ek baar Now strip update karti hai, aur chhupte hi ruk jaati hai. Jo reminder hamesha bajna chahiye, wo phone calendar se aata hai (section 9).</td></tr>
+    <tr><td>Background mein chalti hai? Battery?</td><td>Nahi. Phone web apps ko band hone ke baad chalne nahi dete, isliye band app battery ya processor use nahi karti. Khuli rehne par bhi sirf minute mein ek baar Now strip update karti hai (aur Now ticker har kuch second mein), aur chhupte hi dono ruk jaate hain. Jo reminder hamesha bajna chahiye, wo phone calendar se aata hai (section 9).</td></tr>
     <tr><td>Back button</td><td>Back app ke andar pichli screen par le jaata hai. Dusre tab se Today par aata hai. Today par Back dabane se "Press Back again to close the app" dikhta hai — 2 second mein dobara dabao tabhi app band hogi.</td></tr>
     <tr><td>Bottom menu</td><td>Phone par hamesha dikhta hai (computer par left side menu).</td></tr>
     </tbody>
   </table>
 </div>
-<p class="muted footer">Daily Routine · Guide v1.4</p>
+<p class="muted footer">Daily Routine · Guide v1.5</p>
 </main>
 
 <script>

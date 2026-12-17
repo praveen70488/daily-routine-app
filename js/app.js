@@ -16,6 +16,7 @@
     view.render(main);
     if (r !== DR.app.lastRoute) { main.focus({ preventScroll: true }); scrollTo(0, 0); } else scrollTo(0, y);
     DR.app.lastRoute = r;
+    updateNowStrip(); // v1.5: strip hides on Today
     document.title = `${view.title} · ${DR.store.S().title}`;
   }
 
@@ -59,19 +60,65 @@
     DR.$('#app-motto').textContent = S.motto;
   }
 
-  // ---------- v1.4: "Now" strip in the top bar (all screens) ----------
+  // (v1.4 version, kept for reference)
+  // // ---------- v1.4: "Now" strip in the top bar (all screens) ----------
+  // function updateNowStrip() {
+  //   const el = DR.$('#now-strip'); if (!el) return;
+  //   const b = DR.store.currentBlock();
+  //   if (!b) { el.hidden = true; return; }
+  //   const s = b.section, left = b.total - b.done;
+  //   el.hidden = false;
+  //   el.classList.toggle('upcoming', !!b.upcoming);
+  //   el.replaceChildren(
+  //     DR.h('span.now-label', null, b.upcoming ? 'Up next' : 'Now'),
+  //     DR.h('span.now-text', null, `${s.icon || ''} ${s.name} · ${DR.fmtTime(b.start)}${b.end ? '–' + DR.fmtTime(b.end) : ''}`),
+  //     DR.h('span.now-left', null, left ? `${left} left` : 'done ✓'));
+  //   el.setAttribute('aria-label', `${b.upcoming ? 'Up next' : 'Now'}: ${s.name}, ${left} items left. Open Today.`);
+  // }
+
+  // ---------- v1.5: ticker — shows the lines of every .ticker one by one, sliding up ----------
+  // One timer for the whole page, every tickerSeconds (0 = off); stopped while the app is hidden.
+  let tickerT = 0;
+  function ticker(lines) {
+    const el = DR.h('span.ticker', { 'aria-hidden': 'true' }, DR.h('span.tick-line', null, lines[0] || ''));
+    el._lines = lines; el._i = 0;
+    return el;
+  }
+  function stepTicker() {
+    for (const el of document.querySelectorAll('.ticker')) {
+      const L = el._lines || []; if (L.length < 2) continue;
+      el._i = (el._i + 1) % L.length;
+      for (const o of el.querySelectorAll('.tick-line')) { o.classList.add('out'); setTimeout(() => o.remove(), DR.CONFIG.TICK_ANIM_MS); }
+      el.append(DR.h('span.tick-line.in', null, L[el._i]));
+    }
+  }
+  function startTicker() {
+    clearInterval(tickerT); tickerT = 0;
+    const sec = Number(DR.store.S().tickerSeconds);
+    if (sec > 0 && document.visibilityState === 'visible') tickerT = setInterval(stepTicker, sec * 1000);
+  }
+  function stopTicker() { clearInterval(tickerT); tickerT = 0; }
+  // Lines for a Now block: section first, then each task still to do.
+  function nowLines(b) {
+    const s = b.section;
+    const head = `${s.icon || ''} ${s.name} · ${DR.fmtTime(b.start)}${b.end ? '–' + DR.fmtTime(b.end) : ''}`;
+    return [head, ...(b.pending || []).map((x) => '→ ' + x.text + (x.time ? ' · ' + DR.fmtTime(x.time) : ''))];
+  }
+
+  // ---------- "Now" strip in the top bar (v1.5: hidden on Today, which has the Now card; text is a ticker) ----------
   function updateNowStrip() {
     const el = DR.$('#now-strip'); if (!el) return;
     const b = DR.store.currentBlock();
-    if (!b) { el.hidden = true; return; }
+    startTicker();
+    if (!b || route() === 'today') { el.hidden = true; return; }
     const s = b.section, left = b.total - b.done;
     el.hidden = false;
     el.classList.toggle('upcoming', !!b.upcoming);
     el.replaceChildren(
       DR.h('span.now-label', null, b.upcoming ? 'Up next' : 'Now'),
-      DR.h('span.now-text', null, `${s.icon || ''} ${s.name} · ${DR.fmtTime(b.start)}${b.end ? '–' + DR.fmtTime(b.end) : ''}`),
+      ticker(nowLines(b)),
       DR.h('span.now-left', null, left ? `${left} left` : 'done ✓'));
-    el.setAttribute('aria-label', `${b.upcoming ? 'Up next' : 'Now'}: ${s.name}, ${left} items left. Open Today.`);
+    el.setAttribute('aria-label', `${b.upcoming ? 'Up next' : 'Now'}: ${s.name}, ${left} items left${left ? ': ' + b.pending.map((x) => x.text).join(', ') : ''}. Open Today.`);
   }
 
   // ---------- v1.4: online / offline chip ----------
@@ -140,7 +187,8 @@
     // setInterval(() => { if (route() === 'today' && document.visibilityState === 'visible' && !document.querySelector('dialog[open]') && !document.activeElement.matches('textarea,input[type=date]')) render(); }, 60000);  (v1.3)
     startTick();
     document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'hidden') { flushOnHide(); stopTick(); }
+      // if (document.visibilityState === 'hidden') { flushOnHide(); stopTick(); }  (v1.4)
+      if (document.visibilityState === 'hidden') { flushOnHide(); stopTick(); stopTicker(); }
       else { startTick(); updateNowStrip(); if (route() === 'today') render(); }
     });
     addEventListener('pagehide', flushOnHide);
@@ -162,6 +210,7 @@
   }
 
   // DR.app = { render, setTheme, applyLook, applyTitle, skipRender: false, lastRoute: '' };  (v1.2)
-  DR.app = { render, setTheme, applyLook, applyTitle, setDemo, updateThemeBtn, updateNowStrip, skipRender: false, lastRoute: '' };
+  // DR.app = { render, setTheme, applyLook, applyTitle, setDemo, updateThemeBtn, updateNowStrip, skipRender: false, lastRoute: '' };  (v1.4)
+  DR.app = { render, setTheme, applyLook, applyTitle, setDemo, updateThemeBtn, updateNowStrip, ticker, nowLines, skipRender: false, lastRoute: '' };
   document.addEventListener('DOMContentLoaded', init);
 })();

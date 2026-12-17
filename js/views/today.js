@@ -20,6 +20,26 @@
   }
 
   // Big highlighted "Now" card at the top of Today.
+  // (v1.4 version, kept for reference)
+  // function nowCard(k) {
+  //   if (k !== DR.store.today()) return null;
+  //   const b = DR.store.currentBlock();
+  //   if (!b) return null;
+  //   const s = b.section;
+  //   const range = DR.fmtTime(b.start) + (b.end ? ' – ' + DR.fmtTime(b.end) : ' onwards');
+  //   const left = b.total - b.done;
+  //   return h('section.card.now-card', { 'aria-label': b.upcoming ? 'Next activity' : 'Current activity' },
+  //     h('span.now-label', null, b.upcoming ? 'Up next' : '▶ Now'),
+  //     h('div.now-main', null,
+  //       h('span.now-icon', { 'aria-hidden': 'true' }, s.icon || '•'),
+  //       h('div', null,
+  //         h('strong.now-name', null, s.name),
+  //         h('span.now-meta', null, range + ' · ' + (left ? `${left} of ${b.total} left` : 'all done ✓')))),
+  //     b.next ? h('span.now-next', null, `Next: ${b.next.icon || ''} ${b.next.name} at ${DR.fmtTime(b.next.time)}`) : null,
+  //     h('button.btn.small', { type: 'button', onclick: () => { const el = document.getElementById('sec-' + s.id); if (el) el.closest('section').scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, 'Go to list'));
+  // }
+
+  // v1.5: compact Now card — the whole card is a button (goes to the list); pending tasks slide up one by one.
   function nowCard(k) {
     if (k !== DR.store.today()) return null;
     const b = DR.store.currentBlock();
@@ -27,15 +47,19 @@
     const s = b.section;
     const range = DR.fmtTime(b.start) + (b.end ? ' – ' + DR.fmtTime(b.end) : ' onwards');
     const left = b.total - b.done;
-    return h('section.card.now-card', { 'aria-label': b.upcoming ? 'Next activity' : 'Current activity' },
-      h('span.now-label', null, b.upcoming ? 'Up next' : '▶ Now'),
-      h('div.now-main', null,
-        h('span.now-icon', { 'aria-hidden': 'true' }, s.icon || '•'),
-        h('div', null,
+    const tasks = (b.pending || []).map((x) => '→ ' + x.text + (x.time ? ' · ' + DR.fmtTime(x.time) : ''));
+    const go = () => { const el = document.getElementById('sec-' + s.id); if (el) el.closest('section').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+    return h('button.card.now-card', { type: 'button', onclick: go,
+      'aria-label': `${b.upcoming ? 'Up next' : 'Now'}: ${s.name}, ${range}, ${left ? `${left} of ${b.total} left: ${b.pending.map((x) => x.text).join(', ')}` : 'all done'}. Go to list.` },
+      h('span.now-main', null,
+        h('span.now-icon', null, s.icon || '•'),
+        h('span.now-body', null,
+          h('span.now-label', null, b.upcoming ? 'Up next' : '▶ Now'),
           h('strong.now-name', null, s.name),
-          h('span.now-meta', null, range + ' · ' + (left ? `${left} of ${b.total} left` : 'all done ✓')))),
-      b.next ? h('span.now-next', null, `Next: ${b.next.icon || ''} ${b.next.name} at ${DR.fmtTime(b.next.time)}`) : null,
-      h('button.btn.small', { type: 'button', onclick: () => { const el = document.getElementById('sec-' + s.id); if (el) el.closest('section').scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, 'Go to list'));
+          h('span.now-meta', null, range + ' · ' + (left ? `${left} of ${b.total} left` : 'all done ✓'))),
+        h('span.now-go', null, '›')),
+      DR.app.ticker(tasks.length ? tasks : ['All done ✓']),
+      b.next ? h('span.now-next', null, `Next: ${b.next.icon || ''} ${b.next.name} at ${DR.fmtTime(b.next.time)}`) : null);
   }
 
   function ring(pct) {
