@@ -30,7 +30,10 @@
   const dist = (m) => { const d = distParts(m); return d.n + ' ' + d.u; };
   const fmtSteps = (n) => Math.round(n).toLocaleString();
   const strideM = () => (Number(st().S().strideCm) || 100) / 100;
-  const stepsOf = (L) => (L.sensor ? L.steps || 0 : L.m / strideM()); // no sensor → estimate from distance
+  // const stepsOf = (L) => (L.sensor ? L.steps || 0 : L.m / strideM()); // no sensor → estimate from distance  (v2.5)
+  // v2.6: with GPS, steps can't be more than the distance allows (a shake while standing still is cut off)
+  const stepCap = (m) => m / C().RUN_MIN_STRIDE_M + C().RUN_STEP_CAP_EXTRA;
+  const stepsOf = (L) => (L.sensor ? Math.min(L.steps || 0, stepCap(L.m)) : L.m / strideM());
 
   // ---------- the "Running" item (manual + GPS both add to it) ----------
   function runItem() {
@@ -102,20 +105,52 @@
   // ---------- v2.5: steps from the motion sensor (only while the run screen is in use) ----------
   // Peak detection on the acceleration size: a step = a rise above the running average by RUN_STEP_THRESH,
   // at least RUN_STEP_MIN_MS after the last one. Phones without a sensor get an estimate from distance ÷ step length.
+  // function onMotion(e) {  (v2.5 — counted every bump above 1.6 m/s², so a light shake added steps)
+  //   const a = e.accelerationIncludingGravity, L = live(); if (!a || a.x == null || !L || L.paused) return;
+  //   const mag = Math.hypot(a.x, a.y, a.z), k = C().RUN_STEP_SMOOTH;
+  //   grav = grav == null ? mag : grav * k + mag * (1 - k);
+  //   const dyn = mag - grav, now = Date.now();
+  //   if (!L.sensor) { L.sensor = true; L.steps = L.steps || 0; }
+  //   if (armed && dyn > C().RUN_STEP_THRESH && now - lastStepAt > C().RUN_STEP_MIN_MS) { L.steps++; lastStepAt = now; armed = false; }
+  //   else if (dyn < 0) armed = true;
+  //   st().local.runLive = L;
+  // }
+  // v2.6: real steps only — smoothed signal, a full up-then-down cycle, and a regular rhythm.
+  // The first RUN_STEP_START steps are held back; they are added only once the rhythm is confirmed,
+  // so shakes, taps and single bumps never count. A gap longer than RUN_STEP_MAX_MS drops a half-built rhythm.
+  let smooth = null, gaps = [], pending = 0, upAt = 0, peak = 0;
   function onMotion(e) {
     const a = e.accelerationIncludingGravity, L = live(); if (!a || a.x == null || !L || L.paused) return;
-    const mag = Math.hypot(a.x, a.y, a.z), k = C().RUN_STEP_SMOOTH;
-    grav = grav == null ? mag : grav * k + mag * (1 - k);
-    const dyn = mag - grav, now = Date.now();
+    const c = C(), mag = Math.hypot(a.x, a.y, a.z);
+    smooth = smooth == null ? mag : smooth + (mag - smooth) * c.RUN_STEP_LPF;          // noise filter
+    grav = grav == null ? smooth : grav * c.RUN_STEP_SMOOTH + smooth * (1 - c.RUN_STEP_SMOOTH); // slow baseline
+    const dyn = smooth - grav, now = Date.now();
     if (!L.sensor) { L.sensor = true; L.steps = L.steps || 0; }
-    if (armed && dyn > C().RUN_STEP_THRESH && now - lastStepAt > C().RUN_STEP_MIN_MS) { L.steps++; lastStepAt = now; armed = false; }
-    else if (dyn < 0) armed = true;
+    if (lastStepAt && now - lastStepAt > c.RUN_STEP_MAX_MS) { gaps = []; pending = 0; L.walking = false; } // stopped
+    // one push phase = signal above the baseline; it ends when the signal drops back below
+    if (dyn > 0) { if (!upAt) { upAt = now; peak = 0; } peak = Math.max(peak, dyn); armed = true; }
+    const up = upAt ? now - upAt : 0, ended = dyn <= 0 && upAt;
+    if (ended) upAt = 0;
+    if (ended && armed && peak > c.RUN_STEP_THRESH && up >= c.RUN_STEP_UP_MS[0] && up <= c.RUN_STEP_UP_MS[1] && now - lastStepAt > c.RUN_STEP_MIN_MS) {
+      armed = false;
+      const gap = lastStepAt ? now - lastStepAt : 0; lastStepAt = now;
+      if (L.walking) {
+        const avg = gaps.reduce((x, y) => x + y, 0) / (gaps.length || 1);
+        if (!gaps.length || Math.abs(gap - avg) <= avg * c.RUN_STEP_RHYTHM) { L.steps++; gaps.push(gap); if (gaps.length > 8) gaps.shift(); }
+        else { L.walking = false; gaps = []; pending = 1; } // rhythm broke: start checking again
+      } else {
+        const avg = gaps.length ? gaps.reduce((x, y) => x + y, 0) / gaps.length : gap;
+        if (gap && gaps.length && Math.abs(gap - avg) > avg * c.RUN_STEP_RHYTHM) { gaps = []; pending = 1; } // irregular → restart
+        else { if (gap) gaps.push(gap); pending++; }
+        if (pending >= c.RUN_STEP_START) { L.walking = true; L.steps += pending; pending = 0; } // rhythm confirmed
+      }
+    }
     st().local.runLive = L; // saved with the next GPS point / second (not on every sensor event)
   }
   async function motion(on, fromTap) {
     if (on && !motionOn && 'DeviceMotionEvent' in window) {
       try { if (fromTap && typeof DeviceMotionEvent.requestPermission === 'function') await DeviceMotionEvent.requestPermission(); } catch (e) { /* iPhone said no: estimate instead */ }
-      addEventListener('devicemotion', onMotion); motionOn = true; grav = null;
+      addEventListener('devicemotion', onMotion); motionOn = true; grav = null; smooth = null; gaps = []; pending = 0; lastStepAt = 0; armed = true; upAt = 0; // v2.6
     }
     if (!on && motionOn) { removeEventListener('devicemotion', onMotion); motionOn = false; }
   }

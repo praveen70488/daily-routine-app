@@ -105,3 +105,4 @@ The user approved all 9 suggestions plus putting back "Go to list". They are spl
 - Run touch lock (taps → bubbles/buzz/pop, Back held off, hold 🔒 to unlock, auto-lock option). Home/Recents can't be blocked by a web app: tip shows App pinning / Guided Access.
 - Buddy speaks inside the greeting line when at home (user screenshot: the bubble hid the greeting text).
 - Next: animated splash + icon, then endless online variety.
+- Step counter rewritten (user: a light shake added steps): smoothing, push-phase length, rhythm confirmation, GPS cap.

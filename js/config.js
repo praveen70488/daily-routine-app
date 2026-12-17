@@ -85,9 +85,20 @@
     RUN_LIST_MAX: 10,                 // runs listed in Stats
     RUN_ITEM: { section: 'exercise', text: 'Running', target: 2, step: 0.5 }, // item created if missing (target in km)
     RUN_KM_FROM_M: 1000,              // v2.5: below this the run shows metres, then km
-    RUN_STEP_THRESH: 1.6,             // v2.5: m/s² above the running average that counts as a footstep
-    RUN_STEP_MIN_MS: 240,             // v2.5: two steps can't be closer than this (max ~4 steps/s)
-    RUN_STEP_SMOOTH: 0.9,             // v2.5: how slowly the "gravity" average follows the sensor (0–1)
+    // RUN_STEP_THRESH: 1.6,          // v2.5 (too sensitive: a light shake counted)
+    RUN_STEP_THRESH: 2.2,             // v2.6: smoothed m/s² above the average needed for a footstep peak
+    // RUN_STEP_LOW: -1.0,            // v2.6 draft (replaced by the push-phase length check below)
+    RUN_STEP_UP_MS: [100, 650],       // v2.6: a real step's push phase lasts this long (a shake is ~60 ms)
+    RUN_STEP_LPF: 0.25,               // v2.6: noise smoothing of the sensor (0–1, lower = smoother)
+    RUN_STEP_MAX_MS: 2000,            // v2.6: a longer gap ends the rhythm (standing still)
+    RUN_STEP_START: 8,                // v2.6: steps in a regular rhythm before counting starts (then they are all added)
+    RUN_STEP_RHYTHM: 0.45,            // v2.6: each step gap may differ from the average gap by at most ±45%
+    RUN_MIN_STRIDE_M: 0.35,           // v2.6: with GPS, steps can't exceed distance ÷ this (+ RUN_STEP_CAP_EXTRA)
+    RUN_STEP_CAP_EXTRA: 40,
+    // RUN_STEP_MIN_MS: 240,          // v2.5
+    RUN_STEP_MIN_MS: 280,             // v2.6: two steps can't be closer than this (max ~3.5 steps/s, fast sprint)
+    // RUN_STEP_SMOOTH: 0.9,          // v2.5
+    RUN_STEP_SMOOTH: 0.97,            // v2.6: how slowly the "gravity" average follows the sensor (0–1)
     RUN_UNLOCK_MS: 1500,              // v2.6: hold the lock button this long to unlock touch
     RUN_LOCK_VIBRATE_MS: 14,          // v2.6: tiny buzz for a tap on the locked screen
     RUN_LOCK_SOUND_GAP_MS: 90,        // v2.6: at most one tap sound this often
