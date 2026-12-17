@@ -1,4 +1,4 @@
-# CODEMAP — Daily Routine v1.9
+# CODEMAP — Daily Routine v2.0
 
 Upgrade plan and progress (v1.6–v1.8): `Upgrade-Status.md`.
 
@@ -17,7 +17,7 @@ No build step: plain HTML/CSS/JS, classic scripts sharing one global `DR`. Load 
 - `sync.js` — never runs in demo mode; `schedule/flush` (flush sends a waiting change at once, PUT uses keepalive when small and the app is hidden). GitHub Contents API: `getRemote`, `putRemote`, `syncNow` (pull → merge → push, 409 retry), debounced auto-sync, `test()` (checks repo private + write).
 - `notify.js` — optional app notifications: one timer for the next due reminder (items not ticked), shown via the service worker; `enable/disable/test/nextInfo`. Works only while the app is alive; calendar .ics is the reliable path.
 - `lock.js` (51) — PIN (salted SHA-256, device-only), lock screen, auto-lock on return from background.
-- `app.js` — init order, hash router (`#today #month #stats #routine #settings #help`), `setTheme`, top-bar `toggleTheme`/`updateThemeBtn` (two-state), `setDemo`/`applyDemo`, `updateNowStrip` (hidden on Today), v1.6 `setVal(k, it, v)` = tick + vibration + Undo toast (views use this), backup `shareBackup/downloadBackup/backupCard/lastBackupText` (reminder when sync is off), v1.8 `celebrate` (100% confetti), `markDone`/`doneFromUrl` (notification button), `shareProgress` (canvas picture), v1.5 ticker (`ticker(lines)` element + one page-wide timer `startTicker/stopTicker/stepTicker` every `tickerSeconds`, 0 = off, stopped while hidden; `nowLines(b)`), `updateNet`, `initBackGuard` (Back stays in app; Back on Today twice within BACK_EXIT_MS exits), `flushOnHide` (blur field + sync flush on hide/pagehide), `startTick/stopTick` (60 s timer only while visible), `applyLook` (accent, text size), `applyTitle`, SW registration. `DR.app.skipRender` lets Settings save fields without re-rendering.
+- `app.js` — init order, hash router (`#today #month #stats #routine #settings #help`), `setTheme`, top-bar `toggleTheme`/`updateThemeBtn` (two-state), `setDemo`/`applyDemo`, `updateNowStrip` (hidden on Today), v1.6 `setVal(k, it, v)` = tick + vibration + Undo toast (views use this), backup `shareBackup/downloadBackup/backupCard/lastBackupText` (reminder when sync is off), v2.0 `celebrate(kind, pct)` (random style from `CONFIG.CELEBRATIONS`, banner text from `CELEBRATE_TEXT`; plays even with reduce motion) + `checkCelebrate(k, before, up)` (every `celebrateStep`%, 100%, each extra tick after 100%), `markDone`/`doneFromUrl` (notification button), `shareProgress` (v2.0 canvas 1080×1350: today ring, 6 tiles, chart with goal line/scale/dates), v1.5 ticker (`ticker(lines)` element + one page-wide timer `startTicker/stopTicker/stepTicker` every `tickerSeconds`, 0 = off, stopped while hidden; `nowLines(b)`), `updateNet`, `initBackGuard` (Back stays in app; Back on Today twice within BACK_EXIT_MS exits), `flushOnHide` (blur field + sync flush on hide/pagehide), `startTick/stopTick` (60 s timer only while visible), `applyLook` (accent, text size), `applyTitle`, SW registration. `DR.app.skipRender` lets Settings save fields without re-rendering.
 - `views/today.js` — backup reminder card, compact Now card (`nowCard`, Go to list button, pending tasks in a ticker), rest-day button in the head, v1.7 weekly `reportCard` (once per week), date nav, progress ring, sections with items (tick / number counter), "Now" highlight, daily note.
 - `views/month.js` — Grid tab (route `#month`): `period()` builds the days for Week / Month / Custom range, `controls()` = segmented switch + nav or From/To dates; sticky grid items × days grouped by section, tap to toggle, number dialog, Day % row, `exportCSV` for the shown days.
 - `views/stats.js` — 8 tiles (today, streak, this week vs last, month, 30 days, 100% days, active days, total ticks), 30-day column trend with goal line, 12-week heatmap, range select → by section, by weekday, strongest/needs attention, number goals, all items (collapsed). v1.7: `weekReportCard` (#week-report), `bodyCard` (#body, `svgLine` sparkline), `notesCard` (search). Old v1.2 `render` kept as a comment.
@@ -28,7 +28,7 @@ No build step: plain HTML/CSS/JS, classic scripts sharing one global `DR`. Load 
 Tokens at top (`light-dark()`, `--accent` from Settings), then an `@supports not light-dark()` fallback with plain light/dark values — change colours in both places. Then: top bar & nav, building blocks, Today, Month grid, Stats, Settings, dialogs/toasts/lock. Then the **v1.3 block**, **v1.4 block** (Now strip/card, status) **v1.5 block** (`.ticker`/`.tick-line` slide-up, compact `.now-card`) **v1.6 block** (Undo toast, rest day, `.backup-card`) and **v1.7 block** (report, body, notes) **v1.8 block** (`.confetti`) and **v1.9 block** (`.swatches`) (compact sizes, demo bar, `.seg`, grid `.wide` week sizes, stats `.cols`/`.two-col`, native help styles) — later rules override earlier ones. Print/forced-colors at the end.
 
 ## docs/
-- `Guide-v1.9.html` — user guide, English/Hinglish toggle. Shown in the Help tab and cached for offline. Rename with each version (`GUIDE_URL` follows `APP_VERSION`).
+- `Guide-v2.0.html` — user guide, English/Hinglish toggle. Shown in the Help tab and cached for offline. Rename with each version (`GUIDE_URL` follows `APP_VERSION`).
 
 ## Data shapes
 - `dr.data.v1` (synced): `{schema, settings, routine:{sections:[{id,name,time,icon,items:[{id,text,time,type,target,unit,step,freq,days,active,since}]}],updatedAt}, logs:{'YYYY-MM-DD':{v:{itemId:true|number},note,u}}}`
@@ -42,6 +42,9 @@ Tokens at top (`light-dark()`, `--accent` from Settings), then an `@supports not
 - Scoring / streak rules → `store.js` `dayScore`, `meetsGoal`, `streaks`.
 - Sync behaviour → `sync.js`; merge rules → `store.js` `merge`.
 - Release → bump `APP_VERSION` in `config.js`, rename guide file, update this header.
+
+## Test status (v2.0)
+- v2.0 test with reduce motion ON: ticking through the day celebrates at 25/50/75/100% and for an extra water step after 100%; text and style differ each time; one banner (role=status), no pile of toasts. Settings: step (5 options) and style (Random + 6). Share picture checked by eye against the Stats tiles (demo data): numbers match.
 
 ## Test status (v1.9)
 - Colour presets: all 10 have white-text contrast ≥ 4.9:1 (computed). v1.9 test, light and dark: 10 swatches, picking Teal applies it, Reset colour goes back to the default and disables itself; axe 0 violations on Settings with Appearance open. Full run below.

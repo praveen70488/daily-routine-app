@@ -14,7 +14,8 @@
     // APP_VERSION: '1.6',
     // APP_VERSION: '1.7',
     // APP_VERSION: '1.8',
-    APP_VERSION: '1.9',
+    // APP_VERSION: '1.9',
+    APP_VERSION: '2.0',
     SCHEMA_VERSION: 1,
     STORAGE_KEY: 'dr.data.v1',        // synced data: settings, routine, logs
     LOCAL_KEY: 'dr.local.v1',          // device-only: sync config, token, PIN hash
@@ -40,7 +41,23 @@
     NOTES_MAX: 200,                   // v1.7: most notes listed in Stats → Notes
     CELEBRATE_MS: 2600,               // v1.8: how long the 100% confetti stays
     CONFETTI_COUNT: 40,               // v1.8: pieces of confetti
+    // v2.0: falling celebrations — one is picked at random each time (or the one chosen in Settings)
+    CELEBRATIONS: {
+      petals: { label: 'Flower petals 🌸', items: ['🌸', '🌺', '🌼', '🌷', '🏵️', 'petal', 'petal', 'petal'] },
+      hearts: { label: 'Hearts ❤️', items: ['❤️', '💖', '💕', '💗', '💛', '💚', '💙', '💜'] },
+      smileys: { label: 'Smileys 😄', items: ['😀', '😄', '😁', '🥳', '😍', '🤩', '😎', '🙌'] },
+      clap: { label: 'Clapping 👏', items: ['👏', '👏🏻', '👏🏽', '🙌', '💪', '⭐', '🌟'] },
+      party: { label: 'Party 🎉', items: ['🎉', '🎊', '🥳', '✨', '🎈', 'confetti', 'confetti', 'confetti'] },
+      confetti: { label: 'Confetti', items: ['confetti'] },
+    },
+    CELEBRATE_PIECES: [28, 46],       // v2.0: random number of falling pieces between these
+    CELEBRATE_TEXT: {                 // v2.0: banner text, picked at random
+      step: ['Nice going!', 'Keep it up!', 'On track!', 'Great progress!', 'Well done!', 'Shabash!'],
+      full: ['Congratulations! 🎉', '100% — every task done!', 'Perfect day! 🌟', 'You did it! 🏆', 'Champion! 💪'],
+      extra: ['Extra mile! 🔥', 'Going beyond! 🚀', 'Unstoppable! ⚡', 'Bonus round! ⭐'],
+    },
     SHARE_IMG_SIZE: 1080,             // v1.8: progress image is SIZE × SIZE pixels
+    SHARE_IMG_W: 1080, SHARE_IMG_H: 1350, // v2.0: picture size (4:5, fits Instagram and WhatsApp)
     SHARE_COLORS: { bg: '#ffffff', head: '#ffffff', tile: '#eef3fb', label: '#475569', value: '#0f172a', bar: '#b8c7dd', foot: '#64748b' }, // v1.8: picture colours (accent comes from Settings)
     // v1.9: ready-made accent colours (all keep white button text readable, contrast ≥ 4.5:1)
     ACCENT_PRESETS: [
@@ -97,6 +114,8 @@
       { id: 'm_arms', name: 'Arms', unit: 'cm' },
     ],
     celebrate: true,        // v1.8: confetti when a day reaches 100%
+    celebrateStep: 25,      // v2.0: also celebrate every N% (25 → 25, 50, 75, 100%); 0 = only at 100%
+    celebrateStyle: 'random', // v2.0: 'random' or one of CONFIG.CELEBRATIONS keys
     tickerSeconds: 3,       // v1.5: Now strip/card shows the next pending task every N seconds (0 = off)
     updatedAt: 0,
   };

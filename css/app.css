@@ -487,6 +487,21 @@ h3.sub { font-size: .9rem; margin-top: 4px; }
 .confetti i { position: absolute; top: -12px; inline-size: 9px; block-size: 14px; border-radius: 2px; background: hsl(var(--h) 85% 55%);
   animation: confetti-fall 2.4s ease-in var(--d) both; }
 @keyframes confetti-fall { to { transform: translate(var(--x), 105vh) rotate(540deg); opacity: .3; } }
+/* v2.0: random sizes/speeds, emoji pieces, real petal shapes, banner (plays regardless of reduce motion — user's choice) */
+.confetti i { animation: fall var(--t, 2.4s) cubic-bezier(.3, .1, .6, 1) var(--d) both; }
+@keyframes fall {
+  0% { transform: translate(0, 0) rotate(0) scale(var(--s, 1)); opacity: 1; }
+  50% { transform: translate(calc(var(--x) * -0.6), 50vh) rotate(calc(var(--r) / 2)) scale(var(--s, 1)); }
+  100% { transform: translate(var(--x), 108vh) rotate(var(--r)) scale(var(--s, 1)); opacity: .5; }
+}
+.confetti i.emoji { background: none; inline-size: auto; block-size: auto; font-style: normal; font-size: 30px; line-height: 1; }
+.confetti i.petal { inline-size: 16px; block-size: 22px; border-radius: 80% 0 80% 0; background: linear-gradient(135deg, hsl(340 90% 85%), hsl(335 80% 68%)); }
+.cheer {
+  position: fixed; z-index: 71; pointer-events: none; left: 50%; top: 38%; translate: -50% -50%; max-inline-size: 88vw; text-align: center;
+  background: var(--surface); color: var(--text); border: 3px solid var(--accent); border-radius: 18px; padding: 14px 22px;
+  font-size: 1.35rem; font-weight: 800; box-shadow: var(--shadow); animation: cheer 2.8s ease both;
+}
+@keyframes cheer { 0% { opacity: 0; transform: scale(.6); } 12% { opacity: 1; transform: scale(1.08); } 20% { transform: scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translateY(-20px); } }
 
 /* ================= v1.9: colour swatches ================= */
 .swatches { border: 0; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 8px; }

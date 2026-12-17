@@ -126,7 +126,9 @@
     const st = DR.store, S = st.S(), prev = st.val(k, it.id);
     const before = st.dayScore(k).pct; // v1.8
     st.setVal(k, it.id, v);
-    if (S.celebrate && before < 100 && st.dayScore(k).pct === 100) celebrate(); // v1.8
+    // if (S.celebrate && before < 100 && st.dayScore(k).pct === 100) celebrate(); // v1.8
+    const up = it.type === 'count' ? Number(v || 0) > Number(prev || 0) : v === true && prev !== true;
+    checkCelebrate(k, before, up); // v2.0: every step %, 100%, and every extra tick after 100%
     if (S.haptics && navigator.vibrate) { try { navigator.vibrate(DR.CONFIG.HAPTIC_MS); } catch (e) { /* not allowed: ignore */ } }
     if (!S.undoToast) return;
     const msg = it.type === 'count' ? `${it.text}: ${v || 0} ${it.unit || ''}` : (v ? '✓ ' : 'Unticked: ') + it.text;
@@ -170,26 +172,61 @@
   }
 
   // ---------- v1.8: 100% celebration ----------
-  function celebrate() {
-    DR.toast('🎉 100% day — every task done!', 'ok');
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // function celebrate() {  (v1.8: confetti only, skipped with reduce motion)
+  //   DR.toast('🎉 100% day — every task done!', 'ok');
+  //   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  //   const box = DR.h('div.confetti', { 'aria-hidden': 'true' });
+  //   for (let i = 0; i < DR.CONFIG.CONFETTI_COUNT; i++) {
+  //     box.append(DR.h('i', { style: { left: Math.random() * 100 + '%', '--d': (Math.random() * 0.6).toFixed(2) + 's', '--x': (Math.random() * 120 - 60).toFixed(0) + 'px', '--h': Math.floor(Math.random() * 360) } }));
+  //   }
+  //   document.body.append(box);
+  //   setTimeout(() => box.remove(), DR.CONFIG.CELEBRATE_MS);
+  // }
+
+  // v2.0: random falling celebration (petals, hearts, smileys, clapping, party, confetti) + banner.
+  // Plays even when the phone has "reduce motion" on (the user asked for it); turn off in Settings → General.
+  const pick = (a) => a[Math.floor(Math.random() * a.length)];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function celebrate(kind, pct) {
+    const C = DR.CONFIG, S = DR.store.S();
+    kind = kind || 'full';
+    const text = kind === 'step' ? `${pct}% done — ${pick(C.CELEBRATE_TEXT.step)}` : pick(C.CELEBRATE_TEXT[kind]);
+    const keys = Object.keys(C.CELEBRATIONS);
+    const style = C.CELEBRATIONS[S.celebrateStyle] ? S.celebrateStyle : pick(keys);
+    const items = C.CELEBRATIONS[style].items;
+    document.querySelectorAll('.confetti, .cheer').forEach((x) => x.remove());
     const box = DR.h('div.confetti', { 'aria-hidden': 'true' });
-    for (let i = 0; i < DR.CONFIG.CONFETTI_COUNT; i++) {
-      box.append(DR.h('i', { style: { left: Math.random() * 100 + '%', '--d': (Math.random() * 0.6).toFixed(2) + 's', '--x': (Math.random() * 120 - 60).toFixed(0) + 'px', '--h': Math.floor(Math.random() * 360) } }));
+    const n = Math.round(rnd(C.CELEBRATE_PIECES[0], C.CELEBRATE_PIECES[1]));
+    for (let i = 0; i < n; i++) {
+      const it = pick(items);
+      const st = { left: rnd(0, 100) + '%', '--d': rnd(0, 0.9).toFixed(2) + 's', '--t': rnd(2, 3.2).toFixed(2) + 's',
+        '--x': rnd(-80, 80).toFixed(0) + 'px', '--r': rnd(-540, 540).toFixed(0) + 'deg', '--s': rnd(0.7, 1.4).toFixed(2), '--h': Math.floor(rnd(0, 360)) };
+      box.append(it === 'confetti' ? DR.h('i', { style: st }) : it === 'petal' ? DR.h('i.petal', { style: st }) : DR.h('i.emoji', { style: st }, it));
     }
-    document.body.append(box);
-    setTimeout(() => box.remove(), DR.CONFIG.CELEBRATE_MS);
+    // box.append(DR.h('div.cheer', null, text)); document.body.append(box); DR.toast(text, 'ok');  (first draft: toasts piled up)
+    const cheer = DR.h('div.cheer', { role: 'status' }, text); // one banner, read out by screen readers
+    document.body.append(box, cheer);
+    setTimeout(() => { box.remove(); cheer.remove(); }, C.CELEBRATE_MS + 900);
+  }
+  // Called after any change that made progress on day k (before = % before the change).
+  function checkCelebrate(k, before, up) {
+    const st = DR.store, S = st.S(); if (!S.celebrate || !up || st.isRest(k)) return;
+    const after = st.dayScore(k).pct, step = Number(S.celebrateStep) || 0;
+    if (before === 100 && after === 100) return celebrate('extra');
+    if (after === 100 && before < 100) return celebrate('full');
+    if (step > 0 && Math.floor(after / step) > Math.floor(before / step)) return celebrate('step', Math.floor(after / step) * step);
   }
 
   // ---------- v1.8: "Mark done" from a notification ----------
   function markDone(k, ids) {
     const st = DR.store; if (!k || !ids || !ids.length) return;
-    const done = [];
+    const done = [], before = st.dayScore(k).pct;
     for (const id of ids) {
       const it = st.findItem(id); if (!it) continue;
       if (!st.isDone(k, it)) { st.setVal(k, id, it.type === 'count' ? Number(it.target) || 1 : true); done.push(it.text); }
     }
     if (done.length) DR.toast('✓ Marked done: ' + done.join(', '), 'ok');
+    checkCelebrate(k, before, done.length > 0); // v2.0
   }
   function doneFromUrl() { // ./?done=id1,id2&day=YYYY-MM-DD#today (opened by the notification button)
     const q = new URLSearchParams(location.search);
@@ -199,29 +236,91 @@
   }
 
   // ---------- v1.8: share a progress picture ----------
+  // (v1.8 version: 4 tiles + plain bars, kept for reference)
+  // async function shareProgress() {
+  //   const st = DR.store, S = st.S(), N = DR.CONFIG.SHARE_IMG_SIZE, t = st.today();
+  //   const cs = getComputedStyle(document.documentElement), accent = cs.getPropertyValue('--accent').trim() || S.accent;
+  //   const c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d');
+  //   const font = (w, px) => `${w} ${px}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+  //   const P = DR.CONFIG.SHARE_COLORS;
+  //   g.fillStyle = P.bg; g.fillRect(0, 0, N, N);
+  //   g.fillStyle = accent; g.fillRect(0, 0, N, 200);
+  //   g.fillStyle = P.head; g.font = font(800, 64); g.fillText(S.title, 60, 110);
+  //   g.font = font(500, 34); g.fillText(DR.fmtDate(t), 60, 165);
+  //   const s = st.streaks(), wk = st.weekCompare(), today = st.dayScore(t);
+  //   const tiles = [['Today', today.rest ? 'Rest' : today.pct + '%'], ['Streak', s.cur + (s.cur === 1 ? ' day' : ' days')], ['This week', (wk.cur ?? '—') + '%'], ['Last 30 days', st.avgPct(30) + '%']];
+  //   tiles.forEach(([label, val], i) => {
+  //     const x = 60 + (i % 2) * 490, y = 250 + Math.floor(i / 2) * 210;
+  //     g.fillStyle = P.tile; g.beginPath(); g.roundRect(x, y, 470, 180, 24); g.fill();
+  //     g.fillStyle = P.label; g.font = font(600, 32); g.fillText(label, x + 32, y + 58);
+  //     g.fillStyle = P.value; g.font = font(800, 76); g.fillText(val, x + 32, y + 145);
+  //   });
+  //   const keys = st.rangeKeys(30), top = 720, hgt = 240, w = (N - 120) / 30;
+  //   g.fillStyle = P.label; g.font = font(600, 30); g.fillText('Daily % — last 30 days', 60, top - 20);
+  //   keys.forEach((k, i) => { const p = st.dayScore(k).pct; g.fillStyle = p >= S.goalPercent ? accent : P.bar;
+  //     g.fillRect(60 + (30 - keys.length + i) * w + 4, top + hgt - (hgt * Math.max(p, 2)) / 100, w - 8, (hgt * Math.max(p, 2)) / 100); });
+  //   g.fillStyle = P.foot; g.font = font('italic 500', 30); g.fillText(S.motto || '', 60, N - 60);
+  //   const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
+  //   const f = new File([blob], `progress-${t}.png`, { type: 'image/png' });
+  //   if (navigator.canShare && navigator.canShare({ files: [f] })) {
+  //     try { await navigator.share({ files: [f], title: S.title }); return; } catch (e) { if (e.name === 'AbortError') return; }
+  //   }
+  //   const url = URL.createObjectURL(blob); const a = DR.h('a', { href: url, download: f.name }); document.body.append(a); a.click(); a.remove();
+  //   setTimeout(() => URL.revokeObjectURL(url), 2000); DR.toast('Picture saved (Downloads)', 'ok');
+  // }
+
+  // v2.0: fuller picture — today ring, 6 stat tiles (same numbers as Stats), chart with goal line, scale and dates.
   async function shareProgress() {
-    const st = DR.store, S = st.S(), N = DR.CONFIG.SHARE_IMG_SIZE, t = st.today();
-    const cs = getComputedStyle(document.documentElement), accent = cs.getPropertyValue('--accent').trim() || S.accent;
-    const c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d');
+    const st = DR.store, S = st.S(), C = DR.CONFIG, P = C.SHARE_COLORS, W = C.SHARE_IMG_W, H = C.SHARE_IMG_H, t = st.today();
+    const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || S.accent;
+    const c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
     const font = (w, px) => `${w} ${px}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
-    const P = DR.CONFIG.SHARE_COLORS;
-    g.fillStyle = P.bg; g.fillRect(0, 0, N, N);
-    g.fillStyle = accent; g.fillRect(0, 0, N, 200);
-    g.fillStyle = P.head; g.font = font(800, 64); g.fillText(S.title, 60, 110);
-    g.font = font(500, 34); g.fillText(DR.fmtDate(t), 60, 165);
-    const s = st.streaks(), wk = st.weekCompare(), today = st.dayScore(t);
-    const tiles = [['Today', today.rest ? 'Rest' : today.pct + '%'], ['Streak', s.cur + (s.cur === 1 ? ' day' : ' days')], ['This week', (wk.cur ?? '—') + '%'], ['Last 30 days', st.avgPct(30) + '%']];
-    tiles.forEach(([label, val], i) => {
-      const x = 60 + (i % 2) * 490, y = 250 + Math.floor(i / 2) * 210;
-      g.fillStyle = P.tile; g.beginPath(); g.roundRect(x, y, 470, 180, 24); g.fill();
-      g.fillStyle = P.label; g.font = font(600, 32); g.fillText(label, x + 32, y + 58);
-      g.fillStyle = P.value; g.font = font(800, 76); g.fillText(val, x + 32, y + 145);
+    const rr = (x, y, w, h, r) => { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); }; // older Safari has no roundRect
+    const fit = (txt, w, max, weight) => { let px = max; g.font = font(weight, px); while (px > 20 && g.measureText(txt).width > w) g.font = font(weight, --px); return txt; };
+    const pct = (v) => (v == null ? '—' : v + '%');
+    const sc = st.dayScore(t), s = st.streaks(), wk = st.weekCompare(), tot = st.totals(), m = st.monthAvg(), d30 = st.avgPct(30);
+    // background + header
+    g.fillStyle = P.bg; g.fillRect(0, 0, W, H);
+    g.fillStyle = accent; g.fillRect(0, 0, W, 190);
+    g.fillStyle = P.head; g.fillText(fit(S.title, W - 120, 64, 800), 60, 100);
+    g.font = font(500, 34); g.fillText(DR.fmtDate(t), 60, 155);
+    // today ring
+    const cx = 170, cy = 345, R = 105;
+    g.lineWidth = 26; g.strokeStyle = P.tile; g.beginPath(); g.arc(cx, cy, R, 0, Math.PI * 2); g.stroke();
+    if (!sc.rest && sc.pct > 0) { g.strokeStyle = accent; g.lineCap = 'round'; g.beginPath(); g.arc(cx, cy, R, -Math.PI / 2, -Math.PI / 2 + (Math.PI * 2 * sc.pct) / 100); g.stroke(); }
+    g.fillStyle = P.value; g.textAlign = 'center'; g.font = font(800, sc.rest ? 56 : 60); g.fillText(sc.rest ? '😴' : sc.pct + '%', cx, cy + 20); g.textAlign = 'left';
+    g.fillStyle = P.label; g.font = font(600, 34); g.fillText('Today', 330, 300);
+    g.fillStyle = P.value; g.font = font(800, 52); g.fillText(sc.rest ? 'Rest day' : `${sc.done} of ${sc.total} done`, 330, 365);
+    g.fillStyle = P.foot; g.font = font(500, 30); g.fillText(sc.rest ? 'Not scored · streak kept' : (sc.pct >= S.goalPercent ? '✓ Daily goal met' : `Daily goal ${S.goalPercent}%`), 330, 412);
+    // 6 tiles (3 × 2)
+    const wkD = wk.cur != null && wk.prev != null ? `${wk.cur - wk.prev >= 0 ? '▲' : '▼'} ${Math.abs(wk.cur - wk.prev)} vs last week` : 'so far';
+    const tiles = [
+      ['Streak', `${s.cur} day${s.cur === 1 ? '' : 's'}`, `best ${s.best}`], ['This week', pct(wk.cur), wkD], ['This month', pct(m), 'average'],
+      ['Last 30 days', pct(d30), 'average'], ['100% days', String(s.perfect), `of ${tot.tracked} tracked`], ['Total ticks', String(tot.ticks), `${tot.active} active days`]];
+    const tw = (W - 120 - 40) / 3, th = 170;
+    tiles.forEach(([label, val, sub], i) => {
+      const x = 60 + (i % 3) * (tw + 20), y = 490 + Math.floor(i / 3) * (th + 20);
+      g.fillStyle = P.tile; rr(x, y, tw, th, 22); g.fill();
+      g.fillStyle = P.label; g.font = font(600, 28); g.fillText(label, x + 24, y + 46);
+      g.fillStyle = P.value; g.fillText(fit(val, tw - 48, 60, 800), x + 24, y + 112);
+      g.fillStyle = P.foot; g.fillText(fit(sub, tw - 48, 24, 500), x + 24, y + 148);
     });
-    const keys = st.rangeKeys(30), top = 720, hgt = 240, w = (N - 120) / 30;
-    g.fillStyle = P.label; g.font = font(600, 30); g.fillText('Daily % — last 30 days', 60, top - 20);
-    keys.forEach((k, i) => { const p = st.dayScore(k).pct; g.fillStyle = p >= S.goalPercent ? accent : P.bar;
-      g.fillRect(60 + (30 - keys.length + i) * w + 4, top + hgt - (hgt * Math.max(p, 2)) / 100, w - 8, (hgt * Math.max(p, 2)) / 100); });
-    g.fillStyle = P.foot; g.font = font('italic 500', 30); g.fillText(S.motto || '', 60, N - 60);
+    // chart: last 30 days with 0/50/100 scale, goal line, first/last date
+    const keys = st.rangeKeys(30), top = 930, hgt = 250, left = 120, right = W - 60, bw = (right - left) / 30;
+    g.fillStyle = P.label; g.font = font(600, 30); g.fillText(`Daily % — last 30 days  ·  - - - goal ${S.goalPercent}%`, 60, top - 30);
+    g.font = font(500, 22); g.fillStyle = P.foot; g.strokeStyle = P.tile; g.lineWidth = 2;
+    [0, 50, 100].forEach((v) => { const y = top + hgt - (hgt * v) / 100; g.fillText(v + '%', 60, y + 8); g.beginPath(); g.moveTo(left, y); g.lineTo(right, y); g.stroke(); });
+    keys.forEach((k, i) => { const d = st.dayScore(k), p = d.rest ? 0 : d.pct, x = left + (30 - keys.length + i) * bw;
+      g.fillStyle = d.rest ? P.tile : p >= S.goalPercent ? accent : P.bar;
+      const bh = d.rest ? hgt : (hgt * Math.max(p, 2)) / 100; g.fillRect(x + 3, top + hgt - bh, bw - 6, bh); });
+    const gy = top + hgt - (hgt * S.goalPercent) / 100;
+    g.setLineDash([10, 8]); g.strokeStyle = P.value; g.lineWidth = 3; g.beginPath(); g.moveTo(left, gy); g.lineTo(right, gy); g.stroke(); g.setLineDash([]);
+    g.textAlign = 'right'; // goal label is in the heading (v2.0: drawn on the bars it overlapped)
+    if (keys.length) { g.fillStyle = P.foot; g.font = font(500, 22); g.fillText(DR.fmtDate(keys[keys.length - 1], { day: 'numeric', month: 'short' }), right, top + hgt + 34);
+      g.textAlign = 'left'; g.fillText(DR.fmtDate(keys[0], { day: 'numeric', month: 'short' }), left + (30 - keys.length) * bw, top + hgt + 34); }
+    g.textAlign = 'left';
+    // footer
+    g.fillStyle = P.foot; g.fillText(fit(S.motto || '', W - 120, 30, 'italic 500'), 60, H - 50);
     const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
     const f = new File([blob], `progress-${t}.png`, { type: 'image/png' });
     if (navigator.canShare && navigator.canShare({ files: [f] })) {

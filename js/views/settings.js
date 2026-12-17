@@ -52,7 +52,16 @@
       // v1.6
       h('label.check', null, settingInput('undoToast', { type: 'checkbox' }), ' Show "Undo" after each tick'),
       h('label.check', null, settingInput('haptics', { type: 'checkbox' }), ' Short vibration on tick (Android)'),
-      h('label.check', null, settingInput('celebrate', { type: 'checkbox' }), ' Celebrate a 100% day (confetti)')); // v1.8
+      // h('label.check', null, settingInput('celebrate', { type: 'checkbox' }), ' Celebrate a 100% day (confetti)')); // v1.8
+      // v2.0: celebrations at every step, at 100% and for each extra tick after 100%
+      h('label.check', null, settingInput('celebrate', { type: 'checkbox' }), ' Celebrations (falling petals, hearts, smileys…)'),
+      field('Celebrate every (%)', h('select', { onchange: (e) => DR.store.setSetting('celebrateStep', Number(e.target.value)) },
+        [[10, 'Every 10%'], [20, 'Every 20%'], [25, 'Every 25%'], [50, 'Every 50%'], [0, 'Only at 100%']].map(([v, t]) => h('option', { value: v, selected: Number(S.celebrateStep) === v }, t))),
+        'After 100%, every extra tick (more water, a weekly task) also celebrates.'),
+      field('Celebration style', h('select', { onchange: (e) => DR.store.setSetting('celebrateStyle', e.target.value) },
+        [['random', 'Random — different every time'], ...Object.entries(DR.CONFIG.CELEBRATIONS).map(([k, c]) => [k, c.label])]
+          .map(([v, t]) => h('option', { value: v, selected: (S.celebrateStyle || 'random') === v }, t)))),
+      h('button.btn.small.ghost', { type: 'button', onclick: () => DR.app.celebrate('full') }, 'Preview celebration'));
   }
 
   // ---------- Appearance ----------
