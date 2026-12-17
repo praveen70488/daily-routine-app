@@ -49,7 +49,7 @@ The user approved all 9 suggestions plus putting back "Go to list". They are spl
 `js/config.js`, `js/notify.js`, `sw.js`, `js/app.js`, `js/views/stats.js`, `js/views/settings.js`, `css/app.css`, `docs/Guide-v1.8.html`, `README.md`, `CODEMAP.md`
 
 ## All 3 parts done. Open items
-- Uploaded Excel + screenshots: they sit in read-only system folders (/root/.claude/uploads, /var/lib/claude-uploads) that cannot be deleted from the session. No copy is in the repo or its history. They go away when the user deletes this session.
+- Uploaded Excel + screenshots: they sit in read-only system upload folders of the build session and cannot be deleted from there. No copy is in the repo or its history. They go away when the user deletes this session.
 - Real phone test: the notification button (Android), Web Share, vibration, Safari.
 - Android/Supabase plan: the user chose to keep the app personal (no Supabase or Play Store for now).
 
@@ -78,3 +78,19 @@ The user approved all 9 suggestions plus putting back "Go to list". They are spl
    - Stats: runs list and total km
 - Built as `js/run.js` (`DR.run`): `local.runLive` keeps a run going across reloads, `settings.runItemId`, `settings.runTracker`, `CONFIG.RUN_*`, coach `run.*` messages. The Today `todayCard`, Stats `statsCard` (#runs) and run screen are `dialog.run` (Esc cannot close it).
 - Tested with simulated GPS: 12 × 10 m = 0.12 km, a 1 km jump ignored, pace shown, resume after a reload, pause, save into the item and `logs[k].runs`, manual +1.5 km, Stats card. axe 0 on the run screen.
+
+## New requests (after v2.2) — plan
+1. v2.3 **Bot buddy** instead of the big greeting card — **DONE** (`js/bot.js`, Settings → General: Show Buddy, Buddy sound, Greeting on Today):
+   - a full-body cartoon bot (SVG) floating at the top right, below the header, that can be dragged anywhere (position saved)
+   - on open, and when the time of day changes, it "speaks": a speech bubble with the greeting, coach line or thought, then hides
+   - tap → it speaks again (new line) with a sound: beep, or a spoken voice via speechSynthesis (setting)
+   - idle animations (blink, wave), and it jumps during celebrations
+   - the greeting card becomes optional (off by default) or a slim one-line version
+2. v2.4 **Branding and metadata**:
+   - "Praveen Sharma" as author and copyright: meta author, manifest, README, guide footer, About, LICENSE
+   - no AI mentions anywhere
+   - commit history still shows the earlier "Claude" author: rewriting it needs a force-push, so ask the user first
+3. v2.5 **Animated splash** on open: the app icon bounces in, the logo pulses, the bot waves, then fades. Plus a nicer SVG app icon.
+4. v2.6 **Endless variety**:
+   - online content when online (cached for offline; no-repeat "shuffle bag"): quotes from a free no-key API (dummyjson.com/quotes, ~1,400, shown with author); optional GIFs via a Tenor/Giphy key the user enters in Settings
+   - offline: much bigger Hinglish/English lists plus template-generated lines; thousands of emojis from Unicode ranges; procedurally generated petals and flowers (random shape, colour, size), so nothing repeats exactly

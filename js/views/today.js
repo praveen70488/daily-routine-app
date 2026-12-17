@@ -115,7 +115,9 @@
 
   // v2.1: human greeting — "Good morning, {name}", a progress-aware coach line and the thought of the day.
   function greetCard(k) {
-    const C = DR.coach, isToday = k === DR.store.today(), g = C.greeting();
+    const C = DR.coach, isToday = k === DR.store.today(), g = C.greeting(), style = DR.store.S().greetStyle || 'compact';
+    if (style === 'off') return null; // v2.3: Buddy bot says the greeting instead
+    if (style === 'compact') return h('p.greet-line', null, h('span', { 'aria-hidden': 'true' }, isToday ? g.emoji + ' ' : '📅 '), C.coachLine(k)); // v2.3: one line
     return h('section.card.greet-card', { 'aria-label': 'Greeting' },
       h('span.greet-emoji', { 'aria-hidden': 'true' }, isToday ? g.emoji : '📅'),
       h('div.greet-body', null,
@@ -215,7 +217,7 @@
     // root.replaceChildren(nav, (k === t && DR.app.backupCard()) || '', score.rest ? '' : nowCard(k) || '', head, ...list.filter(Boolean), note);  (v1.6)
     // (v2.0 order had no greeting)
     // root.replaceChildren(greetCard(k), nav, (k === t && DR.app.backupCard()) || '', reportCard(k) || '', score.rest ? '' : nowCard(k) || '', head, ...list.filter(Boolean), note);  (v2.1)
-    root.replaceChildren(greetCard(k), nav, (k === t && DR.app.backupCard()) || '', reportCard(k) || '', score.rest ? '' : nowCard(k) || '', (k === t && DR.run && DR.run.todayCard()) || '', head, ...list.filter(Boolean), note); // v2.2: Running card
+    root.replaceChildren(greetCard(k) || '', nav, (k === t && DR.app.backupCard()) || '', reportCard(k) || '', score.rest ? '' : nowCard(k) || '', (k === t && DR.run && DR.run.todayCard()) || '', head, ...list.filter(Boolean), note); // v2.2: Running card
     if (!list.some(Boolean)) root.append(h('p.empty', null, 'No routine items for this day. Add them in Settings → Routine.'));
   }
 

@@ -55,6 +55,13 @@
       // h('label.check', null, settingInput('celebrate', { type: 'checkbox' }), ' Celebrate a 100% day (confetti)')); // v1.8
       // v2.0: celebrations at every step, at 100% and for each extra tick after 100%
       h('label.check', null, settingInput('celebrate', { type: 'checkbox' }), ' Celebrations (falling petals, hearts, smileys…)'),
+      // v2.3: Buddy bot + greeting size
+      h('label.check', null, settingInput('bot', { type: 'checkbox' }), ' Show Buddy 🤖 (tap to talk, drag to move, double-tap to send it home)'),
+      field('Buddy sound', h('select', { onchange: (e) => DR.store.setSetting('botVoice', e.target.value) },
+        // [['beep', 'Beep-boop 🔊'], ['speak', 'Speak the message (phone voice) 🗣️'], ['off', 'Silent 🔇']]
+        [['beep', 'Beep-boop 🔊'], ['speak', 'Speaks aloud 🗣️'], ['off', 'Silent 🔇']].map(([v, t]) => h('option', { value: v, selected: (S.botVoice || 'beep') === v }, t)))),
+      field('Greeting on Today', h('select', { onchange: (e) => DR.store.setSetting('greetStyle', e.target.value) },
+        [['compact', 'One line (small)'], ['full', 'Full card'], ['off', 'Off — Buddy says it']].map(([v, t]) => h('option', { value: v, selected: (S.greetStyle || 'compact') === v }, t)))),
       h('label.check', null, settingInput('runTracker', { type: 'checkbox' }), ' Show the Running card on Today (GPS run + add km)'), // v2.2
       field('Celebrate every (%)', h('select', { onchange: (e) => DR.store.setSetting('celebrateStep', Number(e.target.value)) },
         [[10, 'Every 10%'], [20, 'Every 20%'], [25, 'Every 25%'], [50, 'Every 50%'], [0, 'Only at 100%']].map(([v, t]) => h('option', { value: v, selected: Number(S.celebrateStep) === v }, t))),

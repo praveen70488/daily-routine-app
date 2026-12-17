@@ -207,6 +207,7 @@
     }
     // box.append(DR.h('div.cheer', null, text)); document.body.append(box); DR.toast(text, 'ok');  (first draft: toasts piled up)
     const cheer = DR.h('div.cheer', { role: 'status' }, text); // one banner, read out by screen readers
+    if (DR.bot) DR.bot.cheer(); // v2.3: Buddy jumps with you
     document.body.append(box, cheer);
     setTimeout(() => { box.remove(); cheer.remove(); }, C.CELEBRATE_MS + 900);
   }
@@ -238,7 +239,7 @@
         if (!n) { e.preventDefault(); nameIn.focus(); return; }
         st.setSetting('profile', { name: n, goal: goalIn.value.trim(), birthday: bdayIn.value || '' });
         st.setSetting('msgLang', langIn.value);
-        setTimeout(() => { dlg.remove(); DR.toast(DR.coach.t('welcome'), 'ok'); celebrate('full'); }, 0);
+        setTimeout(() => { dlg.remove(); DR.toast(DR.coach.t('welcome'), 'ok'); celebrate('full'); if (DR.bot) DR.bot.tick(true); }, 0);
       } },
         h('div.ob-wave', { 'aria-hidden': 'true' }, '👋'),
         h('h2#ob-title', null, 'Namaste! Welcome 🙏'),
@@ -410,6 +411,7 @@
     stopTick();
     tick = setInterval(() => {
       updateNowStrip();
+      if (DR.bot) DR.bot.tick(); // v2.3: greets when the time of day changes
       if (route() === 'today' && !document.querySelector('dialog[open]') && !document.activeElement.matches('textarea,input')) render();
       if (DR.notify) DR.notify.schedule();
     }, DR.CONFIG.TICK_MS);
@@ -426,6 +428,7 @@
       // if (DR.app.skipRender) { DR.app.skipRender = false; if (route() !== 'settings') render(); return; }  (v1.3)
       updateNowStrip(); if (DR.notify) DR.notify.schedule();
       if (DR.coach.needsProfile()) onboard(); // v2.1: e.g. after "Delete all data" or leaving the demo
+      if (DR.bot) { if (DR.store.S().bot) DR.bot.mount(); else DR.bot.unmount(); } // v2.3: setting switched
       if (DR.app.skipRender) { DR.app.skipRender = false; return; } // quiet save: keep focus and cursor
       if (document.body.classList.contains('locked')) return;
       render(); applyTitle(); applyLook();
@@ -458,6 +461,7 @@
     DR.lock.init();
     onboard(); birthdayCheck(); // v2.1
     if (DR.run) DR.run.init(); // v2.2: resumes a run that was in progress
+    if (DR.bot) DR.bot.tick(true); // v2.3: Buddy says hello
     render();
     DR.sync.init();
     if (DR.notify) DR.notify.init();

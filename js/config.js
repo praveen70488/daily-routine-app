@@ -17,7 +17,8 @@
     // APP_VERSION: '1.9',
     // APP_VERSION: '2.0',
     // APP_VERSION: '2.1',
-    APP_VERSION: '2.2',
+    // APP_VERSION: '2.2',
+    APP_VERSION: '2.3',
     SCHEMA_VERSION: 1,
     STORAGE_KEY: 'dr.data.v1',        // synced data: settings, routine, logs
     LOCAL_KEY: 'dr.local.v1',          // device-only: sync config, token, PIN hash
@@ -78,6 +79,12 @@
     RUN_GPS_TIMEOUT_MS: 20000,
     RUN_LIST_MAX: 10,                 // runs listed in Stats
     RUN_ITEM: { section: 'exercise', text: 'Running', target: 2, step: 0.5 }, // item created if missing (target in km)
+    // v2.3: Buddy bot (js/bot.js)
+    BOT_W: 64, BOT_H: 90,             // size on screen (px)
+    BOT_TYPE_MS: 22,                  // typing speed of the speech bubble
+    BOT_SAY_MS: 4500,                 // bubble stays this long (+ typing time)
+    BOT_DRAG_PX: 6,                   // finger movement that counts as a drag, not a tap
+    BOT_FIRST_MS: 900,                // first greeting after opening
     TICK_MS: 60000,                   // how often the "Now" strip refreshes (only while the app is visible)
   };
   DR.CONFIG.GUIDE_URL = 'docs/Guide-v' + DR.CONFIG.APP_VERSION + '.html';
@@ -98,7 +105,7 @@
     pinHash: '',
     pinSalt: '',
     // ui: { gridMode: 'month', rangeStart: '', rangeEnd: '' }, // Grid tab choices on this device  (v1.6)
-    ui: { gridMode: 'month', rangeStart: '', rangeEnd: '', reportSeen: '' }, // Grid tab choices; v1.7 reportSeen = week start whose report card was closed
+    ui: { gridMode: 'month', rangeStart: '', rangeEnd: '', reportSeen: '', botPos: null }, // Grid tab choices; v1.7 reportSeen = week start whose report card was closed
     notify: { enabled: false },       // app notifications on this device
     backup: { last: 0, snoozeUntil: 0 }, // v1.6: when a backup file was last made on this device
     runLive: null,                    // v2.2: a run in progress on this device
@@ -109,6 +116,9 @@
     title: 'Daily Routine',
     profile: { name: '', goal: '', birthday: '' }, // v2.1: asked on first open; only name is required
     msgLang: 'hinglish',
+    bot: true,              // v2.3: Buddy bot on screen
+    botVoice: 'beep',       // v2.3: 'beep' | 'speak' (phone voice) | 'off'
+    greetStyle: 'compact',  // v2.3: greeting on Today: 'off' | 'compact' (one line) | 'full' (card)
     runTracker: true,       // v2.2: Running card on Today
     runItemId: '',          // v2.2: id of the Running number item    // v2.1: 'hinglish' or 'english' — language of greetings and motivation (coach.js)
     motto: 'Discipline + Consistency = Transformation',
