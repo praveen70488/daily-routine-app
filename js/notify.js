@@ -25,9 +25,16 @@
     return out.filter((r) => r.at).sort((a, b) => a.at.localeCompare(b.at));
   }
 
-  async function show(title, body) {
+  async function show(title, body, extra) {
     const reg = await navigator.serviceWorker.ready; // Android needs the service worker to show notifications
-    return reg.showNotification(title, { body, tag: DR.CONFIG.NOTIFY_TAG, renotify: true, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: { url: './#today' } });
+    // return reg.showNotification(title, { body, tag: DR.CONFIG.NOTIFY_TAG, renotify: true, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: { url: './#today' } });  (v1.7)
+    // v1.8: a "Mark done" button (Android/desktop Chrome; iPhone shows no buttons) — handled in sw.js
+    const opt = { body, tag: DR.CONFIG.NOTIFY_TAG, renotify: true, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png', data: { url: './#today' } };
+    if (extra && extra.items && extra.items.length) {
+      opt.data.k = extra.k; opt.data.ids = extra.items.map((i) => i.id);
+      opt.actions = [{ action: 'done', title: extra.items.length > 1 ? `✓ Mark all ${extra.items.length} done` : '✓ Mark done' }];
+    }
+    return reg.showNotification(title, opt);
   }
 
   // Set one timer for the next reminder whose items are not done yet.
@@ -41,7 +48,9 @@
     const when = new Date(); when.setHours(H, M, 0, 0);
     timer = setTimeout(async () => {
       shown.add(k + '|' + next.at + '|' + next.title);
-      if (next.items.some((i) => !DR.store.isDone(k, i))) { try { await show(next.title, next.body); } catch (e) { console.warn(e); } }
+      // if (next.items.some((i) => !DR.store.isDone(k, i))) { try { await show(next.title, next.body); } catch (e) { console.warn(e); } }  (v1.7)
+      const open = next.items.filter((i) => !DR.store.isDone(k, i));
+      if (open.length) { try { await show(next.title, next.body, { k, items: open }); } catch (e) { console.warn(e); } }
       schedule();
     }, Math.max(0, when - Date.now()));
   }

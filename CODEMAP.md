@@ -1,4 +1,4 @@
-# CODEMAP — Daily Routine v1.7
+# CODEMAP — Daily Routine v1.8
 
 Upgrade plan and progress (v1.6–v1.8): `Upgrade-Status.md`.
 
@@ -7,7 +7,7 @@ No build step: plain HTML/CSS/JS, classic scripts sharing one global `DR`. Load 
 
 ## Entry points
 - `index.html` — layout shell: top bar (offline chip `#net-chip`, theme button `#theme-btn`, help `?` → `#help`, highlighted **Now strip** `#now-strip` on every screen except Today), demo bar `#demo-bar`, nav with 5 tabs Today/Grid/Stats/Routine/Settings (bottom on mobile, side on desktop ≥900px), `<main id="view">`, lock screen, shared `<dialog>`s (confirm, number). Inline script applies the saved theme before paint.
-- `sw.js` — service worker; also `notificationclick` → opens/focuses the app on Today. Network-first, cache fallback. Cache name = `CACHE_PREFIX + APP_VERSION` (imports `js/config.js`). Add new files to `SHELL`.
+- `sw.js` — service worker; also `notificationclick` → opens/focuses the app on Today (v1.8: "Mark done" action → `dr-done` message or `?done=` URL). Network-first, cache fallback. Cache name = `CACHE_PREFIX + APP_VERSION` (imports `js/config.js`). Add new files to `SHELL`.
 - `manifest.webmanifest`, `icons/` (svg + 192/512/apple-touch png) — PWA install.
 
 ## js/
@@ -17,7 +17,7 @@ No build step: plain HTML/CSS/JS, classic scripts sharing one global `DR`. Load 
 - `sync.js` — never runs in demo mode; `schedule/flush` (flush sends a waiting change at once, PUT uses keepalive when small and the app is hidden). GitHub Contents API: `getRemote`, `putRemote`, `syncNow` (pull → merge → push, 409 retry), debounced auto-sync, `test()` (checks repo private + write).
 - `notify.js` — optional app notifications: one timer for the next due reminder (items not ticked), shown via the service worker; `enable/disable/test/nextInfo`. Works only while the app is alive; calendar .ics is the reliable path.
 - `lock.js` (51) — PIN (salted SHA-256, device-only), lock screen, auto-lock on return from background.
-- `app.js` — init order, hash router (`#today #month #stats #routine #settings #help`), `setTheme`, top-bar `toggleTheme`/`updateThemeBtn` (two-state), `setDemo`/`applyDemo`, `updateNowStrip` (hidden on Today), v1.6 `setVal(k, it, v)` = tick + vibration + Undo toast (views use this), backup `shareBackup/downloadBackup/backupCard/lastBackupText` (reminder when sync is off), v1.5 ticker (`ticker(lines)` element + one page-wide timer `startTicker/stopTicker/stepTicker` every `tickerSeconds`, 0 = off, stopped while hidden; `nowLines(b)`), `updateNet`, `initBackGuard` (Back stays in app; Back on Today twice within BACK_EXIT_MS exits), `flushOnHide` (blur field + sync flush on hide/pagehide), `startTick/stopTick` (60 s timer only while visible), `applyLook` (accent, text size), `applyTitle`, SW registration. `DR.app.skipRender` lets Settings save fields without re-rendering.
+- `app.js` — init order, hash router (`#today #month #stats #routine #settings #help`), `setTheme`, top-bar `toggleTheme`/`updateThemeBtn` (two-state), `setDemo`/`applyDemo`, `updateNowStrip` (hidden on Today), v1.6 `setVal(k, it, v)` = tick + vibration + Undo toast (views use this), backup `shareBackup/downloadBackup/backupCard/lastBackupText` (reminder when sync is off), v1.8 `celebrate` (100% confetti), `markDone`/`doneFromUrl` (notification button), `shareProgress` (canvas picture), v1.5 ticker (`ticker(lines)` element + one page-wide timer `startTicker/stopTicker/stepTicker` every `tickerSeconds`, 0 = off, stopped while hidden; `nowLines(b)`), `updateNet`, `initBackGuard` (Back stays in app; Back on Today twice within BACK_EXIT_MS exits), `flushOnHide` (blur field + sync flush on hide/pagehide), `startTick/stopTick` (60 s timer only while visible), `applyLook` (accent, text size), `applyTitle`, SW registration. `DR.app.skipRender` lets Settings save fields without re-rendering.
 - `views/today.js` — backup reminder card, compact Now card (`nowCard`, Go to list button, pending tasks in a ticker), rest-day button in the head, v1.7 weekly `reportCard` (once per week), date nav, progress ring, sections with items (tick / number counter), "Now" highlight, daily note.
 - `views/month.js` — Grid tab (route `#month`): `period()` builds the days for Week / Month / Custom range, `controls()` = segmented switch + nav or From/To dates; sticky grid items × days grouped by section, tap to toggle, number dialog, Day % row, `exportCSV` for the shown days.
 - `views/stats.js` — 8 tiles (today, streak, this week vs last, month, 30 days, 100% days, active days, total ticks), 30-day column trend with goal line, 12-week heatmap, range select → by section, by weekday, strongest/needs attention, number goals, all items (collapsed). v1.7: `weekReportCard` (#week-report), `bodyCard` (#body, `svgLine` sparkline), `notesCard` (search). Old v1.2 `render` kept as a comment.
@@ -25,10 +25,10 @@ No build step: plain HTML/CSS/JS, classic scripts sharing one global `DR`. Load 
 - `views/settings.js` — text fields save while typing (debounced). Settings tab: **App status** (online/offline, saved, sync, battery), General (incl. time format), Appearance, Demo mode, PIN, GitHub sync, Backup & reset, About. Also defines the **Routine tab** (`DR.views.routine`): Routine editor (`itemEditor`, `routine`, v1.7 `dayChips`, Weekend time, Show-on days, Duplicate section; `bodyGroup` in Settings) + Reminders & notifications (`buildICS`, notification controls).
 
 ## css/app.css
-Tokens at top (`light-dark()`, `--accent` from Settings), then an `@supports not light-dark()` fallback with plain light/dark values — change colours in both places. Then: top bar & nav, building blocks, Today, Month grid, Stats, Settings, dialogs/toasts/lock. Then the **v1.3 block**, **v1.4 block** (Now strip/card, status) **v1.5 block** (`.ticker`/`.tick-line` slide-up, compact `.now-card`) **v1.6 block** (Undo toast, rest day, `.backup-card`) and **v1.7 block** (report, body, notes) (compact sizes, demo bar, `.seg`, grid `.wide` week sizes, stats `.cols`/`.two-col`, native help styles) — later rules override earlier ones. Print/forced-colors at the end.
+Tokens at top (`light-dark()`, `--accent` from Settings), then an `@supports not light-dark()` fallback with plain light/dark values — change colours in both places. Then: top bar & nav, building blocks, Today, Month grid, Stats, Settings, dialogs/toasts/lock. Then the **v1.3 block**, **v1.4 block** (Now strip/card, status) **v1.5 block** (`.ticker`/`.tick-line` slide-up, compact `.now-card`) **v1.6 block** (Undo toast, rest day, `.backup-card`) and **v1.7 block** (report, body, notes) and **v1.8 block** (`.confetti`) (compact sizes, demo bar, `.seg`, grid `.wide` week sizes, stats `.cols`/`.two-col`, native help styles) — later rules override earlier ones. Print/forced-colors at the end.
 
 ## docs/
-- `Guide-v1.7.html` — user guide, English/Hinglish toggle. Shown in the Help tab and cached for offline. Rename with each version (`GUIDE_URL` follows `APP_VERSION`).
+- `Guide-v1.8.html` — user guide, English/Hinglish toggle. Shown in the Help tab and cached for offline. Rename with each version (`GUIDE_URL` follows `APP_VERSION`).
 
 ## Data shapes
 - `dr.data.v1` (synced): `{schema, settings, routine:{sections:[{id,name,time,icon,items:[{id,text,time,type,target,unit,step,freq,days,active,since}]}],updatedAt}, logs:{'YYYY-MM-DD':{v:{itemId:true|number},note,u}}}`
@@ -42,6 +42,11 @@ Tokens at top (`light-dark()`, `--accent` from Settings), then an `@supports not
 - Scoring / streak rules → `store.js` `dayScore`, `meetsGoal`, `streaks`.
 - Sync behaviour → `sync.js`; merge rules → `store.js` `merge`.
 - Release → bump `APP_VERSION` in `config.js`, rename guide file, update this header.
+
+## Test status (v1.8)
+- html-validate clean; axe 0 violations (light + dark, 6 pages + guide); no page overflow on 9 sizes.
+- v1.8 flow test: `?done=` URL ticks the items and the URL is cleaned; the SW message ticks an item; reaching 100% shows 40 confetti pieces + a message; Share progress picture downloads a 1080px PNG (checked by eye); Celebrate setting present. v1.5–v1.7 tests re-run and passed. No console errors.
+- Not tested: real notification buttons (headless has no notifications), the Web Share sheet, real devices, Safari.
 
 ## Test status (v1.7)
 - html-validate clean; axe 0 violations (light + dark, 6 pages + guide); no page overflow on 9 sizes. The custom size check flags the weekday chip checkboxes, but the whole chip label is the tap target.

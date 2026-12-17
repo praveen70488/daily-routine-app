@@ -481,6 +481,12 @@ h3.sub { font-size: .9rem; margin-top: 4px; }
 .all-items input[type=search] { inline-size: 100%; margin-top: 10px; }
 @media (max-width: 400px) { .body-row { grid-template-columns: 1fr 96px; } .body-row > span:last-child { grid-column: 1 / -1; } .spark { inline-size: 96px; } }
 
+/* ================= v1.8: 100% confetti ================= */
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 70; overflow: hidden; }
+.confetti i { position: absolute; top: -12px; inline-size: 9px; block-size: 14px; border-radius: 2px; background: hsl(var(--h) 85% 55%);
+  animation: confetti-fall 2.4s ease-in var(--d) both; }
+@keyframes confetti-fall { to { transform: translate(var(--x), 105vh) rotate(540deg); opacity: .3; } }
+
 @media (forced-colors: active) {
   .cell.done, .b1, .b2, .b3, .b4, .bar-fill { forced-color-adjust: none; }
 }

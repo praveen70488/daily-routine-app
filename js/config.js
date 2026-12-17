@@ -12,7 +12,8 @@
     // APP_VERSION: '1.4',
     // APP_VERSION: '1.5',
     // APP_VERSION: '1.6',
-    APP_VERSION: '1.7',
+    // APP_VERSION: '1.7',
+    APP_VERSION: '1.8',
     SCHEMA_VERSION: 1,
     STORAGE_KEY: 'dr.data.v1',        // synced data: settings, routine, logs
     LOCAL_KEY: 'dr.local.v1',          // device-only: sync config, token, PIN hash
@@ -36,6 +37,10 @@
     BACKUP_MIN_DAYS: 3,               // v1.6: no backup reminder until this many days have ticks
     BODY_CHART_POINTS: 30,            // v1.7: last N entries drawn in each body chart
     NOTES_MAX: 200,                   // v1.7: most notes listed in Stats → Notes
+    CELEBRATE_MS: 2600,               // v1.8: how long the 100% confetti stays
+    CONFETTI_COUNT: 40,               // v1.8: pieces of confetti
+    SHARE_IMG_SIZE: 1080,             // v1.8: progress image is SIZE × SIZE pixels
+    SHARE_COLORS: { bg: '#ffffff', head: '#ffffff', tile: '#eef3fb', label: '#475569', value: '#0f172a', bar: '#b8c7dd', foot: '#64748b' }, // v1.8: picture colours (accent comes from Settings)
     TICK_MS: 60000,                   // how often the "Now" strip refreshes (only while the app is visible)
   };
   DR.CONFIG.GUIDE_URL = 'docs/Guide-v' + DR.CONFIG.APP_VERSION + '.html';
@@ -85,6 +90,7 @@
       { id: 'm_chest', name: 'Chest', unit: 'cm' },
       { id: 'm_arms', name: 'Arms', unit: 'cm' },
     ],
+    celebrate: true,        // v1.8: confetti when a day reaches 100%
     tickerSeconds: 3,       // v1.5: Now strip/card shows the next pending task every N seconds (0 = off)
     updatedAt: 0,
   };

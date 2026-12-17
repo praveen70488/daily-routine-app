@@ -28,7 +28,7 @@ The user approved all 9 suggestions plus putting back "Go to list". They are spl
   - Report: `store.weekReport(ws)`, Stats `#week-report` (‹ › weeks), Today `reportCard` once per week (`local.ui.reportSeen`).
   - Notes: Stats → Notes `<details>` with search.
 
-## Part 3 — v1.8 (next)
+## Part 3 — v1.8 ✅ done
 - 2: "Done" action on the notification (Android Chrome; iOS has no actions). The SW posts to the client, or opens `./?done=<id>#today`.
 - 7: Celebration at 100% (respects reduced motion) and a shareable progress image (canvas → Web Share).
 - 9: Guide note: PIN + private data is the protection; Pages stays public.
@@ -38,3 +38,16 @@ The user approved all 9 suggestions plus putting back "Go to list". They are spl
 
 ## Files changed in v1.7
 `js/config.js`, `js/store.js`, `js/notify.js`, `js/views/today.js`, `js/views/stats.js`, `js/views/settings.js`, `css/app.css`, `docs/Guide-v1.7.html`, `README.md`, `CODEMAP.md`
+
+## v1.8 built as
+- Notification button: `notify.show(title, body, {k, items})` adds the `done` action and `data.ids`. `sw.js` posts `dr-done` to an open window, or opens `./?done=ids&day=k#today`. In `app.js`, `markDone` and `doneFromUrl` handle both.
+- Celebration: `app.celebrate()` runs when `setVal` takes a day from below 100% to 100%. Setting `celebrate`; respects reduced motion.
+- Share picture: `app.shareProgress()`, a canvas `SHARE_IMG_SIZE` with colours from `SHARE_COLORS`, shared with Web Share or downloaded. The button is at the top of Stats.
+- Guide 12 (security): Pages is public, the copy anyone opens is empty, and the PIN is the chosen protection.
+
+## Files changed in v1.8
+`js/config.js`, `js/notify.js`, `sw.js`, `js/app.js`, `js/views/stats.js`, `js/views/settings.js`, `css/app.css`, `docs/Guide-v1.8.html`, `README.md`, `CODEMAP.md`
+
+## All 3 parts done. Open items
+- Real phone test: the notification button (Android), Web Share, vibration, Safari.
+- Android/Supabase plan: the user chose to keep the app personal (no Supabase or Play Store for now).

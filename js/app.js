@@ -124,7 +124,9 @@
   // ---------- v1.6: tick with feedback (short vibration + Undo message) ----------
   function setVal(k, it, v) {
     const st = DR.store, S = st.S(), prev = st.val(k, it.id);
+    const before = st.dayScore(k).pct; // v1.8
     st.setVal(k, it.id, v);
+    if (S.celebrate && before < 100 && st.dayScore(k).pct === 100) celebrate(); // v1.8
     if (S.haptics && navigator.vibrate) { try { navigator.vibrate(DR.CONFIG.HAPTIC_MS); } catch (e) { /* not allowed: ignore */ } }
     if (!S.undoToast) return;
     const msg = it.type === 'count' ? `${it.text}: ${v || 0} ${it.unit || ''}` : (v ? '✓ ' : 'Unticked: ') + it.text;
@@ -165,6 +167,68 @@
       DR.h('div.btn-row', null,
         DR.h('button.btn.small', { type: 'button', onclick: shareBackup }, 'Back up now'),
         DR.h('button.btn.small.ghost', { type: 'button', onclick: snoozeBackup }, 'Later')));
+  }
+
+  // ---------- v1.8: 100% celebration ----------
+  function celebrate() {
+    DR.toast('🎉 100% day — every task done!', 'ok');
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const box = DR.h('div.confetti', { 'aria-hidden': 'true' });
+    for (let i = 0; i < DR.CONFIG.CONFETTI_COUNT; i++) {
+      box.append(DR.h('i', { style: { left: Math.random() * 100 + '%', '--d': (Math.random() * 0.6).toFixed(2) + 's', '--x': (Math.random() * 120 - 60).toFixed(0) + 'px', '--h': Math.floor(Math.random() * 360) } }));
+    }
+    document.body.append(box);
+    setTimeout(() => box.remove(), DR.CONFIG.CELEBRATE_MS);
+  }
+
+  // ---------- v1.8: "Mark done" from a notification ----------
+  function markDone(k, ids) {
+    const st = DR.store; if (!k || !ids || !ids.length) return;
+    const done = [];
+    for (const id of ids) {
+      const it = st.findItem(id); if (!it) continue;
+      if (!st.isDone(k, it)) { st.setVal(k, id, it.type === 'count' ? Number(it.target) || 1 : true); done.push(it.text); }
+    }
+    if (done.length) DR.toast('✓ Marked done: ' + done.join(', '), 'ok');
+  }
+  function doneFromUrl() { // ./?done=id1,id2&day=YYYY-MM-DD#today (opened by the notification button)
+    const q = new URLSearchParams(location.search);
+    if (!q.has('done')) return;
+    markDone(q.get('day'), q.get('done').split(',').filter(Boolean));
+    history.replaceState(null, '', location.pathname + location.hash);
+  }
+
+  // ---------- v1.8: share a progress picture ----------
+  async function shareProgress() {
+    const st = DR.store, S = st.S(), N = DR.CONFIG.SHARE_IMG_SIZE, t = st.today();
+    const cs = getComputedStyle(document.documentElement), accent = cs.getPropertyValue('--accent').trim() || S.accent;
+    const c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d');
+    const font = (w, px) => `${w} ${px}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`;
+    const P = DR.CONFIG.SHARE_COLORS;
+    g.fillStyle = P.bg; g.fillRect(0, 0, N, N);
+    g.fillStyle = accent; g.fillRect(0, 0, N, 200);
+    g.fillStyle = P.head; g.font = font(800, 64); g.fillText(S.title, 60, 110);
+    g.font = font(500, 34); g.fillText(DR.fmtDate(t), 60, 165);
+    const s = st.streaks(), wk = st.weekCompare(), today = st.dayScore(t);
+    const tiles = [['Today', today.rest ? 'Rest' : today.pct + '%'], ['Streak', s.cur + (s.cur === 1 ? ' day' : ' days')], ['This week', (wk.cur ?? '—') + '%'], ['Last 30 days', st.avgPct(30) + '%']];
+    tiles.forEach(([label, val], i) => {
+      const x = 60 + (i % 2) * 490, y = 250 + Math.floor(i / 2) * 210;
+      g.fillStyle = P.tile; g.beginPath(); g.roundRect(x, y, 470, 180, 24); g.fill();
+      g.fillStyle = P.label; g.font = font(600, 32); g.fillText(label, x + 32, y + 58);
+      g.fillStyle = P.value; g.font = font(800, 76); g.fillText(val, x + 32, y + 145);
+    });
+    const keys = st.rangeKeys(30), top = 720, hgt = 240, w = (N - 120) / 30;
+    g.fillStyle = P.label; g.font = font(600, 30); g.fillText('Daily % — last 30 days', 60, top - 20);
+    keys.forEach((k, i) => { const p = st.dayScore(k).pct; g.fillStyle = p >= S.goalPercent ? accent : P.bar;
+      g.fillRect(60 + (30 - keys.length + i) * w + 4, top + hgt - (hgt * Math.max(p, 2)) / 100, w - 8, (hgt * Math.max(p, 2)) / 100); });
+    g.fillStyle = P.foot; g.font = font('italic 500', 30); g.fillText(S.motto || '', 60, N - 60);
+    const blob = await new Promise((r) => c.toBlob(r, 'image/png'));
+    const f = new File([blob], `progress-${t}.png`, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) {
+      try { await navigator.share({ files: [f], title: S.title }); return; } catch (e) { if (e.name === 'AbortError') return; }
+    }
+    const url = URL.createObjectURL(blob); const a = DR.h('a', { href: url, download: f.name }); document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000); DR.toast('Picture saved (Downloads)', 'ok');
   }
 
   // ---------- v1.4: online / offline chip ----------
@@ -244,6 +308,8 @@
       DR.views.today.setDate(DR.store.today());
       setTimeout(() => { const el = b && document.getElementById('sec-' + b.section.id); if (el) el.closest('section').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 50);
     });
+    doneFromUrl(); // v1.8: before the Back guard copies the URL
+    if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', (e) => { if (e.data && e.data.type === 'dr-done') markDone(e.data.k, e.data.ids); });
     initBackGuard();
     updateNowStrip(); updateNet();
     DR.lock.init();
@@ -259,6 +325,6 @@
   // DR.app = { render, setTheme, applyLook, applyTitle, setDemo, updateThemeBtn, updateNowStrip, skipRender: false, lastRoute: '' };  (v1.4)
   // DR.app = { render, setTheme, applyLook, applyTitle, setDemo, updateThemeBtn, updateNowStrip, ticker, nowLines, skipRender: false, lastRoute: '' };  (v1.5)
   DR.app = { render, setTheme, applyLook, applyTitle, setDemo, updateThemeBtn, updateNowStrip, ticker, nowLines,
-    setVal, backupCard, shareBackup, downloadBackup, lastBackupText, skipRender: false, lastRoute: '' };
+    setVal, backupCard, shareBackup, downloadBackup, lastBackupText, celebrate, markDone, shareProgress, skipRender: false, lastRoute: '' };
   document.addEventListener('DOMContentLoaded', init);
 })();

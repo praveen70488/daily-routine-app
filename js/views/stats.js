@@ -193,6 +193,7 @@
         // tile('Active days', String(tot.active), `${tot.zero} missed fully`),  (v1.5)
         tile('Active days', String(tot.active), `${tot.zero} missed fully` + (tot.rest ? ` · ${tot.rest} rest` : '')),
         tile('Total ticks', String(tot.ticks), 'since ' + DR.fmtDate(st.S().startDate, { day: 'numeric', month: 'short' }))),
+      h('div.btn-row', null, h('button.btn.small', { type: 'button', onclick: () => DR.app.shareProgress() }, '📤 Share progress picture')), // v1.8
       trend(),
       weekReportCard(), // v1.7
       heatmap(),

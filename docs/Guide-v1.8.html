@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Daily Routine — User Guide v1.7</title>
+<title>Daily Routine — User Guide v1.8</title>
 <style>
   :root { color-scheme: light dark; --accent: #2370cd; --bg: light-dark(#fff, #121418); --side: light-dark(#f3f5f9, #1a1d23);
     --text: light-dark(#16191e, #e7eaf0); --muted: light-dark(#5b6472, #9aa3b2); --line: light-dark(#dfe3ea, #2f3440); --note: light-dark(#fff7e6, #2b2414); }
@@ -46,7 +46,7 @@
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="toc">☰ Menu</button>
 <nav id="toc" aria-label="Guide sections">
   <h2>Daily Routine</h2>
-  <p>User Guide v1.7</p>
+  <p>User Guide v1.8</p>
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-lang="en" aria-pressed="true">English</button>
     <button type="button" data-lang="hi" aria-pressed="false">Hinglish</button>
@@ -111,6 +111,7 @@
   <tr><td>Stats</td><td class="en">Today %, streak (current and best), this week vs last week, this month, last 30 days, 100% days, active and fully missed days, total ticks, 30-day trend chart with goal line, 12-week heatmap, and for a chosen range: by section, by weekday, strongest and weakest items, number goals (e.g. average water per day), all items.</td><td class="hi">Aaj ka %, streak (current aur best), is hafte vs pichla hafta, is mahine, last 30 din, 100% wale din, active aur poore miss hue din, total ticks, goal line ke saath 30 din ka trend chart, 12 hafte ka heatmap, aur chune hue range ke liye: section-wise, weekday-wise, sabse strong aur weak items, number goals (jaise roz ka average paani), saare items.</td></tr>
   <tr><td>Routine</td><td class="en">Edit sections and items (name, time, tick or number, repeat days, on/off, order) and download calendar reminders.</td><td class="hi">Sections aur items edit karo (naam, time, tick ya number, repeat din, on/off, order) aur calendar reminders download karo.</td></tr>
   <tr><td>Weekly report · Body · Notes</td><td class="en"><b>Weekly report</b> (Stats): average vs the week before, goal days, 100% days, rest days, best and weakest day, best habits and habits that need work; ‹ › moves between weeks. On the first open of a new week, Today shows a short "Last week" card. <b>Body</b> (Stats): log Weight, Waist, Chest and Arms for any date and see a small trend line and the change since your first entry; edit the list in Settings → Body tracker. <b>Notes</b> (Stats, bottom): every daily note with a search box; tap a date to open that day.</td><td class="hi"><b>Weekly report</b> (Stats): pichhle hafte se tulna, goal wale din, 100% din, rest din, sabse achha aur kamzor din, best habits aur jinpar kaam chahiye; ‹ › se hafte badlo. Naye hafte mein pehli baar app kholne par Today par chhota "Last week" card aata hai. <b>Body</b> (Stats): kisi bhi date ka Weight, Waist, Chest, Arms likho aur chhoti trend line aur pehli entry se badlav dekho; list Settings → Body tracker mein badlo. <b>Notes</b> (Stats, sabse neeche): saare daily notes search box ke saath; date tap karo to wo din khulta hai.</td></tr>
+  <tr><td>🎉 · 📤</td><td class="en">When a day reaches 100%, a short confetti burst and a message appear (turn off in Settings → General; no animation if your phone has reduce motion on). Stats → <b>Share progress picture</b> makes an image of today %, streak, this week, last 30 days and the 30-day chart, ready for WhatsApp or Instagram (or saved to Downloads).</td><td class="hi">Din 100% hone par chhota confetti aur message aata hai (Settings → General mein band karo; phone mein reduce motion on ho to animation nahi). Stats → <b>Share progress picture</b> aaj ka %, streak, is hafte, last 30 din aur 30 din ka chart ki image banata hai, WhatsApp ya Instagram ke liye (ya Downloads mein save).</td></tr>
   <tr><td>Settings</td><td class="en">General (title, motto, start date, goal), appearance, demo mode, PIN, GitHub sync, backup and reset.</td><td class="hi">General (title, motto, start date, goal), appearance, demo mode, PIN, GitHub sync, backup aur reset.</td></tr>
   <tr><td>☀️ / 🌙 &nbsp; ?</td><td class="en">Top bar: one tap to switch light/dark theme; <b>?</b> opens this guide inside the app.</td><td class="hi">Top bar: ek tap mein light/dark theme; <b>?</b> se ye guide app ke andar khulti hai.</td></tr>
   <tr><td>Demo</td><td class="en">Settings → Demo mode → <b>Start demo</b>: the app fills with 60 days of sample ticks so you can see Today, Grid and Stats without entering anything. Your real data is kept aside and comes back when you tap <b>Exit demo</b>. Sync is paused during the demo.</td><td class="hi">Settings → Demo mode → <b>Start demo</b>: app 60 din ke sample ticks se bhar jaata hai, taaki bina kuch bhare Today, Grid aur Stats dekh sako. Aapka asli data alag safe rehta hai aur <b>Exit demo</b> dabane par wapas aa jaata hai. Demo ke dauran sync ruka rehta hai.</td></tr>
@@ -305,6 +306,7 @@
   </ol>
   <p>Items with a time get their own reminder. Items without a time are listed inside their section's reminder. After changing times, delete the old events in your calendar and import again.</p>
   <p><b>App notifications (optional):</b> Routine → Reminders &amp; notifications → <b>Turn on notifications</b> → Allow. They show only while the app is open or still running in the background, and only for items not yet ticked. Phones stop web apps soon after you leave them, so keep the calendar reminders for anything important. On iPhone, notifications work only after <b>Add to Home Screen</b> (iOS 16.4 or newer).</p>
+  <p><b>Mark done from the notification:</b> on Android and desktop Chrome each reminder has a <b>✓ Mark done</b> button. Tapping it ticks those items and opens the app on Today. iPhone notifications have no buttons; tap the notification to open Today.</p>
 </div>
 <div class="hi">
   <p>Phone web apps ko reliable alarm bajane nahi dete, isliye app aapke phone calendar ka use karta hai:</p>
@@ -315,6 +317,7 @@
   </ol>
   <p>Jin items ka time hai unka alag reminder banta hai. Bina time wale items unke section ke reminder mein list hote hain. Time badalne ke baad calendar se purane events delete karke dobara import karo.</p>
   <p><b>App notifications (optional):</b> Routine → Reminders &amp; notifications → <b>Turn on notifications</b> → Allow. Ye sirf tab aati hain jab app khuli ho ya abhi background mein chal rahi ho, aur sirf un items ke liye jo tick nahi hue. Phone web apps ko chhodne ke thodi der baad band kar dete hain, isliye zaroori cheezon ke liye calendar reminders rakho. iPhone par notifications sirf <b>Add to Home Screen</b> ke baad chalti hain (iOS 16.4 ya naya).</p>
+  <p><b>Notification se Done:</b> Android aur desktop Chrome par har reminder mein <b>✓ Mark done</b> button hota hai. Use dabane par wo items tick ho jaate hain aur app Today par khulti hai. iPhone notification mein button nahi hote; notification tap karke Today kholo.</p>
 </div>
 
 <!-- 10 -->
@@ -357,12 +360,14 @@
     <li>The token is stored only in the browser of that device. Use a <b>fine-grained</b> token limited to the data repo with only <b>Contents</b> permission, and set an expiry.</li>
     <li>Lost a phone? Delete the token at GitHub → Settings → Developer settings → Fine-grained tokens. Create a new one for your other devices.</li>
     <li>The PIN only hides the app on that device; it is not encryption.</li>
+    <li><b>Who can open the app page?</b> GitHub Pages on a free account is always public, so anyone with the link can open an <b>empty</b> copy of the app. They cannot see your data: it lives only in your browser and your private repo. The <b>PIN</b> (Settings → Security) stops someone holding your unlocked phone. This is the chosen protection; no login page is added.</li>
     <li>Never paste the token in chats or emails.</li>
   </ul>
 </div>
 <div class="hi">
   <ul>
     <li>App ka koi server nahi, koi tracking nahi. Data aapke browser mein aur (ON ho to) aapke private GitHub repo mein rehta hai.</li>
+    <li><b>App ka page kaun khol sakta hai?</b> Free GitHub Pages hamesha public hota hai, isliye link wala koi bhi app ki <b>khaali</b> copy khol sakta hai. Aapka data use nahi dikhta: wo sirf aapke browser aur private repo mein hai. <b>PIN</b> (Settings → Security) aapke khule phone ko pakadne wale ko rokta hai. Yahi suraksha chuni gayi hai; alag login page nahi joda gaya.</li>
     <li>Token sirf us device ke browser mein save hota hai. <b>Fine-grained</b> token use karo jo sirf data repo aur sirf <b>Contents</b> permission tak limited ho, aur expiry set karo.</li>
     <li>Phone kho gaya? GitHub → Settings → Developer settings → Fine-grained tokens mein jaakar token delete karo. Baaki devices ke liye naya token banao.</li>
     <li>PIN sirf us device par app ko chhupata hai; ye encryption nahi hai.</li>
@@ -433,7 +438,7 @@
     </tbody>
   </table>
 </div>
-<p class="muted footer">Daily Routine · Guide v1.7</p>
+<p class="muted footer">Daily Routine · Guide v1.8</p>
 </main>
 
 <script>

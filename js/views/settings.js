@@ -51,7 +51,8 @@
       h('div.field', null, h('span', null, 'Weekend days (use "Weekend time")'), dayChips(S, 'weekendDays', () => quiet(() => DR.store.setSetting('weekendDays', S.weekendDays)))), // v1.7
       // v1.6
       h('label.check', null, settingInput('undoToast', { type: 'checkbox' }), ' Show "Undo" after each tick'),
-      h('label.check', null, settingInput('haptics', { type: 'checkbox' }), ' Short vibration on tick (Android)'));
+      h('label.check', null, settingInput('haptics', { type: 'checkbox' }), ' Short vibration on tick (Android)'),
+      h('label.check', null, settingInput('celebrate', { type: 'checkbox' }), ' Celebrate a 100% day (confetti)')); // v1.8
   }
 
   // ---------- Appearance ----------

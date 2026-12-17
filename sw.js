@@ -27,6 +27,16 @@ self.addEventListener('fetch', (e) => {
 // v1.4: tapping a reminder notification opens (or focuses) the app on Today.
 self.addEventListener('notificationclick', (e) => {
   e.notification.close();
+  // v1.8: "Mark done" button — the app ticks the items (open window gets a message; otherwise it opens with ?done=)
+  const d = e.notification.data || {};
+  if (e.action === 'done' && d.ids && d.ids.length) {
+    e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
+      const c = list.find((x) => x.url.startsWith(self.registration.scope));
+      if (c) { c.postMessage({ type: 'dr-done', k: d.k, ids: d.ids }); return c.focus(); }
+      return self.clients.openWindow(new URL(`./?done=${encodeURIComponent(d.ids.join(','))}&day=${encodeURIComponent(d.k)}#today`, self.registration.scope).href);
+    }));
+    return;
+  }
   const url = new URL((e.notification.data && e.notification.data.url) || './#today', self.registration.scope).href;
   e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((list) => {
     for (const c of list) if (c.url.startsWith(self.registration.scope)) { c.navigate(url).catch(() => {}); return c.focus(); }
