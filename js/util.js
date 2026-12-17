@@ -78,11 +78,20 @@
   }
 
   // ---------- toast ----------
-  function toast(msg, kind) {
+  // function toast(msg, kind) {
+  //   const box = $('#toasts');
+  //   const t = h('div.toast' + (kind ? '.' + kind : ''), { role: 'status' }, msg);
+  //   box.append(t);
+  //   setTimeout(() => t.remove(), 3500);
+  // }  (v1.5)
+  // v1.6: optional action button, e.g. { label: 'Undo', fn, ms }. A new action toast replaces the old one.
+  function toast(msg, kind, action) {
     const box = $('#toasts');
-    const t = h('div.toast' + (kind ? '.' + kind : ''), { role: 'status' }, msg);
+    if (action) for (const o of box.querySelectorAll('.toast.has-action')) o.remove();
+    const t = h('div.toast' + (kind ? '.' + kind : '') + (action ? '.has-action' : ''), { role: 'status' }, h('span', null, msg),
+      action ? h('button.toast-btn', { type: 'button', onclick: () => { t.remove(); action.fn(); } }, action.label) : null);
     box.append(t);
-    setTimeout(() => t.remove(), 3500);
+    setTimeout(() => t.remove(), (action && action.ms) || 3500);
   }
 
   // ---------- dialogs (native <dialog>, see index.html) ----------

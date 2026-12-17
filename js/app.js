@@ -121,6 +121,52 @@
     el.setAttribute('aria-label', `${b.upcoming ? 'Up next' : 'Now'}: ${s.name}, ${left} items left${left ? ': ' + b.pending.map((x) => x.text).join(', ') : ''}. Open Today.`);
   }
 
+  // ---------- v1.6: tick with feedback (short vibration + Undo message) ----------
+  function setVal(k, it, v) {
+    const st = DR.store, S = st.S(), prev = st.val(k, it.id);
+    st.setVal(k, it.id, v);
+    if (S.haptics && navigator.vibrate) { try { navigator.vibrate(DR.CONFIG.HAPTIC_MS); } catch (e) { /* not allowed: ignore */ } }
+    if (!S.undoToast) return;
+    const msg = it.type === 'count' ? `${it.text}: ${v || 0} ${it.unit || ''}` : (v ? '✓ ' : 'Unticked: ') + it.text;
+    DR.toast(msg, null, { label: 'Undo', ms: DR.CONFIG.UNDO_MS, fn: () => st.setVal(k, it.id, prev) });
+  }
+
+  // ---------- v1.6: backup file + reminder (data lives only on this device unless GitHub sync is on) ----------
+  const DAY_MS = 86400000;
+  function backupDue() {
+    const st = DR.store, S = st.S(), b = st.local.backup, days = Number(S.backupReminderDays);
+    if (st.demo || !days || DR.sync.ready()) return false;
+    if (Date.now() < (b.snoozeUntil || 0)) return false;
+    if (Object.keys(st.data.logs).length < DR.CONFIG.BACKUP_MIN_DAYS) return false;
+    return Date.now() - (b.last || 0) > days * DAY_MS;
+  }
+  function markBackup() { const st = DR.store; st.local.backup.last = Date.now(); st.local.backup.snoozeUntil = 0; st.persistLocal(); }
+  function downloadBackup() {
+    const st = DR.store;
+    DR.download(`daily-routine-backup-${st.today()}.json`, st.exportJSON(), 'application/json');
+    markBackup(); DR.toast('Backup file saved (Downloads)', 'ok'); DR.app.render();
+  }
+  // Share sheet → Google Drive, WhatsApp, Files, email… Android only shares .txt-type files, so the copy is named .txt
+  // (Restore accepts .json and .txt). Falls back to a download where sharing files is not supported.
+  async function shareBackup() {
+    const st = DR.store, f = new File([st.exportJSON()], `daily-routine-backup-${st.today()}.txt`, { type: 'text/plain' });
+    if (!(navigator.canShare && navigator.canShare({ files: [f] }))) return downloadBackup();
+    try { await navigator.share({ files: [f], title: 'Daily Routine backup' }); }
+    catch (e) { if (e.name === 'AbortError') return; return downloadBackup(); }
+    markBackup(); DR.toast('Backup shared', 'ok'); DR.app.render();
+  }
+  function snoozeBackup() { const st = DR.store; st.local.backup.snoozeUntil = Date.now() + DR.CONFIG.BACKUP_SNOOZE_MS; st.persistLocal(); DR.app.render(); }
+  const lastBackupText = () => { const t = DR.store.local.backup.last; return t ? new Date(t).toLocaleString() : 'never'; };
+  function backupCard() {
+    if (!backupDue()) return null;
+    return DR.h('section.card.backup-card', { 'aria-label': 'Backup reminder' },
+      DR.h('p', null, DR.h('strong', null, '💾 Time for a backup'), DR.h('br'),
+        DR.h('span.muted', null, `Your ticks are saved only on this phone. Last backup: ${lastBackupText()}. Save a copy to Google Drive, WhatsApp or Files, or turn on GitHub sync.`)),
+      DR.h('div.btn-row', null,
+        DR.h('button.btn.small', { type: 'button', onclick: shareBackup }, 'Back up now'),
+        DR.h('button.btn.small.ghost', { type: 'button', onclick: snoozeBackup }, 'Later')));
+  }
+
   // ---------- v1.4: online / offline chip ----------
   function updateNet() {
     const c = DR.$('#net-chip'); if (!c) return;
@@ -211,6 +257,8 @@
 
   // DR.app = { render, setTheme, applyLook, applyTitle, skipRender: false, lastRoute: '' };  (v1.2)
   // DR.app = { render, setTheme, applyLook, applyTitle, setDemo, updateThemeBtn, updateNowStrip, skipRender: false, lastRoute: '' };  (v1.4)
-  DR.app = { render, setTheme, applyLook, applyTitle, setDemo, updateThemeBtn, updateNowStrip, ticker, nowLines, skipRender: false, lastRoute: '' };
+  // DR.app = { render, setTheme, applyLook, applyTitle, setDemo, updateThemeBtn, updateNowStrip, ticker, nowLines, skipRender: false, lastRoute: '' };  (v1.5)
+  DR.app = { render, setTheme, applyLook, applyTitle, setDemo, updateThemeBtn, updateNowStrip, ticker, nowLines,
+    setVal, backupCard, shareBackup, downloadBackup, lastBackupText, skipRender: false, lastRoute: '' };
   document.addEventListener('DOMContentLoaded', init);
 })();

@@ -47,7 +47,10 @@
       field('Daily goal %', settingInput('goalPercent', { type: 'number', min: 1, max: 100 }, num(1, 100)), 'A day at or above this % keeps your streak alive.'),
       // h('label.check', null, settingInput('highlightCurrent', { type: 'checkbox' }), ' Highlight the current time block on Today'));  (v1.4)
       h('label.check', null, settingInput('highlightCurrent', { type: 'checkbox' }), ' Highlight the current time block on Today'),
-      field('Now ticker speed (seconds)', settingInput('tickerSeconds', { type: 'number', min: 0, max: 30 }, num(0, 30)), 'Pending tasks of the current block slide up one by one in the Now strip and card. 0 = off.'));
+      field('Now ticker speed (seconds)', settingInput('tickerSeconds', { type: 'number', min: 0, max: 30 }, num(0, 30)), 'Pending tasks of the current block slide up one by one in the Now strip and card. 0 = off.'),
+      // v1.6
+      h('label.check', null, settingInput('undoToast', { type: 'checkbox' }), ' Show "Undo" after each tick'),
+      h('label.check', null, settingInput('haptics', { type: 'checkbox' }), ' Short vibration on tick (Android)'));
   }
 
   // ---------- Appearance ----------
@@ -256,7 +259,8 @@
 
   // ---------- Data ----------
   function dataGroup() {
-    const file = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: async (e) => {
+    // const file = h('input', { type: 'file', accept: 'application/json,.json', hidden: true, onchange: async (e) => {  (v1.5)
+    const file = h('input', { type: 'file', accept: 'application/json,.json,text/plain,.txt', hidden: true, onchange: async (e) => {
       const f = e.target.files[0]; e.target.value = ''; if (!f) return;
       if (f.size > DR.CONFIG.MAX_IMPORT_BYTES) return DR.toast('File too large.', 'err');
       if (!(await DR.confirmDialog('Restore backup?', 'This replaces the routine, settings and ticks on this device with the backup.', 'Restore'))) return;
@@ -265,8 +269,14 @@
     const danger = (label, title, msg, fn) => h('button.btn.ghost.danger', { type: 'button', onclick: async () => {
       if (await DR.confirmDialog(title, msg, label)) { fn(); DR.app.applyLook(); DR.app.applyTitle(); DR.toast('Done', 'ok'); } } }, label);
     return group('data', 'Backup & reset',
+      // v1.6: share to Drive/WhatsApp/Files, last backup time and a reminder
+      h('p.muted', null, `Ticks are saved on this device only (plus GitHub, if sync is on). Clearing browser data or uninstalling removes them, so keep a backup. Last backup on this device: ${DR.app.lastBackupText()}.`),
       h('div.btn-row', null,
-        h('button.btn', { type: 'button', onclick: () => DR.download(`daily-routine-backup-${DR.store.today()}.json`, DR.store.exportJSON(), 'application/json') }, 'Download backup (.json)'),
+        h('button.btn', { type: 'button', onclick: DR.app.shareBackup }, 'Share backup (Drive / WhatsApp / Files)')),
+      field('Backup reminder (days)', settingInput('backupReminderDays', { type: 'number', min: 0, max: 60 }, num(0, 60)), 'Today shows a reminder when the last backup is older than this. Not shown while GitHub sync is on. 0 = off.'),
+      h('div.btn-row', null,
+        // h('button.btn', { type: 'button', onclick: () => DR.download(`daily-routine-backup-${DR.store.today()}.json`, DR.store.exportJSON(), 'application/json') }, 'Download backup (.json)'),  (v1.5)
+        h('button.btn.ghost', { type: 'button', onclick: DR.app.downloadBackup }, 'Download backup (.json)'),
         h('button.btn.ghost', { type: 'button', onclick: () => file.click() }, 'Restore from backup'), file),
       h('div.btn-row', null,
         danger('Reset routine', 'Reset routine to default?', 'Your sections and items go back to the original routine. Ticks stay.', () => DR.store.resetRoutine()),

@@ -39,7 +39,31 @@
   //     h('button.btn.small', { type: 'button', onclick: () => { const el = document.getElementById('sec-' + s.id); if (el) el.closest('section').scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, 'Go to list'));
   // }
 
-  // v1.5: compact Now card — the whole card is a button (goes to the list); pending tasks slide up one by one.
+  // (v1.5 version, kept for reference)
+  // // v1.5: compact Now card — the whole card is a button (goes to the list); pending tasks slide up one by one.
+  // function nowCard(k) {
+  //   if (k !== DR.store.today()) return null;
+  //   const b = DR.store.currentBlock();
+  //   if (!b) return null;
+  //   const s = b.section;
+  //   const range = DR.fmtTime(b.start) + (b.end ? ' – ' + DR.fmtTime(b.end) : ' onwards');
+  //   const left = b.total - b.done;
+  //   const tasks = (b.pending || []).map((x) => '→ ' + x.text + (x.time ? ' · ' + DR.fmtTime(x.time) : ''));
+  //   const go = () => { const el = document.getElementById('sec-' + s.id); if (el) el.closest('section').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
+  //   return h('button.card.now-card', { type: 'button', onclick: go,
+  //     'aria-label': `${b.upcoming ? 'Up next' : 'Now'}: ${s.name}, ${range}, ${left ? `${left} of ${b.total} left: ${b.pending.map((x) => x.text).join(', ')}` : 'all done'}. Go to list.` },
+  //     h('span.now-main', null,
+  //       h('span.now-icon', null, s.icon || '•'),
+  //       h('span.now-body', null,
+  //         h('span.now-label', null, b.upcoming ? 'Up next' : '▶ Now'),
+  //         h('strong.now-name', null, s.name),
+  //         h('span.now-meta', null, range + ' · ' + (left ? `${left} of ${b.total} left` : 'all done ✓'))),
+  //       h('span.now-go', null, '›')),
+  //     DR.app.ticker(tasks.length ? tasks : ['All done ✓']),
+  //     b.next ? h('span.now-next', null, `Next: ${b.next.icon || ''} ${b.next.name} at ${DR.fmtTime(b.next.time)}`) : null);
+  // }
+
+  // v1.6: compact Now card with the "Go to list" button back; pending tasks still slide up one by one.
   function nowCard(k) {
     if (k !== DR.store.today()) return null;
     const b = DR.store.currentBlock();
@@ -49,16 +73,16 @@
     const left = b.total - b.done;
     const tasks = (b.pending || []).map((x) => '→ ' + x.text + (x.time ? ' · ' + DR.fmtTime(x.time) : ''));
     const go = () => { const el = document.getElementById('sec-' + s.id); if (el) el.closest('section').scrollIntoView({ behavior: 'smooth', block: 'center' }); };
-    return h('button.card.now-card', { type: 'button', onclick: go,
-      'aria-label': `${b.upcoming ? 'Up next' : 'Now'}: ${s.name}, ${range}, ${left ? `${left} of ${b.total} left: ${b.pending.map((x) => x.text).join(', ')}` : 'all done'}. Go to list.` },
-      h('span.now-main', null,
-        h('span.now-icon', null, s.icon || '•'),
-        h('span.now-body', null,
+    return h('section.card.now-card', { 'aria-label': b.upcoming ? 'Next activity' : 'Current activity' },
+      h('div.now-main', null,
+        h('span.now-icon', { 'aria-hidden': 'true' }, s.icon || '•'),
+        h('div.now-body', null,
           h('span.now-label', null, b.upcoming ? 'Up next' : '▶ Now'),
           h('strong.now-name', null, s.name),
           h('span.now-meta', null, range + ' · ' + (left ? `${left} of ${b.total} left` : 'all done ✓'))),
-        h('span.now-go', null, '›')),
+        h('button.btn.small', { type: 'button', onclick: go }, 'Go to list')),
       DR.app.ticker(tasks.length ? tasks : ['All done ✓']),
+      left ? h('span.sr', null, 'Left: ' + b.pending.map((x) => x.text).join(', ')) : null,
       b.next ? h('span.now-next', null, `Next: ${b.next.icon || ''} ${b.next.name} at ${DR.fmtTime(b.next.time)}`) : null);
   }
 
@@ -82,7 +106,8 @@
 
     if (it.type === 'count') {
       const n = Number(v || 0), step = Number(it.step) || 1;
-      const set = (x) => st.setVal(k, it.id, Math.max(0, DR.round(x, 2)));
+      // const set = (x) => st.setVal(k, it.id, Math.max(0, DR.round(x, 2)));  (v1.5)
+      const set = (x) => DR.app.setVal(k, it, Math.max(0, DR.round(x, 2)));
       return h('li.item.count' + (done ? '.done' : ''), null,
         h('div.item-main', null, label, time),
         h('div.counter', null,
@@ -91,7 +116,8 @@
           h('button.icon-btn', { type: 'button', disabled: future, 'aria-label': 'Increase ' + it.text, onclick: () => set(n + step) }, '+')));
     }
     const cb = h('input', { type: 'checkbox', checked: v === true, disabled: future,
-      onchange: (e) => st.setVal(k, it.id, e.target.checked) });
+      // onchange: (e) => st.setVal(k, it.id, e.target.checked) });  (v1.5)
+      onchange: (e) => DR.app.setVal(k, it, e.target.checked) });
     return h('li.item' + (done ? '.done' : ''), null,
       h('label.item-main', null, cb, label, time));
   }
@@ -115,15 +141,21 @@
       h('div', null,
         h('h2', null, k === t ? 'Today' : DR.fmtDate(k, { weekday: 'long' })),
         h('p.muted', null, DR.fmtDate(k)),
-        h('p', null, `${score.done} of ${score.total} done`, S.motto ? h('span.motto', null, ' · ' + S.motto) : null),
-        future ? h('p.warn-text', null, 'Future date — ticking opens on that day.') : null),
-      ring(score.pct));
+        score.rest ? null : h('p', null, `${score.done} of ${score.total} done`, S.motto ? h('span.motto', null, ' · ' + S.motto) : null),
+        future ? h('p.warn-text', null, 'Future date — ticking opens on that day.') : null,
+        // v1.6: rest / sick / travel day
+        score.rest ? h('p.rest-text', null, '😴 Rest day — not scored, streak is kept.') : null,
+        h('button.btn.small.ghost', { type: 'button', 'aria-pressed': String(!!score.rest),
+          onclick: () => st.setRest(k, !score.rest) }, score.rest ? 'Undo rest day' : 'Mark as rest day')),
+      // ring(score.pct));  (v1.5)
+      score.rest ? h('div.ring.rest', { role: 'img', 'aria-label': 'Rest day' }, h('span', null, '😴')) : ring(score.pct));
 
     const list = st.sections().map((s) => {
       const items = s.items.map((i) => Object.assign({ section: s }, i)).filter((i) => i.freq === 'weekly' ? i.active && (!i.since || k >= i.since) : st.isScheduled(k, i));
       if (!items.length) return null;
       const d = items.filter((i) => st.isDone(k, i) || (i.freq === 'weekly' && st.weeklyDoneOn(k, i))).length;
-      return h('section.card.section' + (s.id === cur ? '.now' : ''), { 'aria-labelledby': 'sec-' + s.id },
+      // return h('section.card.section' + (s.id === cur ? '.now' : ''), { 'aria-labelledby': 'sec-' + s.id },  (v1.5)
+      return h('section.card.section' + (s.id === cur && !score.rest ? '.now' : '') + (score.rest ? '.rest' : ''), { 'aria-labelledby': 'sec-' + s.id },
         h('header.section-head', null,
           h('h3', { id: 'sec-' + s.id }, h('span.sec-icon', { 'aria-hidden': 'true' }, s.icon || '•'), s.name),
           h('span.muted', null, (s.time ? DR.fmtTime(s.time) + ' · ' : '') + `${d}/${items.length}`),
@@ -143,7 +175,8 @@
           onchange: (ev) => { DR.app.skipRender = true; st.setNote(k, ev.target.value); } })));
 
     // root.replaceChildren(nav, head, ...list.filter(Boolean), note);  (v1.3)
-    root.replaceChildren(nav, nowCard(k) || '', head, ...list.filter(Boolean), note);
+    // root.replaceChildren(nav, nowCard(k) || '', head, ...list.filter(Boolean), note);  (v1.5)
+    root.replaceChildren(nav, (k === t && DR.app.backupCard()) || '', score.rest ? '' : nowCard(k) || '', head, ...list.filter(Boolean), note);
     if (!list.some(Boolean)) root.append(h('p.empty', null, 'No routine items for this day. Add them in Settings → Routine.'));
   }
 

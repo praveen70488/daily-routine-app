@@ -1,4 +1,6 @@
-# CODEMAP — Daily Routine v1.5
+# CODEMAP — Daily Routine v1.6
+
+Upgrade plan and progress (v1.6–v1.8): `Upgrade-Status.md`.
 
 Rule: read this first, open only the files related to the change, and update this file when the structure changes.
 No build step: plain HTML/CSS/JS, classic scripts sharing one global `DR`. Load order is in `index.html`.
@@ -10,27 +12,28 @@ No build step: plain HTML/CSS/JS, classic scripts sharing one global `DR`. Load 
 
 ## js/
 - `config.js` — `DR.CONFIG` (version, storage keys, API URL, GUIDE_URL, MAX_RANGE_DAYS, DEMO_KEY/DEMO_FLAG_KEY/DEMO_DAYS), `DR.LOCAL_DEFAULTS` (device-only: sync, PIN, `ui` = grid mode and custom range), `DR.DEFAULT_SETTINGS`, `DR.DEFAULT_ROUTINE` (from the Excel sheet). **All defaults live here only.**
-- `util.js` — `h()` DOM builder (textContent only), `$`, `uid`, date helpers (`dateKey`, `todayKey`, `addDays`, `weekStartKey`, `fmtDate`, `fmtTime` = 12h/24h from Settings, `nowHM`, `weekdayNames`), `debounce`, `download`, `toast`, `confirmDialog`, `numberDialog`.
-- `store.js` — state in localStorage. `load/persist` (persist catches save errors → red toast; `lastSaved`, `saveError`; `requestPersist` asks the browser to keep data), `currentBlock()` (running/next section for the Now strip; v1.5 adds `pending` = items not done), `onChange`, getters (`S`, `sections`, `allItems`), writes (`setSetting`, `routineChanged`, `setVal`, `setNote`), logic (`isScheduled`, `isDone`, `weeklyDoneOn`, `dayScore`, `meetsGoal`), stats (`streaks`, `avgPct`, `itemRate`, `rangeKeys`, `avgOf`, `weekCompare`, `monthAvg`, `weekdayAvg`, `sectionRate`, `countSummary`, `totals`), demo (`makeDemo`, `setDemo`, `demo` getter — demo data lives under DEMO_KEY), `merge` (sync), backup (`exportJSON/importJSON`, resets, `clearAll`).
+- `util.js` — `h()` DOM builder (textContent only), `$`, `uid`, date helpers (`dateKey`, `todayKey`, `addDays`, `weekStartKey`, `fmtDate`, `fmtTime` = 12h/24h from Settings, `nowHM`, `weekdayNames`), `debounce`, `download`, `toast(msg, kind, action)` (v1.6 action button, e.g. Undo), `confirmDialog`, `numberDialog`.
+- `store.js` — state in localStorage. `load/persist` (persist catches save errors → red toast; `lastSaved`, `saveError`; `requestPersist` asks the browser to keep data), `currentBlock()` (running/next section for the Now strip; v1.5 adds `pending` = items not done), `onChange`, getters (`S`, `sections`, `allItems`), writes (`setSetting`, `routineChanged`, `setVal`, `setNote`, v1.6 `isRest/setRest` rest day), logic (`isScheduled`, `isDone`, `weeklyDoneOn`, `dayScore`, `meetsGoal`), stats (`streaks`, `avgPct`, `itemRate`, `rangeKeys`, `avgOf`, `weekCompare`, `monthAvg`, `weekdayAvg`, `sectionRate`, `countSummary`, `totals`), demo (`makeDemo`, `setDemo`, `demo` getter — demo data lives under DEMO_KEY), `merge` (sync), backup (`exportJSON/importJSON`, resets, `clearAll`).
 - `sync.js` — never runs in demo mode; `schedule/flush` (flush sends a waiting change at once, PUT uses keepalive when small and the app is hidden). GitHub Contents API: `getRemote`, `putRemote`, `syncNow` (pull → merge → push, 409 retry), debounced auto-sync, `test()` (checks repo private + write).
 - `notify.js` — optional app notifications: one timer for the next due reminder (items not ticked), shown via the service worker; `enable/disable/test/nextInfo`. Works only while the app is alive; calendar .ics is the reliable path.
 - `lock.js` (51) — PIN (salted SHA-256, device-only), lock screen, auto-lock on return from background.
-- `app.js` — init order, hash router (`#today #month #stats #routine #settings #help`), `setTheme`, top-bar `toggleTheme`/`updateThemeBtn` (two-state), `setDemo`/`applyDemo`, `updateNowStrip` (hidden on Today), v1.5 ticker (`ticker(lines)` element + one page-wide timer `startTicker/stopTicker/stepTicker` every `tickerSeconds`, 0 = off, stopped while hidden; `nowLines(b)`), `updateNet`, `initBackGuard` (Back stays in app; Back on Today twice within BACK_EXIT_MS exits), `flushOnHide` (blur field + sync flush on hide/pagehide), `startTick/stopTick` (60 s timer only while visible), `applyLook` (accent, text size), `applyTitle`, SW registration. `DR.app.skipRender` lets Settings save fields without re-rendering.
-- `views/today.js` — compact Now card (`nowCard`, whole card is a button, pending tasks in a ticker), date nav, progress ring, sections with items (tick / number counter), "Now" highlight, daily note.
+- `app.js` — init order, hash router (`#today #month #stats #routine #settings #help`), `setTheme`, top-bar `toggleTheme`/`updateThemeBtn` (two-state), `setDemo`/`applyDemo`, `updateNowStrip` (hidden on Today), v1.6 `setVal(k, it, v)` = tick + vibration + Undo toast (views use this), backup `shareBackup/downloadBackup/backupCard/lastBackupText` (reminder when sync is off), v1.5 ticker (`ticker(lines)` element + one page-wide timer `startTicker/stopTicker/stepTicker` every `tickerSeconds`, 0 = off, stopped while hidden; `nowLines(b)`), `updateNet`, `initBackGuard` (Back stays in app; Back on Today twice within BACK_EXIT_MS exits), `flushOnHide` (blur field + sync flush on hide/pagehide), `startTick/stopTick` (60 s timer only while visible), `applyLook` (accent, text size), `applyTitle`, SW registration. `DR.app.skipRender` lets Settings save fields without re-rendering.
+- `views/today.js` — backup reminder card, compact Now card (`nowCard`, Go to list button, pending tasks in a ticker), rest-day button in the head, date nav, progress ring, sections with items (tick / number counter), "Now" highlight, daily note.
 - `views/month.js` — Grid tab (route `#month`): `period()` builds the days for Week / Month / Custom range, `controls()` = segmented switch + nav or From/To dates; sticky grid items × days grouped by section, tap to toggle, number dialog, Day % row, `exportCSV` for the shown days.
 - `views/stats.js` — 8 tiles (today, streak, this week vs last, month, 30 days, 100% days, active days, total ticks), 30-day column trend with goal line, 12-week heatmap, range select → by section, by weekday, strongest/needs attention, number goals, all items (collapsed). Old v1.2 `render` kept as a comment.
 - `views/help.js` — Help page: fetches `GUIDE_URL`, parses `<main>`, renders each section as an app card, English/Hinglish switch, Jump-to select, in-page # links scroll instead of routing. Not re-rendered on data changes. Old iframe version kept as a comment.
 - `views/settings.js` — text fields save while typing (debounced). Settings tab: **App status** (online/offline, saved, sync, battery), General (incl. time format), Appearance, Demo mode, PIN, GitHub sync, Backup & reset, About. Also defines the **Routine tab** (`DR.views.routine`): Routine editor (`itemEditor`, `routine`) + Reminders & notifications (`buildICS`, notification controls).
 
 ## css/app.css
-Tokens at top (`light-dark()`, `--accent` from Settings), then an `@supports not light-dark()` fallback with plain light/dark values — change colours in both places. Then: top bar & nav, building blocks, Today, Month grid, Stats, Settings, dialogs/toasts/lock. Then the **v1.3 block**, **v1.4 block** (Now strip/card, status) and **v1.5 block** (`.ticker`/`.tick-line` slide-up, compact `.now-card`) (compact sizes, demo bar, `.seg`, grid `.wide` week sizes, stats `.cols`/`.two-col`, native help styles) — later rules override earlier ones. Print/forced-colors at the end.
+Tokens at top (`light-dark()`, `--accent` from Settings), then an `@supports not light-dark()` fallback with plain light/dark values — change colours in both places. Then: top bar & nav, building blocks, Today, Month grid, Stats, Settings, dialogs/toasts/lock. Then the **v1.3 block**, **v1.4 block** (Now strip/card, status) **v1.5 block** (`.ticker`/`.tick-line` slide-up, compact `.now-card`) and **v1.6 block** (Undo toast, rest day, `.backup-card`) (compact sizes, demo bar, `.seg`, grid `.wide` week sizes, stats `.cols`/`.two-col`, native help styles) — later rules override earlier ones. Print/forced-colors at the end.
 
 ## docs/
-- `Guide-v1.5.html` — user guide, English/Hinglish toggle. Shown in the Help tab and cached for offline. Rename with each version (`GUIDE_URL` follows `APP_VERSION`).
+- `Guide-v1.6.html` — user guide, English/Hinglish toggle. Shown in the Help tab and cached for offline. Rename with each version (`GUIDE_URL` follows `APP_VERSION`).
 
 ## Data shapes
 - `dr.data.v1` (synced): `{schema, settings, routine:{sections:[{id,name,time,icon,items:[{id,text,time,type,target,unit,step,freq,days,active,since}]}],updatedAt}, logs:{'YYYY-MM-DD':{v:{itemId:true|number},note,u}}}`
-- `dr.local.v1` (device only): `{sync:{enabled,owner,repo,branch,path,token,autoSync,lastSync,lastError}, pinHash, pinSalt}`
+- `dr.local.v1` (device only): `{sync:{enabled,owner,repo,branch,path,token,autoSync,lastSync,lastError}, pinHash, pinSalt, ui, notify, backup:{last,snoozeUntil}}`
+- A log day can have `rest: true` (v1.6).
 - `color-scheme` (device only): `light` | `dark` | absent = system.
 
 ## Where to change what
@@ -39,6 +42,11 @@ Tokens at top (`light-dark()`, `--accent` from Settings), then an `@supports not
 - Scoring / streak rules → `store.js` `dayScore`, `meetsGoal`, `streaks`.
 - Sync behaviour → `sync.js`; merge rules → `store.js` `merge`.
 - Release → bump `APP_VERSION` in `config.js`, rename guide file, update this header.
+
+## Test status (v1.6)
+- html-validate clean; axe 0 violations (light + dark, 6 pages + guide, plus backup card, Undo toast and rest day states); no page overflow on 9 sizes.
+- v1.6 flow test (Pixel 7, 7:45 PM): backup card shows when due and "Later" hides it; tick shows the Undo toast and Undo reverts; rest day hides the Now card, scores as rest, Grid 😴, heatmap rest cell, undo rest; Download backup sets the last backup; new settings fields — passed, no console errors. Bug found and fixed: a long Undo toast widened off-screen.
+- Not tested: real devices (Web Share to Drive/WhatsApp, vibration), Safari.
 
 ## Test status (v1.5)
 - html-validate clean; axe 0 violations (light + dark, 6 pages + guide); no page overflow on 9 sizes (help table scroll flag = known false positive).

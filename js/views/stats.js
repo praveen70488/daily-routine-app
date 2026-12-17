@@ -18,9 +18,12 @@
       const k = DR.addDays(first, w * 7 + r);
       if (k > t) continue;
       const sc = st.dayScore(k), before = k < st.S().startDate;
-      grid.append(h('span.heat-cell.b' + (before ? 'x' : bin(sc.pct)), {
+      // grid.append(h('span.heat-cell.b' + (before ? 'x' : bin(sc.pct)), {
+      // style: { gridColumn: w + 2, gridRow: r + 1 },
+      // title: `${DR.fmtDate(k, { weekday: 'short', day: 'numeric', month: 'short' })}: ${before ? 'not tracked' : sc.pct + '%'}`,  (v1.5)
+      grid.append(h('span.heat-cell.b' + (before ? 'x' : sc.rest ? 'r' : bin(sc.pct)), { // v1.6: rest day = .br
         style: { gridColumn: w + 2, gridRow: r + 1 },
-        title: `${DR.fmtDate(k, { weekday: 'short', day: 'numeric', month: 'short' })}: ${before ? 'not tracked' : sc.pct + '%'}`,
+        title: `${DR.fmtDate(k, { weekday: 'short', day: 'numeric', month: 'short' })}: ${before ? 'not tracked' : sc.rest ? 'rest day' : sc.pct + '%'}`,
         onclick: () => { DR.views.today.setDate(k); location.hash = '#today'; } }));
     }
     const legend = h('div.heat-legend', null, h('span', null, '0%'),
@@ -104,7 +107,8 @@
         tile('This month', pctTxt(st.monthAvg()), 'average'),
         tile('Last 30 days', st.avgPct(30) + '%', 'average'),
         tile('100% days', String(s.perfect), `of ${tot.tracked} tracked`),
-        tile('Active days', String(tot.active), `${tot.zero} missed fully`),
+        // tile('Active days', String(tot.active), `${tot.zero} missed fully`),  (v1.5)
+        tile('Active days', String(tot.active), `${tot.zero} missed fully` + (tot.rest ? ` · ${tot.rest} rest` : '')),
         tile('Total ticks', String(tot.ticks), 'since ' + DR.fmtDate(st.S().startDate, { day: 'numeric', month: 'short' }))),
       trend(),
       heatmap(),

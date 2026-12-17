@@ -445,6 +445,24 @@ h3.sub { font-size: .9rem; margin-top: 4px; }
 .now-next { display: block; }
 .now-card:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
+/* ================= v1.6: Undo toast, rest day, backup reminder, Now card with button ================= */
+.now-card { cursor: auto; }
+.now-card .now-main > .btn { flex: none; }
+.toasts { grid-template-columns: minmax(0, 1fr); } /* long toast text must not widen the box */
+.toast.has-action { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.toast.has-action > span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.toast-btn { flex: none; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; cursor: pointer; padding: 6px 8px; min-block-size: 32px; text-decoration: underline; }
+.rest-text { color: var(--accent-ink); font-weight: 600; }
+.today-head .btn.ghost { margin-top: 6px; }
+.ring.rest { background: var(--accent-soft); }
+.ring.rest span { font-size: 1.6rem; }
+.now-card { position: relative; } /* contains the hidden .sr list */
+/* .section.rest { opacity: .6; }  (dropped: lowers text contrast) */
+.section.rest { border-style: dashed; }
+.br { background: var(--accent-soft); outline: 1px dashed var(--accent); outline-offset: -2px; }
+.backup-card { border: 2px dashed var(--warn); }
+.backup-card p { margin: 0 0 8px; }
+
 @media (forced-colors: active) {
   .cell.done, .b1, .b2, .b3, .b4, .bar-fill { forced-color-adjust: none; }
 }

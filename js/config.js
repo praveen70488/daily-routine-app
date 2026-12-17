@@ -10,7 +10,8 @@
     // APP_VERSION: '1.2',
     // APP_VERSION: '1.3',
     // APP_VERSION: '1.4',
-    APP_VERSION: '1.5',
+    // APP_VERSION: '1.5',
+    APP_VERSION: '1.6',
     SCHEMA_VERSION: 1,
     STORAGE_KEY: 'dr.data.v1',        // synced data: settings, routine, logs
     LOCAL_KEY: 'dr.local.v1',          // device-only: sync config, token, PIN hash
@@ -28,6 +29,10 @@
     KEEPALIVE_MAX_BYTES: 60000,       // sync upload may finish after the app closes if smaller than this
     NOTIFY_TAG: 'dr-reminder',        // app notifications replace each other instead of piling up
     TICK_ANIM_MS: 400,                // v1.5: slide-up time of one ticker step (keep in step with .ticker CSS)
+    HAPTIC_MS: 15,                    // v1.6: vibration length on tick
+    UNDO_MS: 5000,                    // v1.6: how long the Undo message stays
+    BACKUP_SNOOZE_MS: 86400000,       // v1.6: "Later" on the backup reminder hides it for this long
+    BACKUP_MIN_DAYS: 3,               // v1.6: no backup reminder until this many days have ticks
     TICK_MS: 60000,                   // how often the "Now" strip refreshes (only while the app is visible)
   };
   DR.CONFIG.GUIDE_URL = 'docs/Guide-v' + DR.CONFIG.APP_VERSION + '.html';
@@ -49,6 +54,7 @@
     pinSalt: '',
     ui: { gridMode: 'month', rangeStart: '', rangeEnd: '' }, // Grid tab choices on this device
     notify: { enabled: false },       // app notifications on this device
+    backup: { last: 0, snoozeUntil: 0 }, // v1.6: when a backup file was last made on this device
   };
 
   // Synced settings defaults.
@@ -65,6 +71,9 @@
     autoLockMinutes: 5,     // PIN lock after the app is hidden this long (0 = every time)
     highlightCurrent: true, // highlight the section whose time is now
     timeFormat: '12h',      // '12h' (4:00 AM) or '24h' (04:00)
+    haptics: true,          // v1.6: short vibration on tick (Android; iPhone ignores it)
+    undoToast: true,        // v1.6: "Undo" message after each tick
+    backupReminderDays: 7,  // v1.6: remind to save a backup file every N days when GitHub sync is off (0 = never)
     tickerSeconds: 3,       // v1.5: Now strip/card shows the next pending task every N seconds (0 = off)
     updatedAt: 0,
   };

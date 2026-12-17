@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Daily Routine — User Guide v1.5</title>
+<title>Daily Routine — User Guide v1.6</title>
 <style>
   :root { color-scheme: light dark; --accent: #2370cd; --bg: light-dark(#fff, #121418); --side: light-dark(#f3f5f9, #1a1d23);
     --text: light-dark(#16191e, #e7eaf0); --muted: light-dark(#5b6472, #9aa3b2); --line: light-dark(#dfe3ea, #2f3440); --note: light-dark(#fff7e6, #2b2414); }
@@ -46,7 +46,7 @@
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="toc">☰ Menu</button>
 <nav id="toc" aria-label="Guide sections">
   <h2>Daily Routine</h2>
-  <p>User Guide v1.5</p>
+  <p>User Guide v1.6</p>
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-lang="en" aria-pressed="true">English</button>
     <button type="button" data-lang="hi" aria-pressed="false">Hinglish</button>
@@ -105,7 +105,7 @@
   <tr><th scope="col" class="en">Screen</th><th scope="col" class="hi">Screen</th><th scope="col" class="en">What it does</th><th scope="col" class="hi">Kya karta hai</th></tr>
   </thead>
   <tbody>
-  <tr><td>▶ Now</td><td class="en">A highlighted strip at the top of every screen (except Today) shows the activity running now (or the next one) and how many items are left. Its text slides up one by one through the tasks still to do. Tap it to jump to that list. Today shows a compact Now card instead, with the same sliding task list; tap the card to jump to the list. The running section is highlighted in Today and Grid. Change the slide speed in Settings → General → Now ticker speed (0 = off). If your phone has "reduce motion" on, the text changes without sliding.</td><td class="hi">Har screen ke top par (Today ko chhodkar) highlighted strip abhi chal rahi activity (ya agli) aur baaki items dikhati hai. Iska text baaki tasks ko ek-ek karke upar slide karke dikhata hai. Tap karo to us list par pahunch jaoge. Today par iski jagah chhota Now card hai, usme bhi tasks slide hote hain; card tap karo to list par pahunch jaoge. Chalu section Today aur Grid mein highlight hota hai. Slide ki speed Settings → General → Now ticker speed mein badlo (0 = band). Phone mein "reduce motion" on ho to text bina slide ke badalta hai.</td></tr>
+  <tr><td>▶ Now</td><td class="en">A highlighted strip at the top of every screen (except Today) shows the activity running now (or the next one) and how many items are left. Its text slides up one by one through the tasks still to do. Tap it to jump to that list. Today shows a compact Now card instead, with the same sliding task list and a <b>Go to list</b> button. The running section is highlighted in Today and Grid. Change the slide speed in Settings → General → Now ticker speed (0 = off). If your phone has "reduce motion" on, the text changes without sliding.</td><td class="hi">Har screen ke top par (Today ko chhodkar) highlighted strip abhi chal rahi activity (ya agli) aur baaki items dikhati hai. Iska text baaki tasks ko ek-ek karke upar slide karke dikhata hai. Tap karo to us list par pahunch jaoge. Today par iski jagah chhota Now card hai, usme bhi tasks slide hote hain aur <b>Go to list</b> button hai. Chalu section Today aur Grid mein highlight hota hai. Slide ki speed Settings → General → Now ticker speed mein badlo (0 = band). Phone mein "reduce motion" on ho to text bina slide ke badalta hai.</td></tr>
   <tr><td>Today</td><td class="en">Checklist for the day, grouped by time blocks (Morning, Exercise, Breakfast…). Progress ring, "Now" highlight, number items (e.g. water in litres), daily note. Use ‹ › or the date box to see other days.</td><td class="hi">Din ki checklist, time blocks ke hisaab se (Morning, Exercise, Breakfast…). Progress ring, "Now" highlight, number wale items (jaise paani litre mein), daily note. ‹ › ya date box se dusre din dekho.</td></tr>
   <tr><td>Grid</td><td class="en">Excel-style grid: items (grouped by section) × dates. Choose <b>Week</b>, <b>Month</b> or <b>Custom</b> (pick From and To dates, up to 92 days). Tap a cell to tick. Bottom row shows Day %. Export CSV (opens in Excel).</td><td class="hi">Excel jaisa grid: items (section-wise) × dates. <b>Week</b>, <b>Month</b> ya <b>Custom</b> chuno (From aur To date, 92 din tak). Cell tap karo to tick. Neeche Day % row. CSV export (Excel mein khulta hai).</td></tr>
   <tr><td>Stats</td><td class="en">Today %, streak (current and best), this week vs last week, this month, last 30 days, 100% days, active and fully missed days, total ticks, 30-day trend chart with goal line, 12-week heatmap, and for a chosen range: by section, by weekday, strongest and weakest items, number goals (e.g. average water per day), all items.</td><td class="hi">Aaj ka %, streak (current aur best), is hafte vs pichla hafta, is mahine, last 30 din, 100% wale din, active aur poore miss hue din, total ticks, goal line ke saath 30 din ka trend chart, 12 hafte ka heatmap, aur chune hue range ke liye: section-wise, weekday-wise, sabse strong aur weak items, number goals (jaise roz ka average paani), saare items.</td></tr>
@@ -243,7 +243,8 @@
 <div class="en">
   <ol>
     <li>Open <b>Today</b>. The current time block has a <b>Now</b> badge.</li>
-    <li>Tick items as you finish them. For number items (water), tap <b>+</b> / <b>−</b>.</li>
+    <li>Tick items as you finish them. For number items (water), tap <b>+</b> / <b>−</b>. Ticked by mistake? Tap <b>Undo</b> in the message at the bottom (shown for 5 seconds). Android phones also give a short vibration.</li>
+    <li><b>Sick, travelling or a planned break?</b> On Today tap <b>Mark as rest day</b>. That day is not scored and does not break your streak. Grid shows 😴 and Stats shows it in the heatmap. Tap <b>Undo rest day</b> to change it back.</li>
     <li>Weekly items (face pack) count once per week; the app shows the day you did it.</li>
     <li>Forgot to tick yesterday? Use <b>‹</b> or the date box, or tap the cell in <b>Grid</b> (Week view is easiest on a phone).</li>
     <li>Check <b>Stats</b> for streaks. A day counts toward the streak when it reaches the <b>Daily goal %</b> (default 80%, change it in Settings).</li>
@@ -252,7 +253,8 @@
 <div class="hi">
   <ol>
     <li><b>Today</b> kholo. Abhi jo time block chal raha hai uspar <b>Now</b> badge hoga.</li>
-    <li>Kaam khatam hote hi tick karo. Number wale items (paani) ke liye <b>+</b> / <b>−</b> dabao.</li>
+    <li>Kaam khatam hote hi tick karo. Number wale items (paani) ke liye <b>+</b> / <b>−</b> dabao. Galti se tick ho gaya? Neeche aaye message mein <b>Undo</b> dabao (5 second tak dikhta hai). Android phone halka vibrate bhi karta hai.</li>
+    <li><b>Bimaar ho, travel mein ho ya chhutti hai?</b> Today par <b>Mark as rest day</b> dabao. Us din ka score nahi gina jaata aur streak nahi tootti. Grid mein 😴 dikhega aur Stats ke heatmap mein bhi. Wapas karne ke liye <b>Undo rest day</b>.</li>
     <li>Weekly items (face pack) hafte mein ek baar count hote hain; app dikhata hai kis din kiya.</li>
     <li>Kal tick karna bhool gaye? <b>‹</b> ya date box use karo, ya <b>Grid</b> mein cell tap karo (phone par Week view sabse aasaan).</li>
     <li>Streak ke liye <b>Stats</b> dekho. Din streak mein tab count hota hai jab wo <b>Daily goal %</b> tak pahunche (default 80%, Settings mein badlo).</li>
@@ -270,6 +272,8 @@
   <tr><td>Tracking start date</td><td class="en">Stats count from this date.</td><td class="hi">Stats is date se count hote hain.</td><td class="en">First day you open the app</td><td class="hi">Jis din app pehli baar khola</td></tr>
   <tr><td>Time format</td><td class="en">12-hour (4:00 AM) or 24-hour (04:00).</td><td class="hi">12-hour (4:00 AM) ya 24-hour (04:00).</td><td>12-hour</td></tr>
   <tr><td>Now ticker speed</td><td class="en">Seconds between each pending task sliding up in the Now strip and card. 0 turns it off.</td><td class="hi">Now strip aur card mein har baaki task kitne second baad upar slide ho. 0 = band.</td><td>3</td></tr>
+  <tr><td>Undo / vibration</td><td class="en">Show an Undo message after each tick; short vibration on tick (Android only).</td><td class="hi">Har tick ke baad Undo message; tick par halka vibration (sirf Android).</td><td>On</td></tr>
+  <tr><td>Backup reminder (days)</td><td class="en">Today reminds you to save a backup file after this many days (only when GitHub sync is off). 0 = off.</td><td class="hi">Itne din baad Today par backup ki yaad (sirf jab GitHub sync band ho). 0 = band.</td><td>7</td></tr>
   <tr><td>Week starts on</td><td class="en">For weekly items and the heatmap.</td><td class="hi">Weekly items aur heatmap ke liye.</td><td>Monday</td></tr>
   <tr><td>Day starts at (hour)</td><td class="en">If you sleep after midnight, set 2–3 so late-night ticks count for the previous day.</td><td class="hi">Raat 12 ke baad sote ho to 2–3 rakho, taaki late night ke ticks pichle din mein count hon.</td><td>0</td></tr>
   <tr><td>Daily goal %</td><td class="en">Minimum % for a streak day.</td><td class="hi">Streak wale din ke liye minimum %.</td><td>80</td></tr>
@@ -310,14 +314,18 @@
 <h2 id="backup">10. Backup &amp; restore</h2>
 <div class="en">
   <ul>
-    <li><b>Backup:</b> Settings → Backup &amp; reset → <b>Download backup (.json)</b>. Keep it in Google Drive / email. Do this weekly if you don't use sync.</li>
+    <li><b>Why backup?</b> Every tick is saved at once, but only on this phone's browser. Clearing browser data, uninstalling the app, a lost phone, or (iPhone) not opening a Safari site for 7 days without installing it to the Home Screen can remove it. GitHub sync (section 5) is the automatic backup; without it, keep a file copy.</li>
+    <li><b>Backup:</b> Settings → Backup &amp; reset → <b>Share backup</b> → pick Google Drive, WhatsApp (to yourself), Files or email. On phones that cannot share files, it downloads instead. <b>Download backup (.json)</b> saves to Downloads.</li>
+    <li><b>Reminder:</b> when GitHub sync is off, Today shows a "Time for a backup" card every 7 days (change or turn off in <b>Backup reminder (days)</b>). <b>Later</b> hides it for a day. Settings shows when the last backup was made on this device.</li>
     <li><b>Restore:</b> <b>Restore from backup</b> → choose the file → confirm. It replaces the data on this device.</li>
     <li><b>Excel:</b> Grid → <b>Export CSV</b> (for the week, month or custom range shown) opens in Excel or Google Sheets.</li>
   </ul>
 </div>
 <div class="hi">
   <ul>
-    <li><b>Backup:</b> Settings → Backup &amp; reset → <b>Download backup (.json)</b>. Google Drive / email mein rakh lo. Sync use nahi karte to har hafte karo.</li>
+    <li><b>Backup kyun?</b> Har tick turant save hota hai, lekin sirf isi phone ke browser mein. Browser data clear karna, app uninstall karna, phone kho jaana, ya (iPhone) Home Screen par install kiye bina Safari site 7 din na kholna, data hata sakta hai. GitHub sync (section 5) apne aap backup hai; wo nahi to file copy rakho.</li>
+    <li><b>Backup:</b> Settings → Backup &amp; reset → <b>Share backup</b> → Google Drive, WhatsApp (khud ko), Files ya email chuno. Jis phone mein file share nahi hoti, wahan download ho jaati hai. <b>Download backup (.json)</b> Downloads mein save karta hai.</li>
+    <li><b>Reminder:</b> GitHub sync band ho to Today par har 7 din mein "Time for a backup" card aata hai (<b>Backup reminder (days)</b> mein badlo ya 0 karke band karo). <b>Later</b> dabane par ek din ke liye chhup jaata hai. Settings mein dikhta hai is device par last backup kab hua.</li>
     <li><b>Restore:</b> <b>Restore from backup</b> → file chuno → confirm. Is device ka data replace ho jaayega.</li>
     <li><b>Excel:</b> Grid → <b>Export CSV</b> (jo week, month ya custom range dikh raha hai) Excel ya Google Sheets mein khulta hai.</li>
   </ul>
@@ -418,7 +426,7 @@
     </tbody>
   </table>
 </div>
-<p class="muted footer">Daily Routine · Guide v1.5</p>
+<p class="muted footer">Daily Routine · Guide v1.6</p>
 </main>
 
 <script>

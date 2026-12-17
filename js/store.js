@@ -33,6 +33,7 @@
     local = Object.assign(DR.clone(DR.LOCAL_DEFAULTS), l);
     local.sync = Object.assign(DR.clone(DR.LOCAL_DEFAULTS.sync), l.sync || {});
     local.ui = Object.assign(DR.clone(DR.LOCAL_DEFAULTS.ui), l.ui || {});
+    local.backup = Object.assign(DR.clone(DR.LOCAL_DEFAULTS.backup), l.backup || {}); // v1.6
     if (!data.settings.startDate) { data.settings.startDate = DR.todayKey(data.settings.dayStartHour); persist(); }
   }
   // function persist() { localStorage.setItem(C.STORAGE_KEY, JSON.stringify(data)); }  (v1.2)
@@ -122,6 +123,13 @@
     e.u = Date.now();
     changed('log');
   }
+  // v1.6: rest / sick / travel day — not scored, does not break the streak.
+  const isRest = (k) => !!(data.logs[k] && data.logs[k].rest);
+  function setRest(k, on) {
+    const e = data.logs[k] || (data.logs[k] = { v: {}, note: '', u: 0 });
+    if (on) e.rest = true; else delete e.rest;
+    e.u = Date.now(); changed('log');
+  }
   function setNote(k, note) {
     const e = data.logs[k] || (data.logs[k] = { v: {}, note: '', u: 0 });
     e.note = note; e.u = Date.now(); changed('log');
@@ -146,6 +154,7 @@
 
   // Day score counts daily + specific-day items (weekly items are scored per week).
   function dayScore(k) {
+    if (isRest(k)) return { total: 0, done: 0, pct: 0, rest: true }; // v1.6
     let total = 0, done = 0;
     for (const it of allItems()) {
       if (it.freq === 'weekly' || !isScheduled(k, it)) continue;
@@ -159,9 +168,15 @@
     const start = S().startDate, t = today();
     let cur = 0, best = 0, run = 0, perfect = 0;
     // current: today counts if already met, else start from yesterday
-    let k = meetsGoal(t) ? t : DR.addDays(t, -1);
-    while (k >= start && meetsGoal(k)) { cur++; k = DR.addDays(k, -1); }
+    // let k = meetsGoal(t) ? t : DR.addDays(t, -1);
+    // while (k >= start && meetsGoal(k)) { cur++; k = DR.addDays(k, -1); }
+    // for (let d = start; d <= t; d = DR.addDays(d, 1)) {
+    //   if (meetsGoal(d)) { run++; best = Math.max(best, run); } else if (d !== t) run = 0;  (v1.5)
+    // v1.6: rest days are skipped — they neither count nor break the streak.
+    let k = meetsGoal(t) || isRest(t) ? t : DR.addDays(t, -1);
+    while (k >= start && (meetsGoal(k) || isRest(k))) { if (!isRest(k)) cur++; k = DR.addDays(k, -1); }
     for (let d = start; d <= t; d = DR.addDays(d, 1)) {
+      if (isRest(d)) continue;
       if (meetsGoal(d)) { run++; best = Math.max(best, run); } else if (d !== t) run = 0;
       if (dayScore(d).pct === 100) perfect++;
     }
@@ -234,13 +249,15 @@
     return { avg: keys.length ? DR.round(sum / keys.length, 1) : 0, met, days: keys.length };
   }
   function totals() {
-    const t = today(); let tracked = 0, active = 0, zero = 0, ticks = 0;
+    const t = today(); let tracked = 0, active = 0, zero = 0, ticks = 0, rest = 0;
     for (let k = S().startDate; k <= t; k = DR.addDays(k, 1)) {
+      if (isRest(k)) { rest++; continue; } // v1.6
       tracked++;
       const e = data.logs[k]; const n = e ? Object.keys(e.v).length : 0;
       ticks += n; if (n) active++; else if (k !== t) zero++;
     }
-    return { tracked, active, zero, ticks };
+    // return { tracked, active, zero, ticks };  (v1.5)
+    return { tracked, active, zero, ticks, rest };
   }
 
   // ---------- merge (used by GitHub sync) ----------
@@ -280,7 +297,7 @@
   DR.store = {
     load, persistLocal, onChange, changed, get data() { return data; }, get local() { return local; },
     S, sections, allItems, findItem, today, setSetting, routineChanged,
-    entry, val, setVal, setNote, isDone, isDoneVal, isScheduled, weeklyDoneOn, dayScore, meetsGoal,
+    entry, val, setVal, setNote, isRest, setRest, isDone, isDoneVal, isScheduled, weeklyDoneOn, dayScore, meetsGoal,
     streaks, avgPct, itemRate, rangeKeys, avgOf, weekCompare, monthAvg, weekdayAvg, sectionRate, countSummary, totals,
     get demo() { return demo; }, setDemo, merge, currentBlock, requestPersist,
     get lastSaved() { return lastSaved; }, get saveError() { return saveError; }, replaceData, exportJSON, importJSON, resetRoutine, resetSettings, clearAll,

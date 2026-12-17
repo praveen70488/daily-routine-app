@@ -65,8 +65,10 @@
     const st = DR.store;
     if (it.type === 'count') {
       const v = await DR.numberDialog(`${it.text} — ${DR.fmtDate(k, { day: 'numeric', month: 'short' })}`, st.val(k, it.id) || 0, it.step, `target ${it.target} ${it.unit || ''}`);
-      if (v !== undefined) st.setVal(k, it.id, v);
-    } else st.setVal(k, it.id, st.val(k, it.id) !== true);
+      // if (v !== undefined) st.setVal(k, it.id, v);
+      // } else st.setVal(k, it.id, st.val(k, it.id) !== true);  (v1.5)
+      if (v !== undefined) DR.app.setVal(k, it, v);
+    } else DR.app.setVal(k, it, st.val(k, it.id) !== true);
   }
 
   function render(root) {
@@ -104,7 +106,8 @@
       }
     }
     const scoreRow = h('tr.score-row', null, h('th.row-head', { scope: 'row' }, 'Day %'),
-      keys.map((k) => { const sc = st.dayScore(k); return h('td', null, k <= t && k >= st.S().startDate && sc.total ? sc.pct : ''); }));
+      // keys.map((k) => { const sc = st.dayScore(k); return h('td', null, k <= t && k >= st.S().startDate && sc.total ? sc.pct : ''); }));  (v1.5)
+      keys.map((k) => { const sc = st.dayScore(k); return h('td', { title: sc.rest ? 'Rest day' : null }, sc.rest ? '😴' : k <= t && k >= st.S().startDate && sc.total ? sc.pct : ''); })); // v1.6: rest day
 
     const table = h('table.grid' + (p.unit === 'week' ? '.wide' : ''), null, h('caption#month-cap.sr', null, 'Routine grid for ' + title), thead, h('tbody', null, rows, scoreRow));
     const wrap = h('div.grid-wrap', { tabindex: '0', role: 'region', 'aria-labelledby': 'month-cap' }, table);
@@ -124,7 +127,8 @@
         lines.push([q(it.text), ...keys.map((k) => { const v = st.val(k, it.id); return it.type === 'count' ? (v || '') : (v === true ? '✓' : ''); })].join(','));
       }
     }
-    lines.push([q('Day %'), ...keys.map((k) => st.dayScore(k).total ? st.dayScore(k).pct : '')].join(','));
+    // lines.push([q('Day %'), ...keys.map((k) => st.dayScore(k).total ? st.dayScore(k).pct : '')].join(','));  (v1.5)
+    lines.push([q('Day %'), ...keys.map((k) => { const sc = st.dayScore(k); return sc.rest ? 'Rest' : sc.total ? sc.pct : ''; })].join(','));
     // DR.download(`routine-${keys[0].slice(0, 7)}.csv`, ...)  (v1.2)
     DR.download(`routine-${keys[0]}_to_${keys[keys.length - 1]}.csv`, '﻿' + lines.join('\r\n'), 'text/csv');
   }
