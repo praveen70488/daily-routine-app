@@ -74,7 +74,10 @@
     const go = () => {
       const u = new SpeechSynthesisUtterance(clean(text)), vs = s.getVoices(), norm = (x) => x.replace('_', '-').toLowerCase();
       u.lang = lang; u.rate = C().BOT_SPEAK_RATE; u.pitch = C().BOT_SPEAK_PITCH;
-      u.voice = vs.find((x) => norm(x.lang) === lang.toLowerCase()) || vs.find((x) => norm(x.lang).startsWith(lang.slice(0, 2))) || vs.find((x) => norm(x.lang) === 'en-in') || null;
+      // u.voice = vs.find((x) => norm(x.lang) === lang.toLowerCase()) || vs.find((x) => norm(x.lang).startsWith(lang.slice(0, 2))) || vs.find((x) => norm(x.lang) === 'en-in') || null;  (v3.1)
+      // v3.3: best-sounding voice — right language first, then the most natural (Google/Natural/Neural) one
+      const score = (x) => (norm(x.lang) === lang.toLowerCase() ? 6 : norm(x.lang).startsWith(lang.slice(0, 2)) ? 4 : norm(x.lang) === 'en-in' ? 2 : 0) + (C().BOT_VOICE_PREFER.test(x.name) ? 1 : 0);
+      u.voice = vs.filter((x) => score(x) >= 2).sort((a, b) => score(b) - score(a))[0] || null;
       s.resume(); s.speak(u);
     };
     if (s.speaking || s.pending) { s.cancel(); setTimeout(go, C().BOT_SPEAK_GAP_MS); } else go();
@@ -188,6 +191,7 @@
 
   function mount() {
     if (el || !S().bot) return;
+    if ('speechSynthesis' in window) { speechSynthesis.getVoices(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', () => speechSynthesis.getVoices()); } // load voices early
     el = DR.h('button.bot', { type: 'button', 'aria-label': 'Buddy — tap to hear a message. Drag to move. Double tap to put it back.' });
     el.innerHTML = SVG; // fixed markup above, no user text
     bubble = DR.h('div.bot-bubble', { role: 'status', hidden: true });
@@ -195,6 +199,9 @@
     apply(); drag();
     addEventListener('resize', () => el && apply());
     addEventListener('scroll', tuck, { passive: true }); tuck(); // v2.9
+    // v3.3: Buddy now speaks by default — move the old default "beep" to voice once (a later choice in Settings is kept).
+    // Done after `el` exists: saving re-renders, and a second mount() must see Buddy already there.
+    if (S().botVoiceV !== 2) { if (S().botVoice === 'beep') S().botVoice = 'speak'; DR.store.setSetting('botVoiceV', 2); }
   }
   // v2.9: while the page is scrolled down, Buddy shrinks and tucks into the screen edge so it doesn't cover the list.
   let holdUntil = 0;

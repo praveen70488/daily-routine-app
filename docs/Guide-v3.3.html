@@ -6,7 +6,7 @@
 <meta name="copyright" content="© 2026 Praveen Sharma">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Daily Routine — User Guide v3.2</title>
+<title>Daily Routine — User Guide v3.3</title>
 <style>
   :root { color-scheme: light dark; --accent: #2370cd; --bg: light-dark(#fff, #121418); --side: light-dark(#f3f5f9, #1a1d23);
     --text: light-dark(#16191e, #e7eaf0); --muted: light-dark(#5b6472, #9aa3b2); --line: light-dark(#dfe3ea, #2f3440); --note: light-dark(#fff7e6, #2b2414); }
@@ -48,7 +48,7 @@
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="toc">☰ Menu</button>
 <nav id="toc" aria-label="Guide sections">
   <h2>Daily Routine</h2>
-  <p>User Guide v3.2</p>
+  <p>User Guide v3.3</p>
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-lang="en" aria-pressed="true">English</button>
     <button type="button" data-lang="hi" aria-pressed="false">Hinglish</button>
@@ -291,7 +291,7 @@
   <tr><td>Buddy dance / tune / touch petals (v3.0)</td><td class="en">On every achievement Buddy jumps to the middle, dances with a short light tune, then goes back. Touch a falling petal or emoji to burst it (pop + "+1"). Each can be turned off.</td><td class="hi">Har achievement par Buddy beech mein aakar ek chhoti si dhun ke saath dance karta hai, phir wapas apni jagah. Girte phool/emoji ko touch karo to phoot jaata hai (pop + "+1"). Har cheez band kar sakte ho.</td><td>On</td></tr>
   <tr><td>Install app bar (v3.0)</td><td class="en">Opened in a browser? A bar offers <b>📲 Install</b> (Android/desktop Chrome: one tap opens the install popup; browsers always need that one tap). iPhone: it shows Share → Add to Home Screen. If the app is already installed it says so: open it from the home screen icon (a website can't switch into the app by itself). "Later" hides it for a day.</td><td class="hi">Browser mein khola? Neeche <b>📲 Install</b> bar aata hai (Android/desktop Chrome: ek tap se install popup; browser hamesha ek tap maangta hai). iPhone: Share → Add to Home Screen dikhata hai. App pehle se install hai to batata hai: home screen icon se kholo (website khud app mein switch nahi kar sakti). "Baad mein" se ek din ke liye chhup jaata hai.</td><td>On</td></tr>
   <tr><td>Welcome animation</td><td class="en">When the app opens, the logo draws itself and greets you by name (about 2 seconds; tap to skip).</td><td class="hi">App khulte hi logo khud banta hai aur naam se greet karta hai (lagbhag 2 second; tap karke skip).</td><td>On</td></tr>
-  <tr><td>Buddy / Buddy sound / Greeting on Today</td><td class="en">Show the robot; its sound (beep, spoken voice or silent; <b>Test Buddy 🔊</b> plays it — if the voice is silent, install a Hindi/English voice in the phone's text-to-speech settings); double tap Buddy to send it home; greeting on Today as one short line, the full card, or nothing.</td><td class="hi">Robot dikhana; uski sound (beep, bolne wali awaaz ya silent; <b>Test Buddy 🔊</b> se suno — awaaz na aaye to phone ki text-to-speech settings mein Hindi/English voice install karo); Buddy par double tap = wapas apni jagah; Today par greeting ek chhoti line, poora card, ya kuch nahi.</td><td>On / Beep / One line</td></tr>
+  <tr><td>Buddy / Buddy sound / Greeting on Today</td><td class="en">Show the robot; its sound (v3.3: by default Buddy reads its message aloud in the phone's most natural voice; or beep, or silent; <b>Test Buddy 🔊</b> plays it — if the voice is silent, install a Hindi/English voice in the phone's text-to-speech settings); double tap Buddy to send it home; greeting on Today as one short line, the full card, or nothing.</td><td class="hi">Robot dikhana; uski sound (v3.3: default mein Buddy apna message phone ki sabse natural awaaz mein bolta hai; ya beep, ya silent; <b>Test Buddy 🔊</b> se suno — awaaz na aaye to phone ki text-to-speech settings mein Hindi/English voice install karo); Buddy par double tap = wapas apni jagah; Today par greeting ek chhoti line, poora card, ya kuch nahi.</td><td>On / Speaks aloud (v3.3) / One line</td></tr>
   <tr><td>Weekend days</td><td class="en">Days that use "Weekend time" from the Routine tab.</td><td class="hi">Jin dino Routine ka "Weekend time" lagega.</td><td>Sat, Sun</td></tr>
   <tr><td>Body tracker</td><td class="en">Names and units of the body measurements in Stats → Body.</td><td class="hi">Stats → Body mein measurements ke naam aur unit.</td><td>Weight kg, Waist / Chest / Arms cm</td></tr>
   <tr><td>Week starts on</td><td class="en">For weekly items and the heatmap.</td><td class="hi">Weekly items aur heatmap ke liye.</td><td>Monday</td></tr>
@@ -333,9 +333,9 @@
 </div>
 
 <!-- 10 -->
-<h2 id="push">9a. Phone push set-up (v3.2)</h2>
+<h2 id="push">9a. Phone push set-up (v3.3)</h2>
 <div class="en">
-  <p>Reminders in the notification bar (with a pop-up) even when the app is closed. A free GitHub Action checks about every 5 minutes and sends what is due. GitHub's timer can run late, so pushes are sent a few minutes early (Settings → <b>Send push minutes early</b>, default 5). Reminders up to 30 minutes late are still sent; items you already ticked are skipped. One-time set-up, about 10 minutes:</p>
+  <p>Reminders in the notification bar (with a pop-up) even when the app is closed. A free GitHub Action starts every 30 minutes, looks at the coming reminders, waits, and sends each one at the <b>Alert minutes before</b> time (default 5: a 9:30 task comes at 9:25). Each run also covers 20 extra minutes in case GitHub starts the next one late. If pushes still come late, set <b>Extra minutes early (push only)</b>. Reminders up to 30 minutes late are still sent; items you already ticked are skipped. One-time set-up, about 10 minutes:</p>
   <ol>
     <li><b>GitHub sync must be on</b> (section 5) — the reminder list is saved in your private data repo as <code>push.json</code>.</li>
     <li>App → <b>Routine</b> tab → Reminders → <b>3. Phone push</b> → tap <b>🔑 Make push keys</b>. Copy the <b>private key</b> shown (it is shown only once).</li>
@@ -349,10 +349,10 @@
     <li>Test: app repo → <b>Actions</b> → <b>Push reminders</b> → <b>Run workflow</b>. A test notification arrives in about a minute. (If Actions asks, enable workflows first.)</li>
     <li>For the pop-up: Android → long-press the Daily Routine icon → App info → <b>Notifications</b> → turn on <b>Pop on screen</b> / sound.</li>
   </ol>
-  <p><b>Good to know:</b> open the app at least once a week (the list covers the next 7 days and refreshes itself when you open the app or change the routine). On iPhone, push works only for the app added to the Home Screen (iOS 16.4+). Made new keys? Paste the new private key into GitHub and turn push on again on every phone. To run less often, edit <code>.github/workflows/push-reminders.yml</code> (cron) and set the variable <code>PUSH_EVERY_MIN</code> to the same number — pushes then come up to half that time early or late. Public repos get scheduled Actions free; GitHub pauses schedules after 60 days without any repo activity (re-enable in the Actions tab).</p>
+  <p><b>Good to know:</b> open the app at least once a week (the list covers the next 7 days and refreshes itself when you open the app or change the routine). On iPhone, push works only for the app added to the Home Screen (iOS 16.4+). Made new keys? Paste the new private key into GitHub and turn push on again on every phone. To change how often it starts, edit the cron in <code>.github/workflows/push-reminders.yml</code> and set the variable <code>PUSH_EVERY_MIN</code> to the same gap. Public repos get scheduled Actions free; GitHub pauses schedules after 60 days without any repo activity (re-enable in the Actions tab).</p>
 </div>
 <div class="hi">
-  <p>App band ho tab bhi notification bar mein (pop-up ke saath) reminder. Ek free GitHub Action har ~5 minute check karta hai aur jo due hai wo bhejta hai. GitHub ka timer kabhi late chalta hai, isliye push kuch minute <b>pehle</b> bheja jaata hai (Settings → <b>Send push minutes early</b>, default 5). 30 minute tak late reminder bhi bheja jaata hai; jo item tick ho chuka hai uska reminder nahi aata. Ek baar ka set-up, lagbhag 10 minute:</p>
+  <p>App band ho tab bhi notification bar mein (pop-up ke saath) reminder. Ek free GitHub Action har 30 minute shuru hota hai, aane wale reminders dekhta hai, wait karta hai aur har reminder <b>Alert minutes before</b> wale time par bhejta hai (default 5: 9:30 ka task → 9:25 par). Har run 20 minute extra bhi cover karta hai, agar GitHub agla run late kare. Phir bhi push late aaye to <b>Extra minutes early (push only)</b> set karo. 30 minute tak late reminder bhi bheja jaata hai; jo item tick ho chuka hai uska reminder nahi aata. Ek baar ka set-up, lagbhag 10 minute:</p>
   <ol>
     <li><b>GitHub sync on hona chahiye</b> (section 5) — reminder list aapke private data repo mein <code>push.json</code> naam se save hoti hai.</li>
     <li>App → <b>Routine</b> tab → Reminders → <b>3. Phone push</b> → <b>🔑 Make push keys</b> dabao. Jo <b>private key</b> dikhe use copy karo (sirf ek baar dikhti hai).</li>
@@ -366,7 +366,7 @@
     <li>Test: app repo → <b>Actions</b> → <b>Push reminders</b> → <b>Run workflow</b>. Lagbhag 1 minute mein test notification aayega. (Actions pooche to pehle workflows enable karo.)</li>
     <li>Pop-up ke liye: Android → Daily Routine icon long-press → App info → <b>Notifications</b> → <b>Pop on screen</b> / sound on karo.</li>
   </ol>
-  <p><b>Dhyan rahe:</b> hafte mein kam se kam ek baar app kholo (list agle 7 din ki hoti hai aur app kholne ya routine badalne par apne aap update hoti hai). iPhone par push sirf Home Screen wali app mein chalta hai (iOS 16.4+). Nayi keys banayi? Nayi private key GitHub mein daalo aur har phone par push dobara on karo. Kam baar chalana hai to <code>.github/workflows/push-reminders.yml</code> mein cron badlo aur variable <code>PUSH_EVERY_MIN</code> mein wahi number daalo — tab push us time ke aadhe tak pehle/late aa sakta hai. Public repo mein scheduled Actions free hain; 60 din tak repo mein koi activity na ho to GitHub schedule rok deta hai (Actions tab se dobara on karo).</p>
+  <p><b>Dhyan rahe:</b> hafte mein kam se kam ek baar app kholo (list agle 7 din ki hoti hai aur app kholne ya routine badalne par apne aap update hoti hai). iPhone par push sirf Home Screen wali app mein chalta hai (iOS 16.4+). Nayi keys banayi? Nayi private key GitHub mein daalo aur har phone par push dobara on karo. Kitni der mein shuru ho ye badalna hai to <code>.github/workflows/push-reminders.yml</code> mein cron badlo aur variable <code>PUSH_EVERY_MIN</code> mein wahi gap daalo. Public repo mein scheduled Actions free hain; 60 din tak repo mein koi activity na ho to GitHub schedule rok deta hai (Actions tab se dobara on karo).</p>
 </div>
 
 <h2 id="backup">10. Backup &amp; restore</h2>

@@ -3,9 +3,9 @@
    1. Settings makes a push key pair here in the browser (WebCrypto). The public key is saved in settings;
       the private key is shown once to paste into a GitHub secret (never stored or uploaded by the app).
    2. "Turn on" subscribes this phone and uploads push.json next to the sync data file (private repo):
-      { key, lead, dataFile, subs: [phone push addresses], plan: [reminders for the next days] }.
-   3. The GitHub Action (.github/workflows/push-reminders.yml) reads push.json every few minutes and sends
-      what is due, `lead` minutes early, skipping items already ticked.
+      { key, lead, dataFile, subs: [phone push addresses], plan: [reminders for the next days] } (lead = settings.pushExtra, v3.3).
+   3. The GitHub Action (.github/workflows/push-reminders.yml) starts every 30 minutes, reads push.json, waits and sends
+      each reminder at its alert time (minus `lead`), skipping items already ticked. (v3.2 checked every few minutes.)
    Everything comes from Settings / the routine — nothing here is fixed to one person. */
 (function () {
   const DR = window.DR;
@@ -51,8 +51,8 @@
     opts = opts || {};
     if (!DR.sync.ready() || busy) return false;
     const plan = planFor(C().PUSH_PLAN_DAYS);
-    // const sig = hash(JSON.stringify([S().pushKey, S().pushLead, plan, opts.sub && opts.sub.endpoint, opts.remove]));  (draft)
-    const sig = hash(JSON.stringify([S().pushKey, S().pushLead, DR.sync.cfg().path, plan]));
+    // const sig = hash(JSON.stringify([S().pushKey, S().pushExtra, plan, opts.sub && opts.sub.endpoint, opts.remove]));  (draft)
+    const sig = hash(JSON.stringify([S().pushKey, S().pushExtra, DR.sync.cfg().path, plan]));
     if (!opts.force && !opts.sub && !opts.remove && sig === L().planHash && Date.now() - L().lastPlan < C().PUSH_REPLAN_HOURS * 3600e3) return true;
     busy = true;
     try {
@@ -64,7 +64,7 @@
         if (opts.remove) subs = subs.filter((s) => s.endpoint !== opts.remove);
         if (opts.sub) subs = subs.filter((s) => s.endpoint !== opts.sub.endpoint).concat([Object.assign({ device: navigator.userAgentData ? navigator.userAgentData.platform : navigator.platform, added: new Date().toISOString() }, opts.sub)]);
         if (subs.some((s) => s.key && s.key !== S().pushKey)) subs = subs.filter((s) => s.key === S().pushKey); // made with an older key: no longer valid
-        const next = { v: 1, key: S().pushKey, lead: Number(S().pushLead) || 0, dataFile: DR.sync.cfg().path, updated: new Date().toISOString(), subs, plan };
+        const next = { v: 1, key: S().pushKey, lead: Number(S().pushExtra) || 0, dataFile: DR.sync.cfg().path, updated: new Date().toISOString(), subs, plan };
         try { await DR.sync.putFile(path, next, cur.sha, 'Push reminders plan'); break; }
         catch (e) { if (e.status === 409 && attempt === 0) continue; throw e; }
       }

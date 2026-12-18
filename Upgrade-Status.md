@@ -123,6 +123,11 @@ The user approved all 9 suggestions plus putting back "Go to list". They are spl
 ## v2.9 — DONE (user screenshots at 12 AM)
 - Today follows the new day at midnight; weekly item shows a 'Done this week' chip instead of a strike; Buddy tucks into the edge while scrolling; night greeting 'Raat ka check-in' instead of 'Good night'; step modes Normal (default) / Strict — strict + GPS cap indoors stopped counting.
 
+## v3.3 — DONE (needs your GitHub set-up)
+- Buddy speaks its text aloud by default in a human voice (normal pitch/speed, prefers Google/Natural voices, Hindi first). Old "beep" default switched once (`botVoiceV`); a later Settings choice is kept. Fixed: the switch re-rendered during mount and showed two Buddies.
+- Push Action starts every 30 min (48 runs/day), waits inside the run and sends each reminder at the alert time (9:30 task → 9:25, from "Alert minutes before"). Covers 20 extra min for late GitHub starts.
+- Setting renamed: "Extra minutes early (push only)" (`pushExtra`, default 0) — v3.2's `pushLead` 5 would have made pushes 10 min early.
+
 ## v3.2 — DONE (needs your GitHub set-up)
 - Phone push via GitHub Actions (option A): push.js, sw push handler, Settings → Routine → Reminders → 3. Phone push, workflow + sender script, guide section 9a with set-up steps.
 - Runs every 5 min; pushes go `pushLead` (default 5) min early; interval can be changed (cron + `PUSH_EVERY_MIN`).

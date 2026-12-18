@@ -69,7 +69,7 @@
         h('button.btn.small.ghost', { type: 'button', onclick: async (e) => { e.target.disabled = true; const ok = DR.variety && await DR.variety.refresh(true); DR.toast(DR.coach.t(ok ? 'say.quotesOk' : 'say.quotesFail', { n: DR.variety ? DR.variety.quotes().length : 0 }), ok ? 'ok' : 'warn'); DR.app.render(); } }, 'Get quotes now')),
       field('Buddy sound', h('select', { onchange: (e) => DR.store.setSetting('botVoice', e.target.value) },
         // [['beep', 'Beep-boop 🔊'], ['speak', 'Speak the message (phone voice) 🗣️'], ['off', 'Silent 🔇']]
-        [['beep', 'Beep-boop 🔊'], ['speak', 'Speaks aloud 🗣️'], ['off', 'Silent 🔇']].map(([v, t]) => h('option', { value: v, selected: (S.botVoice || 'beep') === v }, t)))),
+        [['beep', 'Beep-boop 🔊'], ['speak', 'Speaks aloud 🗣️'], ['off', 'Silent 🔇']].map(([v, t]) => h('option', { value: v, selected: (S.botVoice || 'speak') === v }, t)))),
       h('div.btn-row', null, h('button.btn.small.ghost', { type: 'button', onclick: () => DR.bot && DR.bot.testVoice() }, 'Test Buddy 🔊')), // v3.1
       field('Greeting on Today', h('select', { onchange: (e) => DR.store.setSetting('greetStyle', e.target.value) },
         [['compact', 'One line (small)'], ['full', 'Full card'], ['off', 'Off — Buddy says it']].map(([v, t]) => h('option', { value: v, selected: (S.greetStyle || 'compact') === v }, t)))),
@@ -314,11 +314,13 @@
     const status = !P.supported() ? 'Not supported in this browser' : L.on ? 'ON on this phone' : 'OFF on this phone';
     return h('div.push-part', null,
       h('h3.sub', null, '3. Phone push — even when the app is closed (v3.2)'),
-      h('p.muted', null, 'A free GitHub Action checks every few minutes and sends due reminders to this phone\'s notification bar. GitHub\'s timer can run late, so pushes are sent a few minutes early. Needs GitHub sync on. Full steps: Help → "Phone push set-up".'),
+      // v3.2: 'A free GitHub Action checks every few minutes …'
+      h('p.muted', null, 'A free GitHub Action starts every 30 minutes, looks at the coming reminders and sends each one to this phone\'s notification bar a few minutes before its time. Needs GitHub sync on. Full steps: Help → "Phone push set-up".'), // v3.3
       h('p', null, 'Status: ', h('b', null, status), L.lastError ? h('span.muted', null, ' · last error: ' + L.lastError) : null,
         L.lastPlan ? h('span.muted', null, ' · list updated ' + new Date(L.lastPlan).toLocaleString()) : null),
       !syncOn ? h('p.warn-text', null, '⚠️ Turn on GitHub sync first (Settings → Sync).') : null,
-      field('Send push minutes early', settingInput('pushLead', { type: 'number', min: 0, max: 30 }, num(0, 30)), 'GitHub runs the check about every 5 minutes and is sometimes late — 5 is a good start.'),
+      // field('Send push minutes early', settingInput('pushLead', …))  (v3.2)
+      field('Extra minutes early (push only)', settingInput('pushExtra', { type: 'number', min: 0, max: 30 }, num(0, 30)), 'Push comes at the "Alert minutes before" time above (e.g. 9:30 task → 9:25). Add extra minutes here only if pushes arrive late. 0 = none.'), // v3.3
       h('div.btn-row', null,
         h('button.btn.small' + (S.pushKey ? '.ghost' : ''), { type: 'button', onclick: async () => {
           if (S.pushKey && !(await DR.confirmDialog('Make new push keys?', 'The old private key stops working. You must paste the new one into GitHub and turn push on again on every phone.', 'Make new keys'))) return;

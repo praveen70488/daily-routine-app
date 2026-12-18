@@ -20,7 +20,8 @@
     // APP_VERSION: '2.2',
     // APP_VERSION: '3.0',
     // APP_VERSION: '3.1',
-    APP_VERSION: '3.2',
+    // APP_VERSION: '3.2',
+    APP_VERSION: '3.3',
     // APP_VERSION: '2.9',
     // APP_VERSION: '2.8',
     // APP_VERSION: '2.7',
@@ -147,8 +148,11 @@
     BOT_DRAG_PX: 6,                   // finger movement that counts as a drag, not a tap
     BOT_DBL_MS: 280,                  // v3.1: wait this long after a tap to see if it is a double tap
     BOT_SPEAK_GAP_MS: 150,            // v3.1: pause after cancelling speech (Chrome Android drops a speak() right after cancel())
-    BOT_SPEAK_RATE: 1.02,             // v3.1: voice speed
-    BOT_SPEAK_PITCH: 1.3,             // v3.1: voice pitch (robot-ish)
+    // BOT_SPEAK_RATE: 1.02,          // v3.1: voice speed
+    // BOT_SPEAK_PITCH: 1.3,         // v3.1: voice pitch (robot-ish)
+    BOT_SPEAK_RATE: 0.97,             // v3.3: natural speaking speed
+    BOT_SPEAK_PITCH: 1.0,             // v3.3: normal human pitch
+    BOT_VOICE_PREFER: /google|natural|neural|enhanced|premium|online/i, // v3.3: voice names that sound most human
     BOT_FIRST_MS: 900,                // first greeting after opening
     SPLASH_MS: 1700,                  // v2.7: welcome animation length on app open (tap skips it)
     BOT_DANCE_MS: 3200,               // v3.0: Buddy dances this long in the middle of the screen on an achievement
@@ -209,7 +213,9 @@
     petalTouch: true,       // v3.0: falling petals/emojis burst when touched
     onlineQuotes: true,     // v2.8: fetch fresh quotes when online (kept on this device for offline)
     splash: true,           // v2.7: animated welcome when the app opens
-    botVoice: 'beep',       // v2.3: 'beep' | 'speak' (phone voice) | 'off'
+    // botVoice: 'beep',    // v2.3: 'beep' | 'speak' (phone voice) | 'off'
+    botVoice: 'speak',      // v3.3: Buddy reads its text aloud by default
+    botVoiceV: 0,           // v3.3: one-time switch of the old 'beep' default to 'speak' (2 = done)
     greetStyle: 'compact',  // v2.3: greeting on Today: 'off' | 'compact' (one line) | 'full' (card)
     runTracker: true,       // v2.2: Running card on Today
     runItemId: '',          // v2.2: id of the Running number item
@@ -226,7 +232,8 @@
     fontScale: 100,         // percent
     reminderMinutes: 5,
     pushKey: '',            // v3.2: public push key (made in Settings; the private half goes into a GitHub secret)
-    pushLead: 5,            // v3.2: send pushes this many minutes earlier (GitHub's timer runs late)     // calendar (.ics) alarm, minutes before
+    // pushLead: 5,         // v3.2: send pushes this many minutes earlier (GitHub's timer runs late)
+    pushExtra: 0,           // v3.3: extra minutes early for push only (on top of reminderMinutes); 0 = same as the alert time     // calendar (.ics) alarm, minutes before
     autoLockMinutes: 5,     // PIN lock after the app is hidden this long (0 = every time)
     highlightCurrent: true, // highlight the section whose time is now
     timeFormat: '12h',      // '12h' (4:00 AM) or '24h' (04:00)

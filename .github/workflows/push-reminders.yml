@@ -1,16 +1,19 @@
 # v3.2 — Daily Routine phone push reminders.
-# Every few minutes: read push.json from the PRIVATE data repo and send the reminders that are due.
+# v3.3: starts every 30 minutes, reads push.json from the PRIVATE data repo, then waits inside the run and sends
+# each reminder at (time − "send minutes early"). Each run also covers 20 extra minutes in case GitHub starts the next one late.
 # Set-up (once): app repo → Settings → Secrets and variables → Actions
 #   Secrets:   VAPID_PRIVATE_KEY (Settings → Reminders → Make push keys), PUSH_DATA_TOKEN (read-only token for the data repo)
 #   Variables: PUSH_DATA_REPO (owner/name), PUSH_DATA_FILE (e.g. push.json), PUSH_DATA_BRANCH (e.g. main)
 # Until those are set the job just says "not set up yet" and stops.
-# To run less often, change the cron below (e.g. '*/20 * * * *') AND set the variable PUSH_EVERY_MIN to the same number.
+# To change how often it starts, edit the cron below AND set the variable PUSH_EVERY_MIN to the same gap (minutes).
+# Optional variables: PUSH_OVERLAP_MIN (default 20), PUSH_LATE_OK_MIN (default 30).
 # Note: GitHub can start scheduled runs late (often a few minutes, sometimes more); the app's "send minutes early" setting covers that.
 name: Push reminders
 
 on:
   schedule:
-    - cron: '*/5 * * * *'
+    # - cron: '*/5 * * * *'   (v3.2: every 5 minutes)
+    - cron: '13,43 * * * *'   # v3.3: every 30 minutes, off the busy :00/:30 marks
   workflow_dispatch:
     inputs:
       test:
@@ -28,7 +31,8 @@ permissions:
 jobs:
   send:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # timeout-minutes: 5  (v3.2)
+    timeout-minutes: 90   # v3.3: a run waits up to ~50 min for its reminders
     steps:
       - uses: actions/checkout@v4
         with:
@@ -53,6 +57,8 @@ jobs:
           PUSH_DATA_FILE: ${{ vars.PUSH_DATA_FILE }}
           PUSH_DATA_BRANCH: ${{ vars.PUSH_DATA_BRANCH }}
           PUSH_EVERY_MIN: ${{ vars.PUSH_EVERY_MIN }}
+          PUSH_OVERLAP_MIN: ${{ vars.PUSH_OVERLAP_MIN }}
+          PUSH_LATE_OK_MIN: ${{ vars.PUSH_LATE_OK_MIN }}
           PUSH_TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.test }}
           APP_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
       - name: Save sent list
