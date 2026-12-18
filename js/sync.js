@@ -63,6 +63,24 @@
     return (await res.json()).content.sha;
   }
 
+  // v3.2: read/write another JSON file next to the data file (used by push.js for push.json)
+  function siblingPath(name) { const p = cfg().path.split('/'); p[p.length - 1] = name; return p.join('/'); }
+  function fileUrl(path) { const s = cfg(); return `${C.GITHUB_API}/repos/${encodeURIComponent(s.owner)}/${encodeURIComponent(s.repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}`; }
+  async function getFile(path) {
+    const res = await fetch(fileUrl(path) + '?ref=' + encodeURIComponent(cfg().branch), { headers: headers(), cache: 'no-store' });
+    if (res.status === 404) return { data: null, sha: '' };
+    if (!res.ok) throw await explain(res);
+    const j = await res.json();
+    return { data: j.content ? JSON.parse(fromB64(j.content)) : null, sha: j.sha };
+  }
+  async function putFile(path, obj, curSha, message) {
+    const body = { message: message || `Update ${path}`, branch: cfg().branch, content: toB64(JSON.stringify(obj, null, 1)) };
+    if (curSha) body.sha = curSha;
+    const res = await fetch(fileUrl(path), { method: 'PUT', headers: Object.assign({ 'Content-Type': 'application/json' }, headers()), body: JSON.stringify(body) });
+    if (!res.ok) throw Object.assign(await explain(res), { status: res.status });
+    return (await res.json()).content.sha;
+  }
+
   function setStatus(err) {
     const s = cfg(); s.lastError = err ? err.message : ''; if (!err) s.lastSync = Date.now();
     DR.store.persistLocal();
@@ -129,5 +147,6 @@
     auto();
   }
 
-  DR.sync = { init, syncNow, test, ready, flush };
+  // DR.sync = { init, syncNow, test, ready, flush };
+  DR.sync = { init, syncNow, test, ready, flush, siblingPath, getFile, putFile, cfg }; // v3.2
 })();

@@ -12,8 +12,11 @@
   const permission = () => (supported() ? Notification.permission : 'unsupported');
 
   // Today's reminders: timed items, plus a section reminder for its untimed items (same as the .ics file).
-  function todayList() {
-    const st = DR.store, k = st.today(), S = st.S(), out = [];
+  // function todayList() {
+  //   const st = DR.store, k = st.today(), S = st.S(), out = [];  (v1.4)
+  function todayList() { return listFor(DR.store.today()); }
+  function listFor(k) { // v3.2: any day (push plan uses the next days)
+    const st = DR.store, S = st.S(), out = [];
     const minus = (t, m) => { const [H, M] = t.split(':').map(Number); const x = H * 60 + M - m; if (x < 0) return null; return DR.pad(Math.floor(x / 60)) + ':' + DR.pad(x % 60); };
     // for (const s of st.sections()) {  (v1.6)
     for (const s of st.sectionsFor(k)) { // v1.7: weekend times, section days
@@ -41,6 +44,7 @@
   function schedule() {
     clearTimeout(timer); timer = 0;
     if (!cfg().enabled || permission() !== 'granted' || DR.store.demo) return;
+    if (DR.push && DR.push.on()) return; // v3.2: phone push sends these — no double reminders
     const k = DR.store.today(), hm = DR.nowHM();
     const next = todayList().find((r) => r.at >= hm && !shown.has(k + '|' + r.at + '|' + r.title) && r.items.some((i) => !DR.store.isDone(k, i)));
     if (!next) return;
@@ -69,5 +73,6 @@
 
   function init() { schedule(); }
 
-  DR.notify = { init, schedule, enable, disable, test, permission, supported, nextInfo };
+  // DR.notify = { init, schedule, enable, disable, test, permission, supported, nextInfo };
+  DR.notify = { init, schedule, enable, disable, test, permission, supported, nextInfo, listFor, show }; // v3.2
 })();

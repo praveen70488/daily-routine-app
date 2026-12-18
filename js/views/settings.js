@@ -299,7 +299,47 @@
         on ? h('button.btn.ghost', { type: 'button', onclick: () => { N.disable(); DR.app.render(); } }, 'Turn off')
            // v2.4: : h('button.btn', { type: 'button', onclick: async () => { try { await N.enable(); DR.toast('Notifications on', 'ok'); } catch (e) { DR.toast(e.message, 'err'); } DR.app.render(); } }, 'Turn on notifications'),
            : h('button.btn', { type: 'button', onclick: async () => { try { await N.enable(); DR.toast(DR.coach.t('say.notifOn'), 'ok'); } catch (e) { DR.toast(e.message, 'err'); } DR.app.render(); } }, 'Turn on notifications'),
-        on ? h('button.btn.ghost', { type: 'button', onclick: () => N.test().catch((e) => DR.toast(e.message, 'err')) }, 'Send test') : null));
+        on ? h('button.btn.ghost', { type: 'button', onclick: () => N.test().catch((e) => DR.toast(e.message, 'err')) }, 'Send test') : null),
+      pushPart()); // v3.2
+  }
+
+  // ---------- v3.2 Phone push (arrives even when the app is closed; sent by a GitHub Action) ----------
+  let newPrivKey = ''; // shown once after making keys; kept only in memory
+  function pushPart() {
+    const P = DR.push, S = DR.store.S();
+    if (!P) return null;
+    const info = P.setupInfo(), L = DR.store.local.push, syncOn = DR.sync.ready();
+    const copy = (text) => navigator.clipboard.writeText(text).then(() => DR.toast(DR.coach.t('say.pushCopied'), 'ok'), () => DR.toast(text, 'info'));
+    const val = (label, text) => h('p.push-val', null, label + ': ', h('code', null, text || '—'), text ? h('button.btn.small.ghost', { type: 'button', onclick: () => copy(text) }, 'Copy') : null);
+    const status = !P.supported() ? 'Not supported in this browser' : L.on ? 'ON on this phone' : 'OFF on this phone';
+    return h('div.push-part', null,
+      h('h3.sub', null, '3. Phone push — even when the app is closed (v3.2)'),
+      h('p.muted', null, 'A free GitHub Action checks every few minutes and sends due reminders to this phone\'s notification bar. GitHub\'s timer can run late, so pushes are sent a few minutes early. Needs GitHub sync on. Full steps: Help → "Phone push set-up".'),
+      h('p', null, 'Status: ', h('b', null, status), L.lastError ? h('span.muted', null, ' · last error: ' + L.lastError) : null,
+        L.lastPlan ? h('span.muted', null, ' · list updated ' + new Date(L.lastPlan).toLocaleString()) : null),
+      !syncOn ? h('p.warn-text', null, '⚠️ Turn on GitHub sync first (Settings → Sync).') : null,
+      field('Send push minutes early', settingInput('pushLead', { type: 'number', min: 0, max: 30 }, num(0, 30)), 'GitHub runs the check about every 5 minutes and is sometimes late — 5 is a good start.'),
+      h('div.btn-row', null,
+        h('button.btn.small' + (S.pushKey ? '.ghost' : ''), { type: 'button', onclick: async () => {
+          if (S.pushKey && !(await DR.confirmDialog('Make new push keys?', 'The old private key stops working. You must paste the new one into GitHub and turn push on again on every phone.', 'Make new keys'))) return;
+          try { newPrivKey = await P.makeKeys(); DR.toast(DR.coach.t('say.pushKeyMade'), 'ok'); } catch (e) { DR.toast(e.message, 'err'); }
+          DR.app.render();
+        } }, S.pushKey ? 'Make new push keys' : '🔑 Make push keys'),
+        S.pushKey ? h('span.muted.small', null, 'Key ready ✓') : null),
+      newPrivKey ? h('div.push-secret.card', null,
+        h('p', null, h('b', null, 'Private key — copy it now. It is shown only once and is not saved anywhere by the app.')),
+        val('VAPID_PRIVATE_KEY', newPrivKey),
+        h('button.btn.small', { type: 'button', onclick: () => { newPrivKey = ''; DR.app.render(); } }, 'I saved it in GitHub — hide')) : null,
+      h('details.push-gh', null, h('summary', null, 'Values for GitHub (copy into the app repo settings)'),
+        info.appRepo ? h('p.muted.small', null, 'App repo: ', h('code', null, info.appRepo), ' → Settings → Secrets and variables → Actions.') : null,
+        h('p.small', null, h('b', null, 'Variables:')),
+        val('PUSH_DATA_REPO', info.dataRepo), val('PUSH_DATA_FILE', info.file), val('PUSH_DATA_BRANCH', info.branch),
+        h('p.small', null, h('b', null, 'Secrets:'), ' VAPID_PRIVATE_KEY (from "Make push keys"), PUSH_DATA_TOKEN (a read-only token for the data repo).')),
+      h('div.btn-row', null,
+        L.on ? h('button.btn.ghost', { type: 'button', onclick: async () => { await P.disable(); DR.toast(DR.coach.t('say.pushOff'), 'ok'); DR.app.render(); } }, 'Turn off push')
+             : h('button.btn', { type: 'button', disabled: !P.supported(), onclick: async (e) => { e.target.disabled = true; try { await P.enable(); DR.toast(DR.coach.t('say.pushOn'), 'ok'); } catch (err) { DR.toast(err.message, 'err'); } DR.app.render(); } }, '🔔 Turn on push on this phone'),
+        L.on ? h('button.btn.ghost', { type: 'button', onclick: async () => { try { await P.publish({ force: true }); DR.toast(DR.coach.t('say.pushSaved'), 'ok'); } catch (err) { DR.toast(DR.coach.t('say.pushFail', { err: err.message }), 'err'); } DR.app.render(); } }, 'Update reminder list now') : null),
+      h('p.muted.small', null, 'Test: on GitHub open the app repo → Actions → "Push reminders" → Run workflow. A test push arrives in about a minute.'));
   }
   /* v1.3 Reminders:
   function reminders() {

@@ -1,0 +1,63 @@
+# v3.2 — Daily Routine phone push reminders.
+# Every few minutes: read push.json from the PRIVATE data repo and send the reminders that are due.
+# Set-up (once): app repo → Settings → Secrets and variables → Actions
+#   Secrets:   VAPID_PRIVATE_KEY (Settings → Reminders → Make push keys), PUSH_DATA_TOKEN (read-only token for the data repo)
+#   Variables: PUSH_DATA_REPO (owner/name), PUSH_DATA_FILE (e.g. push.json), PUSH_DATA_BRANCH (e.g. main)
+# Until those are set the job just says "not set up yet" and stops.
+# To run less often, change the cron below (e.g. '*/20 * * * *') AND set the variable PUSH_EVERY_MIN to the same number.
+# Note: GitHub can start scheduled runs late (often a few minutes, sometimes more); the app's "send minutes early" setting covers that.
+name: Push reminders
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+    inputs:
+      test:
+        description: 'Send a test notification to every phone now'
+        type: boolean
+        default: true
+
+concurrency:
+  group: push-reminders
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: .github/scripts
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install web-push
+        run: npm install --no-save --no-package-lock --silent web-push@3
+      - name: Restore sent list
+        uses: actions/cache/restore@v4
+        with:
+          path: push-state.json
+          key: push-state-${{ github.run_id }}
+          restore-keys: push-state-
+      - name: Send due reminders
+        run: node .github/scripts/push-send.mjs
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          PUSH_DATA_TOKEN: ${{ secrets.PUSH_DATA_TOKEN }}
+          PUSH_DATA_REPO: ${{ vars.PUSH_DATA_REPO }}
+          PUSH_DATA_FILE: ${{ vars.PUSH_DATA_FILE }}
+          PUSH_DATA_BRANCH: ${{ vars.PUSH_DATA_BRANCH }}
+          PUSH_EVERY_MIN: ${{ vars.PUSH_EVERY_MIN }}
+          PUSH_TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.test }}
+          APP_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+      - name: Save sent list
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: push-state.json
+          key: push-state-${{ github.run_id }}

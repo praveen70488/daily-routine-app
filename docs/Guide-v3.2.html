@@ -6,7 +6,7 @@
 <meta name="copyright" content="© 2026 Praveen Sharma">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Daily Routine — User Guide v3.1</title>
+<title>Daily Routine — User Guide v3.2</title>
 <style>
   :root { color-scheme: light dark; --accent: #2370cd; --bg: light-dark(#fff, #121418); --side: light-dark(#f3f5f9, #1a1d23);
     --text: light-dark(#16191e, #e7eaf0); --muted: light-dark(#5b6472, #9aa3b2); --line: light-dark(#dfe3ea, #2f3440); --note: light-dark(#fff7e6, #2b2414); }
@@ -48,7 +48,7 @@
 <button class="menu-btn" type="button" aria-expanded="false" aria-controls="toc">☰ Menu</button>
 <nav id="toc" aria-label="Guide sections">
   <h2>Daily Routine</h2>
-  <p>User Guide v3.1</p>
+  <p>User Guide v3.2</p>
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-lang="en" aria-pressed="true">English</button>
     <button type="button" data-lang="hi" aria-pressed="false">Hinglish</button>
@@ -62,6 +62,7 @@
   <a href="#use">7. Daily use</a>
   <a href="#settings">8. Settings reference</a>
   <a href="#reminders">9. Reminders</a>
+  <a href="#push">9a. Phone push set-up</a>
   <a href="#backup">10. Backup &amp; restore</a>
   <a href="#own">11. Your own copy / run locally</a>
   <a href="#security">12. Security &amp; privacy</a>
@@ -332,6 +333,42 @@
 </div>
 
 <!-- 10 -->
+<h2 id="push">9a. Phone push set-up (v3.2)</h2>
+<div class="en">
+  <p>Reminders in the notification bar (with a pop-up) even when the app is closed. A free GitHub Action checks about every 5 minutes and sends what is due. GitHub's timer can run late, so pushes are sent a few minutes early (Settings → <b>Send push minutes early</b>, default 5). Reminders up to 30 minutes late are still sent; items you already ticked are skipped. One-time set-up, about 10 minutes:</p>
+  <ol>
+    <li><b>GitHub sync must be on</b> (section 5) — the reminder list is saved in your private data repo as <code>push.json</code>.</li>
+    <li>App → <b>Routine</b> tab → Reminders → <b>3. Phone push</b> → tap <b>🔑 Make push keys</b>. Copy the <b>private key</b> shown (it is shown only once).</li>
+    <li>Make a read-only token: github.com → your photo → <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>. Repository access: <b>Only select repositories</b> → your <b>data</b> repo. Permissions → <b>Contents: Read-only</b>. Generate and copy it.</li>
+    <li>Open the <b>app</b> repo (the public one with the website) → <b>Settings → Secrets and variables → Actions</b>.
+      <ul>
+        <li><b>Secrets</b> tab → New repository secret: <code>VAPID_PRIVATE_KEY</code> = the private key; <code>PUSH_DATA_TOKEN</code> = the token.</li>
+        <li><b>Variables</b> tab → New repository variable: <code>PUSH_DATA_REPO</code>, <code>PUSH_DATA_FILE</code>, <code>PUSH_DATA_BRANCH</code> — copy the values from the app (Reminders → "Values for GitHub").</li>
+      </ul></li>
+    <li>Back in the app tap <b>🔔 Turn on push on this phone</b> → Allow. Do this on each phone you want reminders on.</li>
+    <li>Test: app repo → <b>Actions</b> → <b>Push reminders</b> → <b>Run workflow</b>. A test notification arrives in about a minute. (If Actions asks, enable workflows first.)</li>
+    <li>For the pop-up: Android → long-press the Daily Routine icon → App info → <b>Notifications</b> → turn on <b>Pop on screen</b> / sound.</li>
+  </ol>
+  <p><b>Good to know:</b> open the app at least once a week (the list covers the next 7 days and refreshes itself when you open the app or change the routine). On iPhone, push works only for the app added to the Home Screen (iOS 16.4+). Made new keys? Paste the new private key into GitHub and turn push on again on every phone. To run less often, edit <code>.github/workflows/push-reminders.yml</code> (cron) and set the variable <code>PUSH_EVERY_MIN</code> to the same number — pushes then come up to half that time early or late. Public repos get scheduled Actions free; GitHub pauses schedules after 60 days without any repo activity (re-enable in the Actions tab).</p>
+</div>
+<div class="hi">
+  <p>App band ho tab bhi notification bar mein (pop-up ke saath) reminder. Ek free GitHub Action har ~5 minute check karta hai aur jo due hai wo bhejta hai. GitHub ka timer kabhi late chalta hai, isliye push kuch minute <b>pehle</b> bheja jaata hai (Settings → <b>Send push minutes early</b>, default 5). 30 minute tak late reminder bhi bheja jaata hai; jo item tick ho chuka hai uska reminder nahi aata. Ek baar ka set-up, lagbhag 10 minute:</p>
+  <ol>
+    <li><b>GitHub sync on hona chahiye</b> (section 5) — reminder list aapke private data repo mein <code>push.json</code> naam se save hoti hai.</li>
+    <li>App → <b>Routine</b> tab → Reminders → <b>3. Phone push</b> → <b>🔑 Make push keys</b> dabao. Jo <b>private key</b> dikhe use copy karo (sirf ek baar dikhti hai).</li>
+    <li>Read-only token banao: github.com → apni photo → <b>Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token</b>. Repository access: <b>Only select repositories</b> → apna <b>data</b> repo. Permissions → <b>Contents: Read-only</b>. Generate karke copy karo.</li>
+    <li><b>App</b> repo (public wala, jisme website hai) kholo → <b>Settings → Secrets and variables → Actions</b>.
+      <ul>
+        <li><b>Secrets</b> tab → New repository secret: <code>VAPID_PRIVATE_KEY</code> = private key; <code>PUSH_DATA_TOKEN</code> = token.</li>
+        <li><b>Variables</b> tab → New repository variable: <code>PUSH_DATA_REPO</code>, <code>PUSH_DATA_FILE</code>, <code>PUSH_DATA_BRANCH</code> — values app se copy karo (Reminders → "Values for GitHub").</li>
+      </ul></li>
+    <li>App mein wapas <b>🔔 Turn on push on this phone</b> → Allow. Har us phone par karo jahan reminder chahiye.</li>
+    <li>Test: app repo → <b>Actions</b> → <b>Push reminders</b> → <b>Run workflow</b>. Lagbhag 1 minute mein test notification aayega. (Actions pooche to pehle workflows enable karo.)</li>
+    <li>Pop-up ke liye: Android → Daily Routine icon long-press → App info → <b>Notifications</b> → <b>Pop on screen</b> / sound on karo.</li>
+  </ol>
+  <p><b>Dhyan rahe:</b> hafte mein kam se kam ek baar app kholo (list agle 7 din ki hoti hai aur app kholne ya routine badalne par apne aap update hoti hai). iPhone par push sirf Home Screen wali app mein chalta hai (iOS 16.4+). Nayi keys banayi? Nayi private key GitHub mein daalo aur har phone par push dobara on karo. Kam baar chalana hai to <code>.github/workflows/push-reminders.yml</code> mein cron badlo aur variable <code>PUSH_EVERY_MIN</code> mein wahi number daalo — tab push us time ke aadhe tak pehle/late aa sakta hai. Public repo mein scheduled Actions free hain; 60 din tak repo mein koi activity na ho to GitHub schedule rok deta hai (Actions tab se dobara on karo).</p>
+</div>
+
 <h2 id="backup">10. Backup &amp; restore</h2>
 <div class="en">
   <ul>

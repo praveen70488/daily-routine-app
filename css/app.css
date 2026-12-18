@@ -697,6 +697,13 @@ body:has(> .bot) .greet-line { padding-inline-end: 84px; } /* keep the line clea
 .plus-one { position: fixed; z-index: 73; pointer-events: none; translate: -50% -50%; font-weight: 800; color: var(--accent-ink); animation: plus-one .9s ease-out forwards; }
 @keyframes plus-one { 0% { transform: scale(.6); opacity: 0; } 20% { transform: scale(1.2); opacity: 1; } 100% { transform: translateY(-50px) scale(1); opacity: 0; } }
 
+/* v3.2: phone push settings */
+.push-part { margin-top: 12px; display: grid; gap: 8px; }
+.push-val { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .85rem; }
+.push-val code { overflow-wrap: anywhere; min-inline-size: 0; max-inline-size: 100%; }
+.push-secret { border: 2px solid var(--accent); padding: 10px; }
+.warn-text { color: var(--warn, #b45309); }
+
 /* v3.0: Install app bar (browser only) */
 .install-bar { position: fixed; z-index: 45; left: 12px; right: 12px; bottom: calc(var(--nav-h, 76px) + 12px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px;
   padding: 12px 14px; border-radius: 16px; background: var(--surface); border: 2px solid var(--accent); box-shadow: var(--shadow); animation: pop .3s ease both; }

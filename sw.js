@@ -3,7 +3,7 @@
 importScripts('js/config.js');
 const CACHE = self.DR.CONFIG.CACHE_PREFIX + self.DR.CONFIG.APP_VERSION;
 const SHELL = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png',
-  'js/config.js', 'js/util.js', 'js/store.js', 'js/sync.js', 'js/lock.js', 'js/notify.js', 'js/coach.js', 'js/run.js', 'js/bot.js', 'js/variety.js', 'js/sound.js', 'js/install.js',
+  'js/config.js', 'js/util.js', 'js/store.js', 'js/sync.js', 'js/lock.js', 'js/notify.js', 'js/coach.js', 'js/run.js', 'js/bot.js', 'js/variety.js', 'js/sound.js', 'js/install.js', 'js/push.js',
   'js/views/today.js', 'js/views/month.js', 'js/views/stats.js', 'js/views/settings.js', 'js/views/help.js', 'js/app.js', 'icons/apple-touch-icon.png',
   'docs/Guide-v' + self.DR.CONFIG.APP_VERSION + '.html'];
 
@@ -22,6 +22,16 @@ self.addEventListener('fetch', (e) => {
     if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
     return res;
   }).catch(() => caches.match(req, { ignoreSearch: true }).then((r) => r || caches.match('index.html'))));
+});
+
+// v3.2: push from the GitHub Action (arrives even when the app is closed)
+self.addEventListener('push', (e) => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch (err) { d = { title: 'Daily Routine', body: e.data ? e.data.text() : '' }; }
+  const opt = { body: d.body || '', tag: d.tag || self.DR.CONFIG.NOTIFY_TAG, renotify: true, icon: 'icons/icon-192.png', badge: 'icons/icon-192.png',
+    data: { url: './#today', k: d.k, ids: d.ids || [] } };
+  if (d.ids && d.ids.length) opt.actions = [{ action: 'done', title: d.doneText || '✓ Mark done' }];
+  e.waitUntil(self.registration.showNotification(d.title || 'Daily Routine', opt));
 });
 
 // v1.4: tapping a reminder notification opens (or focuses) the app on Today.

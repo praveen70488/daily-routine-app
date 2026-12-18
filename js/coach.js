@@ -65,6 +65,12 @@
       pictureTitle: "{name} ki progress",
       // v2.5: every app message, in a friendly human voice. {vars} are filled in; an array = one picked at random.
       say: {
+        pushNoSupport: 'Ye browser push notification support nahi karta. iPhone par pehle app ko Home Screen par add karo (iOS 16.4+).',
+        pushNoKey: 'Pehle "🔑 Make push keys" dabao', pushNoSync: 'Pehle GitHub sync on karo (Settings → Sync) — push ki list wahi save hoti hai 🔄',
+        pushDenied: 'Notification ki permission nahi mili. Browser/app settings mein Notifications allow karo 🔔',
+        pushOn: '🔔 Push on! App band ho tab bhi reminder aayega (GitHub set-up poora hona chahiye)', pushOff: 'Push band kar diya 🔕',
+        pushSaved: '📤 Reminder list GitHub par update ho gayi ✓', pushFail: 'Push update nahi hua: {err}', pushCopied: 'Copy ho gaya 📋',
+        pushKeyMade: '🔑 Nayi keys ban gayi — private key abhi GitHub secret mein daal do',
         tick: ['✓ {item} — badhiya! 👏', '✓ {item} — ho gaya, {name}! 💪', '✓ {item} — ek aur done 🔥', '✓ {item} — wah! 🌟'],
         untick: ['↩️ {item} — koi baat nahi, baad mein kar lena 🙂', '↩️ {item} hata diya'],
         count: ['{item}: {v} {unit} — chalte raho! 💧', '{item}: {v} {unit} 👍', '{item}: {v} {unit} — badhiya {name}!'],
@@ -171,6 +177,12 @@
       pictureTitle: "{name}'s progress",
       // v2.5: every app message, in a friendly human voice.
       say: {
+        pushNoSupport: 'This browser does not support push notifications. On iPhone, add the app to the Home Screen first (iOS 16.4+).',
+        pushNoKey: 'Tap "Make push keys" first 🔑', pushNoSync: 'Turn on GitHub sync first (Settings → Sync) — the push list is saved there 🔄',
+        pushDenied: 'Notification permission was not given. Allow notifications in the browser/app settings 🔔',
+        pushOn: '🔔 Push is on! Reminders come even when the app is closed (finish the GitHub set-up)', pushOff: 'Push turned off 🔕',
+        pushSaved: '📤 Reminder list updated on GitHub ✓', pushFail: 'Push update failed: {err}', pushCopied: 'Copied 📋',
+        pushKeyMade: '🔑 New keys made — put the private key into the GitHub secret now',
         tick: ['✓ {item} — nice! 👏', '✓ {item} — done, {name}! 💪', '✓ {item} — one more down 🔥', '✓ {item} — great! 🌟'],
         untick: ["↩️ {item} — no worries, do it later 🙂", '↩️ {item} unticked'],
         count: ['{item}: {v} {unit} — keep going! 💧', '{item}: {v} {unit} 👍', '{item}: {v} {unit} — nice, {name}!'],

@@ -123,6 +123,11 @@ The user approved all 9 suggestions plus putting back "Go to list". They are spl
 ## v2.9 — DONE (user screenshots at 12 AM)
 - Today follows the new day at midnight; weekly item shows a 'Done this week' chip instead of a strike; Buddy tucks into the edge while scrolling; night greeting 'Raat ka check-in' instead of 'Good night'; step modes Normal (default) / Strict — strict + GPS cap indoors stopped counting.
 
+## v3.2 — DONE (needs your GitHub set-up)
+- Phone push via GitHub Actions (option A): push.js, sw push handler, Settings → Routine → Reminders → 3. Phone push, workflow + sender script, guide section 9a with set-up steps.
+- Runs every 5 min; pushes go `pushLead` (default 5) min early; interval can be changed (cron + `PUSH_EVERY_MIN`).
+- In-app timer reminders pause on a phone where push is on (no double reminders).
+
 ## v3.1 — DONE
 - Buddy voice: picks a Hindi/Indian-English voice, waits after cancel (Chrome Android was silent), Settings → Test Buddy 🔊. Voice needs Settings → Buddy sound → Speaks aloud.
 - Double tap on Buddy: no double message, goes home, speaks inside the greeting line.

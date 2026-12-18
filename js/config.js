@@ -19,7 +19,8 @@
     // APP_VERSION: '2.1',
     // APP_VERSION: '2.2',
     // APP_VERSION: '3.0',
-    APP_VERSION: '3.1',
+    // APP_VERSION: '3.1',
+    APP_VERSION: '3.2',
     // APP_VERSION: '2.9',
     // APP_VERSION: '2.8',
     // APP_VERSION: '2.7',
@@ -45,6 +46,11 @@
     BACK_EXIT_MS: 3500,               // v3.0: press Back twice within this time to leave the app (matches the longer message)
     INPUT_SAVE_MS: 500,               // text fields save this long after you stop typing
     KEEPALIVE_MAX_BYTES: 60000,       // sync upload may finish after the app closes if smaller than this
+    PUSH_FILE: 'push.json',           // v3.2: push file saved next to the sync data file (read by the GitHub Action)
+    PUSH_PLAN_DAYS: 7,                // v3.2: reminders planned ahead (open the app at least once in this many days)
+    PUSH_REPLAN_HOURS: 6,             // v3.2: refresh the plan at most this often when nothing changed
+    PUSH_PUBLISH_DEBOUNCE_MS: 5000,   // v3.2: wait after routine edits before uploading the plan
+    PUSH_WORKFLOW_FILE: 'push-reminders.yml', // v3.2: GitHub Action that sends the pushes
     NOTIFY_TAG: 'dr-reminder',        // app notifications replace each other instead of piling up
     TICK_ANIM_MS: 400,                // v1.5: slide-up time of one ticker step (keep in step with .ticker CSS)
     HAPTIC_MS: 15,                    // v1.6: vibration length on tick
@@ -181,6 +187,7 @@
       lastSync: 0,
       lastError: '',
     },
+    push: { on: false, endpoint: '', lastPlan: 0, planHash: '', lastError: '' }, // v3.2: push on this device
     pinHash: '',
     pinSalt: '',
     // ui: { gridMode: 'month', rangeStart: '', rangeEnd: '' }, // Grid tab choices on this device  (v1.6)
@@ -217,7 +224,9 @@
     goalPercent: 80,        // a day counts toward the streak at or above this %
     accent: '#2370cd',
     fontScale: 100,         // percent
-    reminderMinutes: 5,     // calendar (.ics) alarm, minutes before
+    reminderMinutes: 5,
+    pushKey: '',            // v3.2: public push key (made in Settings; the private half goes into a GitHub secret)
+    pushLead: 5,            // v3.2: send pushes this many minutes earlier (GitHub's timer runs late)     // calendar (.ics) alarm, minutes before
     autoLockMinutes: 5,     // PIN lock after the app is hidden this long (0 = every time)
     highlightCurrent: true, // highlight the section whose time is now
     timeFormat: '12h',      // '12h' (4:00 AM) or '24h' (04:00)

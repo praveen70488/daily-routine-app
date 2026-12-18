@@ -495,6 +495,7 @@
     render();
     DR.sync.init();
     if (DR.notify) DR.notify.init();
+    if (DR.push) DR.push.init(); // v3.2: phone push (app closed too)
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('sw.js').catch((e) => console.warn('SW not registered', e));
     }
