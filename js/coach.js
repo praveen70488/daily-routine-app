@@ -75,6 +75,7 @@
       pictureTitle: "{name} ki progress",
       // v2.5: every app message, in a friendly human voice. {vars} are filled in; an array = one picked at random.
       say: {
+        fallClear: '⏩ Hatao', 
         pushNoSupport: 'Ye browser push notification support nahi karta. iPhone par pehle app ko Home Screen par add karo (iOS 16.4+).',
         pushNoKey: 'Pehle "🔑 Make push keys" dabao', pushNoSync: 'Pehle GitHub sync on karo (Settings → Sync) — push ki list wahi save hoti hai 🔄',
         pushDenied: 'Notification ki permission nahi mili. Browser/app settings mein Notifications allow karo 🔔',
@@ -197,6 +198,7 @@
       pictureTitle: "{name}'s progress",
       // v2.5: every app message, in a friendly human voice.
       say: {
+        fallClear: '⏩ Clear', 
         pushNoSupport: 'This browser does not support push notifications. On iPhone, add the app to the Home Screen first (iOS 16.4+).',
         pushNoKey: 'Tap "Make push keys" first 🔑', pushNoSync: 'Turn on GitHub sync first (Settings → Sync) — the push list is saved there 🔄',
         pushDenied: 'Notification permission was not given. Allow notifications in the browser/app settings 🔔',

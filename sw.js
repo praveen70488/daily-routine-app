@@ -3,7 +3,7 @@
 importScripts('js/config.js');
 const CACHE = self.DR.CONFIG.CACHE_PREFIX + self.DR.CONFIG.APP_VERSION;
 const SHELL = ['./', 'index.html', 'css/app.css', 'manifest.webmanifest', 'icons/icon.svg', 'icons/icon-192.png',
-  'js/config.js', 'js/util.js', 'js/store.js', 'js/sync.js', 'js/lock.js', 'js/notify.js', 'js/coach.js', 'js/run.js', 'js/bot.js', 'js/variety.js', 'js/sound.js', 'js/install.js', 'js/push.js', 'js/ninja.js',
+  'js/config.js', 'js/util.js', 'js/store.js', 'js/sync.js', 'js/lock.js', 'js/notify.js', 'js/coach.js', 'js/run.js', 'js/bot.js', 'js/variety.js', 'js/sound.js', 'js/install.js', 'js/push.js', 'js/ninja.js', 'js/ninja-sound.js',
   'js/views/today.js', 'js/views/month.js', 'js/views/stats.js', 'js/views/settings.js', 'js/views/help.js', 'js/app.js', 'icons/apple-touch-icon.png',
   'docs/Guide-v' + self.DR.CONFIG.APP_VERSION + '.html'];
 

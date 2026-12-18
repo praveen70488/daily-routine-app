@@ -61,6 +61,10 @@
       h('label.check', null, settingInput('botDance', { type: 'checkbox' }), ' Buddy dances on achievements 💃'), // v3.0
       h('label.check', null, settingInput('danceMusic', { type: 'checkbox' }), ' …with a short light tune 🎶'), // v3.0
       h('label.check', null, settingInput('petalTouch', { type: 'checkbox' }), ' Touch falling petals to burst them 🌸'), // v3.0
+      h('label.check', null, settingInput('tapSound', { type: 'checkbox' }), ' …with a different sound on every tap (notes go up, like a tune) 🎵'), // v3.5
+      field('Falling speed', h('select', { onchange: (e) => DR.store.setSetting('fallSpeed', e.target.value) },
+        [['slow', 'Slow motion (time to tap)'], ['normal', 'Normal'], ['fast', 'Fast']].map(([v, t]) => h('option', { value: v, selected: (S.fallSpeed || 'slow') === v }, t))),
+        'While they fall, a "⏩ Clear" button finishes them at once.'), // v3.5
       h('label.check', null, settingInput('installBar', { type: 'checkbox' }), ' Show the "Install app" bar when opened in a browser 📲'), // v3.0
       // v2.8: fresh quotes from the internet (kept on this device for offline use)
       h('label.check', null, settingInput('onlineQuotes', { type: 'checkbox' }), ' Fresh quotes from the internet for Buddy 💬 (only when online; saved for offline)'),
@@ -132,6 +136,8 @@
       // field('Theme', theme, 'Saved on this device only.'),  (v1.2)
       field('Theme', theme, `Saved on this device only. ${DR.CONFIG.NINJA.NAME} has its own neon-green colours (the accent below is not used there).`), // v3.4
       h('label.check', null, settingInput('ninjaRain', { type: 'checkbox' }), ` Code rain in the background (${DR.CONFIG.NINJA.NAME} only; off when the phone asks for less motion)`), // v3.4
+      h('label.check', null, settingInput('ninjaSound', { type: 'checkbox' }), ` Hacker sounds in the background 🎧 (${DR.CONFIG.NINJA.NAME} only; endless random typing, beeps, modem, glitch, sonar — starts after your next tap)`), // v3.5
+      field('Hacker sound volume %', settingInput('ninjaSoundVol', { type: 'range', min: 0, max: 100, step: 5 }, num(0, 100)), 'Gets quieter while Buddy speaks and stops when the app is hidden.'), // v3.5
       swatches,
       field('Or pick any colour' + custom, settingInput('accent', { type: 'color' }), 'Very dark or very light colours make buttons hard to read — the ready-made ones above are safe.'),
       field('Text size %', settingInput('fontScale', { type: 'number', min: 80, max: 140, step: 5 }, num(80, 140))),

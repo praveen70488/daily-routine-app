@@ -22,7 +22,8 @@
     // APP_VERSION: '3.1',
     // APP_VERSION: '3.2',
     // APP_VERSION: '3.3',
-    APP_VERSION: '3.4',
+    // APP_VERSION: '3.4',
+    APP_VERSION: '3.5',
     // APP_VERSION: '2.9',
     // APP_VERSION: '2.8',
     // APP_VERSION: '2.7',
@@ -165,6 +166,16 @@
       CELEBRATE_ITEMS: ['0', '1', '0', '1', '</>', '{ }', '✓', '⚡', '🥷', '💾'], // falling pieces on achievements
       PETAL_HUES: [120, 135, 150],     // green petals
       BOOT_TYPE_MS: 28,                // splash "booting…" typing speed per letter
+      SOUND: {                         // v3.5: background "hacker" sound (ninja-sound.js) — all made live, no files
+        MASTER: 0.6,                   // loudness at 100% volume
+        HUM: 0.035,                    // soft low background hum (0 = no hum)
+        DUCK: 0.3,                     // volume share while Buddy is speaking
+        GAP_MS: [1200, 4500],          // random pause between sound events
+        ROOT_HZ: 220,                  // notes come from this root…
+        SCALE: [0, 3, 5, 7, 10],       // …and this minor-pentatonic scale (semitones)
+        OCTAVES: 2,                    // how many octaves the beeps may use
+        WEIGHTS: { typing: 5, data: 4, glitch: 2, scan: 2, sonar: 2, modem: 1, access: 1 }, // how often each kind plays
+      },
     },
     SPLASH_MS: 1700,                  // v2.7: welcome animation length on app open (tap skips it)
     BOT_DANCE_MS: 3200,               // v3.0: Buddy dances this long in the middle of the screen on an achievement
@@ -182,6 +193,14 @@
     ],
     INSTALL_SNOOZE_MS: 86400000,      // v3.0: "Later" hides the install bar for a day
     INSTALL_SHOW_DELAY_MS: 2500,      // v3.0: show the install bar after the welcome animation
+    // PIECE_FALL_S: [7, 10.5],       // v3.5 draft: one fixed speed
+    FALL_SPEEDS: { slow: [7, 10.5], normal: [4, 6], fast: [2, 3.2] }, // v3.5: fall time (seconds) per Settings choice
+    FALL_RUSH_RATE: 6,                // v3.5: "⏩ Clear" button makes the pieces fall this many times faster
+    PIECE_DELAY_S: [0, 3],            // v3.5: pieces start at different moments
+    TAP_SOUNDS: ['pop', 'chime', 'bubble', 'sparkle', 'pluck', 'drop', 'bell', 'boing', 'coin', 'twinkle'], // v3.5: a different one each tap
+    TAP_SOUNDS_NINJA: ['blip', 'laser', 'coin', 'glitch', 'chime', 'zap'], // v3.5: digital set in Cyber Ninja
+    TAP_SCALE: [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24], // v3.5: each tap goes one note higher (pentatonic), so taps make a tune
+    TAP_ROOT_HZ: 523.25,              // v3.5: C5
     PIECE_SPARKS: 7,                  // v3.0: sparks when a falling petal/emoji is touched
     BOT_MINI_SCROLL: 140,             // v2.9: scrolled further than this → Buddy tucks into the edge (tap brings it back)
     BOT_BUBBLE_MIN_W: 170,            // v2.6: narrower space beside Buddy → the bubble goes above/below instead
@@ -223,9 +242,13 @@
     danceMusic: true,       // v3.0: …with a short light tune
     installBar: true,       // v3.0: show the 'Install app' bar when opened in a browser
     petalTouch: true,       // v3.0: falling petals/emojis burst when touched
+    tapSound: true,         // v3.5: a sound on each petal tap
+    fallSpeed: 'slow',      // v3.5: 'slow' | 'normal' | 'fast' falling petals
     onlineQuotes: true,     // v2.8: fetch fresh quotes when online (kept on this device for offline)
     splash: true,           // v2.7: animated welcome when the app opens
     ninjaRain: true,        // v3.4: code rain behind the Cyber Ninja theme
+    ninjaSound: false,      // v3.5: background hacker sound in the Cyber Ninja theme (off until you turn it on)
+    ninjaSoundVol: 40,      // v3.5: its volume, 0-100
     // botVoice: 'beep',    // v2.3: 'beep' | 'speak' (phone voice) | 'off'
     botVoice: 'speak',      // v3.3: Buddy reads its text aloud by default
     botVoiceV: 0,           // v3.3: one-time switch of the old 'beep' default to 'speak' (2 = done)

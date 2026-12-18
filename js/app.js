@@ -33,6 +33,7 @@
     document.querySelector('meta[name="color-scheme"]').content = cur === N ? 'dark' : cur ?? 'light dark';
     document.documentElement.classList.toggle('theme-ninja', cur === N);
     if (DR.ninja) DR.ninja.apply();
+    if (DR.ninjaSound) DR.ninjaSound.apply(); // v3.5
   }
   // Top-bar theme button (two-state): flips what you see now; going back to the system's choice clears the override.
   const sysDark = () => matchMedia('(prefers-color-scheme: dark)').matches;
@@ -216,9 +217,11 @@
     document.querySelectorAll('.confetti, .cheer').forEach((x) => x.remove());
     const box = DR.h('div.confetti', { 'aria-hidden': 'true' });
     const n = Math.round(rnd(C.CELEBRATE_PIECES[0], C.CELEBRATE_PIECES[1]));
+    const fall = C.FALL_SPEEDS[S.fallSpeed] || C.FALL_SPEEDS.slow; // v3.5
     for (let i = 0; i < n; i++) {
       const it = pick(items);
-      const st = { left: rnd(0, 100) + '%', '--d': rnd(0, 0.9).toFixed(2) + 's', '--t': rnd(2, 3.2).toFixed(2) + 's',
+      // const st = { left: rnd(0, 100) + '%', '--d': rnd(0, 0.9).toFixed(2) + 's', '--t': rnd(2, 3.2).toFixed(2) + 's',  (v2.0)
+      const st = { left: rnd(0, 100) + '%', '--d': rnd(C.PIECE_DELAY_S[0], C.PIECE_DELAY_S[1]).toFixed(2) + 's', '--t': rnd(fall[0], fall[1]).toFixed(2) + 's', // v3.5: speed from Settings (slow motion by default)
         '--x': rnd(-80, 80).toFixed(0) + 'px', '--r': rnd(-540, 540).toFixed(0) + 'deg', '--s': rnd(0.7, 1.4).toFixed(2), '--h': Math.floor(rnd(0, 360)), '--ph': pick((ninja ? C.NINJA.PETAL_HUES : C.PETAL_HUES) || [340]) }; // v2.8: --ph petal colour (v3.4: green in ninja)
       box.append(it === 'confetti' ? DR.h('i', { style: st }) : it === 'petal' ? DR.h('i.petal', { style: st }) : DR.h('i.emoji', { style: st }, it));
     }
@@ -228,9 +231,24 @@
     if (DR.bot) DR.bot.party(); // v3.0: Buddy dances in the middle with a tune (falls back to a jump)
     if (S.petalTouch) { box.classList.add('touchable'); box.addEventListener('pointerdown', burst); } // v3.0
     document.body.append(box, cheer);
-    setTimeout(() => { box.remove(); cheer.remove(); }, C.CELEBRATE_MS + 900);
+    // setTimeout(() => { box.remove(); cheer.remove(); }, C.CELEBRATE_MS + 900);  (v2.0)
+    tapN = 0; // v3.5: taps climb the scale again
+    setTimeout(() => cheer.remove(), C.CELEBRATE_MS + 900); // banner as before
+    // v3.5: pieces fall at the chosen speed; "⏩ Clear" speeds them up so they finish at once
+    const clear = DR.h('button.fall-clear', { type: 'button', onclick: () => rush(box, clear) }, DR.coach.t('say.fallClear'));
+    if (fall[1] >= C.FALL_SPEEDS.normal[0]) document.body.append(clear); // no button for the fast setting
+    setTimeout(() => { box.remove(); clear.remove(); }, (fall[1] + C.PIECE_DELAY_S[1]) * 1000 + 500);
   }
   // v3.0: touching a falling petal/emoji bursts it into sparks with a pop, a buzz and a floating "+1"
+  let tapN = 0; // v3.5: taps in this celebration (for the rising notes)
+  // v3.5: finish the fall quickly (smooth: the running animations just play faster)
+  function rush(box, btn) {
+    btn.remove();
+    const anims = box.getAnimations ? box.getAnimations({ subtree: true }) : [];
+    if (!anims.length) return box.remove();
+    anims.forEach((x) => { x.playbackRate = DR.CONFIG.FALL_RUSH_RATE; });
+    Promise.all(anims.map((x) => x.finished.catch(() => {}))).then(() => box.remove());
+  }
   function burst(e) {
     const p = e.target.closest('.confetti i'); if (!p) return;
     e.preventDefault(); const C = DR.CONFIG, r = p.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
@@ -243,7 +261,8 @@
     }
     const plus = DR.h('span.plus-one', { 'aria-hidden': 'true', style: { left: x + 'px', top: y + 'px' } }, '+1 ' + look);
     document.body.append(plus); setTimeout(() => plus.remove(), 900);
-    if (DR.sound) DR.sound.pop();
+    // if (DR.sound) DR.sound.pop();  (v3.0)
+    if (DR.sound && DR.store.S().tapSound !== false) DR.sound.tap(tapN++, DR.ninja && DR.ninja.on()); // v3.5: a different sound each tap, rising notes
     if (navigator.vibrate) { try { navigator.vibrate(12); } catch (x) { /* ignore */ } }
   }
 
@@ -507,6 +526,7 @@
     render();
     DR.sync.init();
     if (DR.ninja) { DR.ninja.init(); DR.ninja.apply(); } // v3.4: code rain when the Cyber Ninja theme is on
+    if (DR.ninjaSound) DR.ninjaSound.init(); // v3.5: background hacker sound (optional)
     if (DR.notify) DR.notify.init();
     if (DR.push) DR.push.init(); // v3.2: phone push (app closed too)
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {

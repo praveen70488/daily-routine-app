@@ -701,15 +701,19 @@ body:has(> .bot) .greet-line { padding-inline-end: 84px; } /* keep the line clea
 html.theme-ninja {
   color-scheme: dark;
   --accent: #22ff77 !important;  /* beats the accent set from Settings */
-  --bg: #020a05; --surface: #06140b; --surface-2: #0b2214; --text: #c8ffd6; --muted: #86e8a3; --line: #1d6b36;
+  /* --bg: #020a05; --surface: #06140b; --surface-2: #0b2214; --text: #c8ffd6; --muted: #86e8a3; --line: #1d6b36;  (v3.4: text too dim) */
+  --bg: #010604; --surface: #04100a; --surface-2: #0a1d12; --text: #f0fff4; --muted: #b9f7cc; --line: #2b8a4a; /* v3.5: brighter text */
+  --ninja-scan: .045; --ninja-rain-opacity: .2; /* v3.5: lighter scan lines, fainter rain */
   --ok: #3dff8a; --warn: #ffd34d; --danger: #ff7b7b; --on-danger: #00170a; --on-accent: #00170a;
   --accent-soft: #0d2e19; --accent-ink: #6dffa4;
   --shadow: 0 0 0 1px rgb(34 255 119 / .14), 0 0 18px rgb(34 255 119 / .08);
   --ninja-font: ui-monospace, "Cascadia Mono", "Roboto Mono", "SFMono-Regular", Menlo, Consolas, monospace;
-  --ninja-glow: 0 0 8px rgb(34 255 119 / .5);
+  /* --ninja-glow: 0 0 8px rgb(34 255 119 / .5);  (v3.4: blurred the letters) */
+  --ninja-glow: 0 0 6px rgb(34 255 119 / .35);
   background: var(--bg);
 }
-html.theme-ninja body { font-family: var(--ninja-font); background: transparent; }
+/* html.theme-ninja body { font-family: var(--ninja-font); background: transparent; }  (v3.4) */
+html.theme-ninja body { font-family: var(--ninja-font); background: transparent; font-weight: 500; letter-spacing: .01em; } /* v3.5: thin code fonts read better a bit bolder */
 /* dark text on neon-green backgrounds (white would be unreadable) */
 html.theme-ninja .btn, html.theme-ninja .badge, html.theme-ninja .now-strip, html.theme-ninja .grid thead th.is-today,
 html.theme-ninja .seg button[aria-pressed="true"], html.theme-ninja .grid .sec-row.now th { color: var(--on-accent); }
@@ -718,6 +722,7 @@ html.theme-ninja .now-strip.upcoming { color: var(--accent-ink); }
 html.theme-ninja .now-strip:not(.upcoming) .now-left { background: var(--on-accent); color: var(--accent); }
 html.theme-ninja .btn.ghost { color: var(--text); }
 html.theme-ninja h1, html.theme-ninja h2, html.theme-ninja #app-title { text-shadow: var(--ninja-glow); }
+html.theme-ninja .greet-line, html.theme-ninja .card { background-color: var(--surface); } /* v3.5: solid behind text, rain never shows through */
 html.theme-ninja h2::before { content: '> '; color: var(--accent); }
 html.theme-ninja #app-title::after { content: '▌'; margin-inline-start: 3px; color: var(--accent); animation: ninja-blink 1s steps(1) infinite; }
 @keyframes ninja-blink { 50% { opacity: 0; } }
@@ -725,9 +730,11 @@ html.theme-ninja .card { border: 1px solid var(--line); }
 html.theme-ninja select { max-inline-size: 100%; min-inline-size: 0; text-overflow: ellipsis; } /* wider code font: long options must not push the page sideways */
 /* scan lines over the whole screen (no touch blocking) */
 html.theme-ninja body::after { content: ''; position: fixed; inset: 0; z-index: 9990; pointer-events: none;
-  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / .12) 2px 3px); }
+  /* background: repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / .12) 2px 3px); }  (v3.4) */
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / var(--ninja-scan)) 2px 3px); }
 /* code rain canvas sits behind everything */
-.ninja-rain { position: fixed; inset: 0; inline-size: 100%; block-size: 100%; z-index: -1; pointer-events: none; opacity: .35; }
+/* .ninja-rain { … opacity: .35; }  (v3.4: busy behind text) */
+.ninja-rain { position: fixed; inset: 0; inline-size: 100%; block-size: 100%; z-index: -1; pointer-events: none; opacity: var(--ninja-rain-opacity, .2); }
 /* Buddy goes green */
 html.theme-ninja .bb-eyes ellipse { fill: var(--accent); }
 html.theme-ninja .bb-mouth { stroke: var(--accent); }
@@ -742,6 +749,13 @@ html.theme-ninja .confetti .emoji { color: var(--accent); text-shadow: var(--nin
 html.theme-ninja .cheer { font-family: var(--ninja-font); border: 1px solid var(--accent); box-shadow: var(--ninja-glow); }
 @media (prefers-reduced-motion: reduce) { html.theme-ninja #app-title::after { animation: none; } }
 @media print { html.theme-ninja body::after, .ninja-rain { display: none; } }
+
+/* v3.5: slow falling petals — bigger touch area and the "Clear" button */
+.confetti.touchable i { box-sizing: content-box; padding: 12px; margin: -12px; background-clip: content-box; }
+.fall-clear { position: fixed; z-index: 75; left: 50%; transform: translateX(-50%); bottom: calc(var(--nav-h, 58px) + 16px + env(safe-area-inset-bottom));
+  min-block-size: 40px; padding: 6px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text);
+  font: inherit; font-weight: 700; box-shadow: var(--shadow); cursor: pointer; animation: pop .3s ease both; }
+@media (min-width: 900px) { .fall-clear { bottom: 24px; } }
 
 /* v3.2: phone push settings */
 .push-part { margin-top: 12px; display: grid; gap: 8px; }

@@ -123,6 +123,10 @@ The user approved all 9 suggestions plus putting back "Go to list". They are spl
 ## v2.9 — DONE (user screenshots at 12 AM)
 - Today follows the new day at midnight; weekly item shows a 'Done this week' chip instead of a strike; Buddy tucks into the edge while scrolling; night greeting 'Raat ka check-in' instead of 'Good night'; step modes Normal (default) / Strict — strict + GPS cap indoors stopped counting.
 
+## v3.5 — DONE
+- Cyber Ninja: brighter text (less glow, lighter scan lines, fainter rain, solid cards); optional background hacker sounds (ninja-sound.js, endless random, volume).
+- All themes: petals fall in slow motion (Falling speed setting), ⏩ Clear button, different sound per tap with rising notes (tap sound setting).
+
 ## v3.4 — DONE
 - Optional theme "Cyber Ninja 🥷" (Settings → Appearance → Theme): neon green on black, monospace, `> ` headings, blinking cursor, scan lines, green Buddy, boot splash, mission lines (both languages), 0/1 celebration, optional code rain (0/1 + Devanagari).
 - Help tables are keyboard-focusable (axe).
