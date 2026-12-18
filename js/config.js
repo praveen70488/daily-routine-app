@@ -21,7 +21,8 @@
     // APP_VERSION: '3.0',
     // APP_VERSION: '3.1',
     // APP_VERSION: '3.2',
-    APP_VERSION: '3.3',
+    // APP_VERSION: '3.3',
+    APP_VERSION: '3.4',
     // APP_VERSION: '2.9',
     // APP_VERSION: '2.8',
     // APP_VERSION: '2.7',
@@ -154,6 +155,17 @@
     BOT_SPEAK_PITCH: 1.0,             // v3.3: normal human pitch
     BOT_VOICE_PREFER: /google|natural|neural|enhanced|premium|online/i, // v3.3: voice names that sound most human
     BOT_FIRST_MS: 900,                // first greeting after opening
+    NINJA: {                          // v3.4: "Cyber Ninja" theme (Settings → Theme); colours are in css/app.css (v3.4 block)
+      NAME: 'Cyber Ninja 🥷',          // shown in the Theme list — rename here
+      THEME_VALUE: 'ninja',            // value saved on the device (CONFIG.THEME_KEY)
+      RAIN_CHARS: '01०१२३४५६७८९अआइउकखगघचजटडतदनपबमयरलवसह<>/{}=+*', // code rain letters (0/1 + Devanagari)
+      RAIN_FONT_PX: 16,                // size of one rain letter
+      RAIN_FPS: 14,                    // frames per second (low = less battery)
+      RAIN_FADE: 0.08,                 // trail length: lower = longer trails
+      CELEBRATE_ITEMS: ['0', '1', '0', '1', '</>', '{ }', '✓', '⚡', '🥷', '💾'], // falling pieces on achievements
+      PETAL_HUES: [120, 135, 150],     // green petals
+      BOOT_TYPE_MS: 28,                // splash "booting…" typing speed per letter
+    },
     SPLASH_MS: 1700,                  // v2.7: welcome animation length on app open (tap skips it)
     BOT_DANCE_MS: 3200,               // v3.0: Buddy dances this long in the middle of the screen on an achievement
     BOT_DANCE_SCALE: 1.7,             // v3.0: how big Buddy gets while dancing
@@ -213,6 +225,7 @@
     petalTouch: true,       // v3.0: falling petals/emojis burst when touched
     onlineQuotes: true,     // v2.8: fetch fresh quotes when online (kept on this device for offline)
     splash: true,           // v2.7: animated welcome when the app opens
+    ninjaRain: true,        // v3.4: code rain behind the Cyber Ninja theme
     // botVoice: 'beep',    // v2.3: 'beep' | 'speak' (phone voice) | 'off'
     botVoice: 'speak',      // v3.3: Buddy reads its text aloud by default
     botVoiceV: 0,           // v3.3: one-time switch of the old 'beep' default to 'speak' (2 = done)

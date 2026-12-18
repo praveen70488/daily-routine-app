@@ -21,14 +21,23 @@
   }
 
   // Theme: device-only override, applied early by the inline script in index.html.
-  function setTheme(v) {
-    const K = DR.CONFIG.THEME_KEY;
-    if (v === 'light' || v === 'dark') localStorage.setItem(K, v); else localStorage.removeItem(K);
-    document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem(K) ?? 'light dark';
+  // function setTheme(v) {
+  //   const K = DR.CONFIG.THEME_KEY;
+  //   if (v === 'light' || v === 'dark') localStorage.setItem(K, v); else localStorage.removeItem(K);
+  //   document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem(K) ?? 'light dark';
+  // }  (v1.2)
+  function setTheme(v) { // v3.4: + Cyber Ninja
+    const K = DR.CONFIG.THEME_KEY, N = DR.CONFIG.NINJA.THEME_VALUE;
+    if (v === 'light' || v === 'dark' || v === N) localStorage.setItem(K, v); else localStorage.removeItem(K);
+    const cur = localStorage.getItem(K);
+    document.querySelector('meta[name="color-scheme"]').content = cur === N ? 'dark' : cur ?? 'light dark';
+    document.documentElement.classList.toggle('theme-ninja', cur === N);
+    if (DR.ninja) DR.ninja.apply();
   }
   // Top-bar theme button (two-state): flips what you see now; going back to the system's choice clears the override.
   const sysDark = () => matchMedia('(prefers-color-scheme: dark)').matches;
-  const isDark = () => { const v = localStorage.getItem(DR.CONFIG.THEME_KEY); return v ? v === 'dark' : sysDark(); };
+  // const isDark = () => { const v = localStorage.getItem(DR.CONFIG.THEME_KEY); return v ? v === 'dark' : sysDark(); };
+  const isDark = () => { const v = localStorage.getItem(DR.CONFIG.THEME_KEY); return v ? v === 'dark' || v === DR.CONFIG.NINJA.THEME_VALUE : sysDark(); }; // v3.4: ninja is dark
   function updateThemeBtn() {
     const b = DR.$('#theme-btn'); if (!b) return;
     const dark = isDark();
@@ -196,18 +205,21 @@
     const C = DR.CONFIG, S = DR.store.S();
     kind = kind || 'full';
     // const text = kind === 'step' ? `${pct}% done — ${pick(C.CELEBRATE_TEXT.step)}` : pick(C.CELEBRATE_TEXT[kind]);  (v2.0)
-    const text = DR.coach ? DR.coach.t('cheer.' + kind, { pct }) : pick(C.CELEBRATE_TEXT[kind] || C.CELEBRATE_TEXT.full); // v2.1: with the user's name
+    // const text = DR.coach ? DR.coach.t('cheer.' + kind, { pct }) : pick(C.CELEBRATE_TEXT[kind] || C.CELEBRATE_TEXT.full); // v2.1: with the user's name
+    const ninja = DR.ninja && DR.ninja.on(); // v3.4: Cyber Ninja — mission lines and falling code
+    const text = DR.coach ? DR.coach.t((ninja && kind !== 'birthday' ? 'ninja.cheer.' : 'cheer.') + kind, { pct }) : pick(C.CELEBRATE_TEXT[kind] || C.CELEBRATE_TEXT.full);
     const keys = Object.keys(C.CELEBRATIONS);
     const style = C.CELEBRATIONS[S.celebrateStyle] ? S.celebrateStyle : pick(keys);
     // const items = C.CELEBRATIONS[style].items;  (v2.0)
-    const items = C.CELEBRATIONS[style].items.concat(DR.variety ? DR.variety.pool(C.CELEBRATIONS[style].pool) : []); // v2.8: + a whole emoji pool
+    // const items = C.CELEBRATIONS[style].items.concat(DR.variety ? DR.variety.pool(C.CELEBRATIONS[style].pool) : []); // v2.8: + a whole emoji pool
+    const items = ninja ? C.NINJA.CELEBRATE_ITEMS : C.CELEBRATIONS[style].items.concat(DR.variety ? DR.variety.pool(C.CELEBRATIONS[style].pool) : []); // v3.4
     document.querySelectorAll('.confetti, .cheer').forEach((x) => x.remove());
     const box = DR.h('div.confetti', { 'aria-hidden': 'true' });
     const n = Math.round(rnd(C.CELEBRATE_PIECES[0], C.CELEBRATE_PIECES[1]));
     for (let i = 0; i < n; i++) {
       const it = pick(items);
       const st = { left: rnd(0, 100) + '%', '--d': rnd(0, 0.9).toFixed(2) + 's', '--t': rnd(2, 3.2).toFixed(2) + 's',
-        '--x': rnd(-80, 80).toFixed(0) + 'px', '--r': rnd(-540, 540).toFixed(0) + 'deg', '--s': rnd(0.7, 1.4).toFixed(2), '--h': Math.floor(rnd(0, 360)), '--ph': pick(C.PETAL_HUES || [340]) }; // v2.8: --ph petal colour
+        '--x': rnd(-80, 80).toFixed(0) + 'px', '--r': rnd(-540, 540).toFixed(0) + 'deg', '--s': rnd(0.7, 1.4).toFixed(2), '--h': Math.floor(rnd(0, 360)), '--ph': pick((ninja ? C.NINJA.PETAL_HUES : C.PETAL_HUES) || [340]) }; // v2.8: --ph petal colour (v3.4: green in ninja)
       box.append(it === 'confetti' ? DR.h('i', { style: st }) : it === 'petal' ? DR.h('i.petal', { style: st }) : DR.h('i.emoji', { style: st }, it));
     }
     // box.append(DR.h('div.cheer', null, text)); document.body.append(box); DR.toast(text, 'ok');  (first draft: toasts piled up)
@@ -494,6 +506,7 @@
     splash(() => { if (DR.bot) DR.bot.tick(true); }); // v2.7: welcome animation first, then Buddy says hello
     render();
     DR.sync.init();
+    if (DR.ninja) { DR.ninja.init(); DR.ninja.apply(); } // v3.4: code rain when the Cyber Ninja theme is on
     if (DR.notify) DR.notify.init();
     if (DR.push) DR.push.init(); // v3.2: phone push (app closed too)
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
@@ -509,10 +522,13 @@
     if (!S.splash || DR.coach.needsProfile() || document.documentElement.classList.contains('no-splash')) { el.remove(); return done(); } // first start: the name dialog is the welcome
     el.querySelector('.sp-title').textContent = S.title;
     if (!DR.coach.needsProfile()) { const g = DR.coach.greeting(); el.querySelector('.sp-hello').textContent = `${g.emoji} ${g.title}`; }
+    let ms = DR.CONFIG.SPLASH_MS;
+    if (DR.ninja && DR.ninja.on()) ms = Math.max(ms, DR.ninja.boot(el.querySelector('.sp-hello'), S.title) + DR.CONFIG.SPLASH_MS / 3); // v3.4: "> booting…" typing, stays until typed
     let gone = false;
     const leave = () => { if (gone) return; gone = true; el.classList.add('out'); setTimeout(() => { el.remove(); done(); }, 380); };
     el.addEventListener('pointerdown', leave); // tap to skip
-    setTimeout(leave, DR.CONFIG.SPLASH_MS);
+    // setTimeout(leave, DR.CONFIG.SPLASH_MS);  (v2.7)
+    setTimeout(leave, ms); // v3.4
   }
 
   // DR.app = { render, setTheme, applyLook, applyTitle, skipRender: false, lastRoute: '' };  (v1.2)

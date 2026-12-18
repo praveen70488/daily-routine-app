@@ -123,6 +123,10 @@ The user approved all 9 suggestions plus putting back "Go to list". They are spl
 ## v2.9 — DONE (user screenshots at 12 AM)
 - Today follows the new day at midnight; weekly item shows a 'Done this week' chip instead of a strike; Buddy tucks into the edge while scrolling; night greeting 'Raat ka check-in' instead of 'Good night'; step modes Normal (default) / Strict — strict + GPS cap indoors stopped counting.
 
+## v3.4 — DONE
+- Optional theme "Cyber Ninja 🥷" (Settings → Appearance → Theme): neon green on black, monospace, `> ` headings, blinking cursor, scan lines, green Buddy, boot splash, mission lines (both languages), 0/1 celebration, optional code rain (0/1 + Devanagari).
+- Help tables are keyboard-focusable (axe).
+
 ## v3.3 — DONE (needs your GitHub set-up)
 - Buddy speaks its text aloud by default in a human voice (normal pitch/speed, prefers Google/Natural voices, Hindi first). Old "beep" default switched once (`botVoiceV`); a later Settings choice is kept. Fixed: the switch re-rendered during mount and showed two Buddies.
 - Push Action starts every 30 min (48 runs/day), waits inside the run and sends each reminder at the alert time (9:30 task → 9:25, from "Alert minutes before"). Covers 20 extra min for late GitHub starts.

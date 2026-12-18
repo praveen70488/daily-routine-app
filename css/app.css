@@ -697,6 +697,52 @@ body:has(> .bot) .greet-line { padding-inline-end: 84px; } /* keep the line clea
 .plus-one { position: fixed; z-index: 73; pointer-events: none; translate: -50% -50%; font-weight: 800; color: var(--accent-ink); animation: plus-one .9s ease-out forwards; }
 @keyframes plus-one { 0% { transform: scale(.6); opacity: 0; } 20% { transform: scale(1.2); opacity: 1; } 100% { transform: translateY(-50px) scale(1); opacity: 0; } }
 
+/* ===== v3.4: Cyber Ninja theme (Settings → Theme). Turned on by the class html.theme-ninja. ===== */
+html.theme-ninja {
+  color-scheme: dark;
+  --accent: #22ff77 !important;  /* beats the accent set from Settings */
+  --bg: #020a05; --surface: #06140b; --surface-2: #0b2214; --text: #c8ffd6; --muted: #86e8a3; --line: #1d6b36;
+  --ok: #3dff8a; --warn: #ffd34d; --danger: #ff7b7b; --on-danger: #00170a; --on-accent: #00170a;
+  --accent-soft: #0d2e19; --accent-ink: #6dffa4;
+  --shadow: 0 0 0 1px rgb(34 255 119 / .14), 0 0 18px rgb(34 255 119 / .08);
+  --ninja-font: ui-monospace, "Cascadia Mono", "Roboto Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  --ninja-glow: 0 0 8px rgb(34 255 119 / .5);
+  background: var(--bg);
+}
+html.theme-ninja body { font-family: var(--ninja-font); background: transparent; }
+/* dark text on neon-green backgrounds (white would be unreadable) */
+html.theme-ninja .btn, html.theme-ninja .badge, html.theme-ninja .now-strip, html.theme-ninja .grid thead th.is-today,
+html.theme-ninja .seg button[aria-pressed="true"], html.theme-ninja .grid .sec-row.now th { color: var(--on-accent); }
+html.theme-ninja .now-strip:not(.upcoming) .now-label::before { background: var(--on-accent); }
+html.theme-ninja .now-strip.upcoming { color: var(--accent-ink); }
+html.theme-ninja .now-strip:not(.upcoming) .now-left { background: var(--on-accent); color: var(--accent); }
+html.theme-ninja .btn.ghost { color: var(--text); }
+html.theme-ninja h1, html.theme-ninja h2, html.theme-ninja #app-title { text-shadow: var(--ninja-glow); }
+html.theme-ninja h2::before { content: '> '; color: var(--accent); }
+html.theme-ninja #app-title::after { content: '▌'; margin-inline-start: 3px; color: var(--accent); animation: ninja-blink 1s steps(1) infinite; }
+@keyframes ninja-blink { 50% { opacity: 0; } }
+html.theme-ninja .card { border: 1px solid var(--line); }
+html.theme-ninja select { max-inline-size: 100%; min-inline-size: 0; text-overflow: ellipsis; } /* wider code font: long options must not push the page sideways */
+/* scan lines over the whole screen (no touch blocking) */
+html.theme-ninja body::after { content: ''; position: fixed; inset: 0; z-index: 9990; pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / .12) 2px 3px); }
+/* code rain canvas sits behind everything */
+.ninja-rain { position: fixed; inset: 0; inline-size: 100%; block-size: 100%; z-index: -1; pointer-events: none; opacity: .35; }
+/* Buddy goes green */
+html.theme-ninja .bb-eyes ellipse { fill: var(--accent); }
+html.theme-ninja .bb-mouth { stroke: var(--accent); }
+/* splash: terminal boot */
+html.theme-ninja #splash { background: var(--bg); }
+html.theme-ninja .sp-tile { fill: var(--surface); }
+html.theme-ninja .sp-ring, html.theme-ninja .sp-check { stroke: var(--accent); }
+html.theme-ninja .sp-title { color: var(--accent); text-shadow: var(--ninja-glow); }
+.sp-boot { white-space: pre-line; text-align: start; font-family: var(--ninja-font, monospace); color: var(--accent) !important; min-block-size: 4.5em; }
+/* celebration: glowing code pieces */
+html.theme-ninja .confetti .emoji { color: var(--accent); text-shadow: var(--ninja-glow); font-family: var(--ninja-font); font-weight: 700; }
+html.theme-ninja .cheer { font-family: var(--ninja-font); border: 1px solid var(--accent); box-shadow: var(--ninja-glow); }
+@media (prefers-reduced-motion: reduce) { html.theme-ninja #app-title::after { animation: none; } }
+@media print { html.theme-ninja body::after, .ninja-rain { display: none; } }
+
 /* v3.2: phone push settings */
 .push-part { margin-top: 12px; display: grid; gap: 8px; }
 .push-val { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: .85rem; }

@@ -32,6 +32,16 @@
         extra: ['Extra mile, {name}! 🔥', '{name}, aap to rukte hi nahi! 🚀', 'Bonus round! Wah {name} ⚡', 'Limit se aage, {name}! 💪'],
         birthday: ['Happy Birthday, {name}! 🎂🎉'],
       },
+      // v3.4: Cyber Ninja theme — mission-style lines
+      ninja: {
+        cheer: {
+          step: ['Level {pct}% unlocked 🔓 Keep hacking, {name}!', 'Progress {pct}% ✓ System stable, {name} 💚', '> {pct}% loaded… mission chalu hai, {name} ⚡', 'Firewall {pct}% paar! Aage badho {name} 🥷'],
+          full: ['ACCESS GRANTED ✓ {name}, aaj ka mission complete 🥷', '100% compiled, zero errors — wah {name}! 💚', 'Mission accomplished, Agent {name} 🎯', 'System upgrade complete: {name} v100% 🚀'],
+          extra: ['Overclock mode ON, {name}! ⚡', 'Bonus level hacked, {name} 🔓', 'Extra XP mil gaya, {name}! 💾'],
+        },
+        lines: ['> scanning routine… sab theek hai, {name} ✓', 'Agent {name}, agla target ready hai 🎯', 'Discipline.exe chal raha hai 💚', 'Ek task = ek line of code. Likhte raho, {name} ⌨️', 'Ninja rule #1: consistency kabhi crash nahi hoti 🥷', '> git commit -m "aaj bhi strong" 💪', 'Focus mode loaded… distractions blocked 🛡️'],
+        boot: ['> booting {title}…', '> loading routine.db ✓', '> access granted — welcome, {name} 🥷'],
+      },
       // v2.8: Buddy builds lines from these parts — 10 × 12 × 10 = 1,200 combinations
       mix: {
         open: ['{name},', 'Suno {name},', 'Arre {name},', 'Dekho {name},', 'Chalo {name},', 'Yaad rakho {name},', 'Sach kahoon {name}?', 'Ek baat bolun, {name}?', 'Hey {name}!', 'Pata hai {name}?'],
@@ -143,6 +153,16 @@
         full: ['Congratulations {name}! 🎉', 'Perfect day, {name}! 🏆', '{name}, 100% today! 🤩', 'You did it, {name}! 🌟', 'Well done {name}! All done 🎊'],
         extra: ['Extra mile, {name}! 🔥', "{name}, you don't stop! 🚀", 'Bonus round! Wow {name} ⚡', 'Beyond the limit, {name}! 💪'],
         birthday: ['Happy Birthday, {name}! 🎂🎉'],
+      },
+      // v3.4: Cyber Ninja theme — mission-style lines
+      ninja: {
+        cheer: {
+          step: ['Level {pct}% unlocked 🔓 Keep hacking, {name}!', 'Progress {pct}% ✓ System stable, {name} 💚', '> {pct}% loaded… mission running, {name} ⚡', 'Firewall {pct}% breached! Keep going {name} 🥷'],
+          full: ['ACCESS GRANTED ✓ {name}, today\'s mission complete 🥷', '100% compiled, zero errors — nice, {name}! 💚', 'Mission accomplished, Agent {name} 🎯', 'System upgrade complete: {name} v100% 🚀'],
+          extra: ['Overclock mode ON, {name}! ⚡', 'Bonus level hacked, {name} 🔓', 'Extra XP earned, {name}! 💾'],
+        },
+        lines: ['> scanning routine… all good, {name} ✓', 'Agent {name}, next target is ready 🎯', 'Discipline.exe is running 💚', 'One task = one line of code. Keep writing, {name} ⌨️', 'Ninja rule #1: consistency never crashes 🥷', '> git commit -m "strong again today" 💪', 'Focus mode loaded… distractions blocked 🛡️'],
+        boot: ['> booting {title}…', '> loading routine.db ✓', '> access granted — welcome, {name} 🥷'],
       },
       // v2.8: Buddy builds lines from these parts — 10 × 12 × 10 = 1,200 combinations
       mix: {

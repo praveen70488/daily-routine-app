@@ -1,4 +1,4 @@
-# CODEMAP — Daily Routine v3.3
+# CODEMAP — Daily Routine v3.4
 
 Upgrade plan and progress (v1.6–v1.8): `Upgrade-Status.md`.
 
@@ -20,6 +20,7 @@ No build step: plain HTML/CSS/JS, classic scripts sharing one global `DR`. Load 
 - `run.js` (v2.2) — running tracker: GPS `watchPosition` + haversine (filters by `CONFIG.RUN_*`), Wake Lock, live state in `local.runLive` (resumes after a reload), run screen `dialog.run`, `manual()` + km, `runItem()` creates/links the Running number item (`settings.runItemId`), `todayCard()`, `statsCard()`, `totals()`. Runs saved in `logs[k].runs` (v2.5: + `steps`, `est`). v2.5: `distParts`/`dist` (metres below `RUN_KM_FROM_M`), step counter `onMotion` (v2.9: `stepCfg()` merges `CONFIG.RUN_STEP_MODES[settings.stepMode]`, GPS cap only in strict mode with a good fix; v2.6: low-pass filter + push-phase length `RUN_STEP_UP_MS` + rhythm check, first `RUN_STEP_START` steps held until the rhythm is confirmed, GPS cap `stepCap`; `CONFIG.RUN_STEP_*`; estimate from `settings.strideCm` without a sensor), km milestones, `showMsg` cheering line in the run screen, too-short stop keeps the run, dialog `close` (phone Back) keeps the run and shows "Back to run". v2.6: touch lock — `lock()`/`unlock()`, second modal `dialog.run-lock` (tap bubbles `bubble()`, `pop()` sound + buzz, Back held via `cancel`/`close`/`popstate`, hold-to-unlock `RUN_UNLOCK_MS`, fullscreen on Android), `runLive.locked` survives reloads; v2.7: `kalman()` smooths GPS fixes (`CONFIG.RUN_KALMAN_Q`, state `runLive.kf`); settings `runAutoLock`, `runLockSound`; `CONFIG.RUN_LOCK_*`.
 - Welcome animation (v2.7): markup `#splash` in `index.html` (head script adds `html.no-splash` when `settings.splash` is false), `app.js` `splash(done)` fills title/greeting and removes it after `CONFIG.SPLASH_MS`, then Buddy greets.
 - `sound.js` (v3.0) — WebAudio `tune()` (random tune from `CONFIG.TUNES`, `TUNE_BPM`, `TUNE_BASE_HZ`) and `pop()`; no audio files.
+- `ninja.js` (v3.4) — Cyber Ninja theme extras: `apply()` starts/stops the code-rain canvas (`settings.ninjaRain`, off with reduced motion, paused when hidden), `boot(el, title)` types the splash lines. Theme = `localStorage[THEME_KEY] = CONFIG.NINJA.THEME_VALUE` → `html.theme-ninja` (head script + `app.setTheme`). Colours in the css v3.4 block; texts `coach ninja.*`; numbers `CONFIG.NINJA`.
 - `push.js` (v3.2) — phone push: `makeKeys()` (WebCrypto P-256; public → `settings.pushKey`, private shown once), `enable/disable` (PushManager), `planFor(days)` (from `DR.notify.listFor`), `publish()` writes `push.json` next to the sync file via `DR.sync.getFile/putFile` (only on real change), `setupInfo()` (values for GitHub). `local.push`, `CONFIG.PUSH_*`, `settings.pushExtra` (v3.3, was `pushLead`).
 - `.github/workflows/push-reminders.yml` + `.github/scripts/push-send.mjs` (v3.2) — v3.3: starts every 30 min (cron `13,43`; `vars.PUSH_EVERY_MIN`), covers +`PUSH_OVERLAP_MIN` 20, waits inside the run (`pending()`, re-reads push.json every `PUSH_REREAD_MIN` 10) and sends each at alert time − `pushExtra`; (v3.2 was every 5 min) reads push.json from the private data repo (`vars.PUSH_DATA_*`, `secrets.PUSH_DATA_TOKEN`), sends due reminders `lead` min early with `web-push` (`secrets.VAPID_PRIVATE_KEY`), skips ticked items, late-OK 30 min, sent list in Actions cache. Manual run = test push.
 - `install.js` (v3.0) — Install app bar (adds `body.has-install-bar` + `--install-h` so page content is never hidden under it): `beforeinstallprompt` → one-tap install; iPhone steps; `getInstalledRelatedApps` (manifest `related_applications`) → "already installed" note; hidden in standalone; `settings.installBar`, `local.ui.installSnooze`, `CONFIG.INSTALL_*`.
@@ -37,7 +38,7 @@ No build step: plain HTML/CSS/JS, classic scripts sharing one global `DR`. Load 
 Tokens at top (`light-dark()`, `--accent` from Settings), then an `@supports not light-dark()` fallback with plain light/dark values — change colours in both places. Then: top bar & nav, building blocks, Today, Month grid, Stats, Settings, dialogs/toasts/lock. Then the **v1.3 block**, **v1.4 block** (Now strip/card, status) **v1.5 block** (`.ticker`/`.tick-line` slide-up, compact `.now-card`) **v1.6 block** (Undo toast, rest day, `.backup-card`) and **v1.7 block** (report, body, notes) **v1.8 block** (`.confetti`) and **v1.9 block** (`.swatches`), **v2.1 block** (greeting, `.onboard`, stickers), **v2.2 block** (`.run`, `.run-card`), **v2.3 block** (`.bot`, `.bot-bubble`, `.greet-line`) (compact sizes, demo bar, `.seg`, grid `.wide` week sizes, stats `.cols`/`.two-col`, native help styles) — later rules override earlier ones. Print/forced-colors at the end.
 
 ## docs/
-- `Guide-v3.3.html` — user guide, English/Hinglish toggle. Shown in the Help tab and cached for offline. Rename with each version (`GUIDE_URL` follows `APP_VERSION`).
+- `Guide-v3.4.html` — user guide, English/Hinglish toggle. Shown in the Help tab and cached for offline. Rename with each version (`GUIDE_URL` follows `APP_VERSION`).
 
 ## Data shapes
 - `dr.data.v1` (synced): `{schema, settings, routine:{sections:[{id,name,time,icon,items:[{id,text,time,type,target,unit,step,freq,days,active,since}]}],updatedAt}, logs:{'YYYY-MM-DD':{v:{itemId:true|number},note,u}}}`
@@ -51,6 +52,9 @@ Tokens at top (`light-dark()`, `--accent` from Settings), then an `@supports not
 - Scoring / streak rules → `store.js` `dayScore`, `meetsGoal`, `streaks`.
 - Sync behaviour → `sync.js`; merge rules → `store.js` `merge`.
 - Release → bump `APP_VERSION` in `config.js`, rename guide file, update this header.
+
+## Test status (v3.4)
+- v34 (Pixel 7 + 320/iPhone SE/landscape/iPad, Cyber Ninja): no overflow (fixed: long select options), boot splash typed, theme class + rain canvas + mono font, ninja cheer + 0/1 pieces, Buddy mission lines, axe 0 on all 6 pages (fixed: dark text on green backgrounds, focusable help tables), top-bar button returns to normal, rain off by setting and by reduced motion. Screenshots checked by eye. Not tested: battery use of rain on a real phone.
 
 ## Test status (v3.3)
 - Sender on a fake clock: run at 03:15 sends the 4:00 task's push at exactly 03:55; next run (12 min late) sends 4:30 at 04:25 with no repeats; ticked item skipped at send time; extra-early 3 → 03:52; test push. v32 browser test passes with `pushExtra`. Not tested: real GitHub run / real phone.

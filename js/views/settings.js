@@ -113,7 +113,8 @@
     const sysDark = matchMedia('(prefers-color-scheme: dark)').matches;
     // const theme = h('select', { onchange: (e) => DR.app.setTheme(e.target.value) },  (v1.2)
     const theme = h('select', { onchange: (e) => { DR.app.setTheme(e.target.value); DR.app.updateThemeBtn(); } },
-      [['system', `System (currently ${sysDark ? 'dark' : 'light'})`], ['light', 'Light'], ['dark', 'Dark']]
+      // [['system', `System (currently ${sysDark ? 'dark' : 'light'})`], ['light', 'Light'], ['dark', 'Dark']]  (v1.2)
+      [['system', `System (currently ${sysDark ? 'dark' : 'light'})`], ['light', 'Light'], ['dark', 'Dark'], [DR.CONFIG.NINJA.THEME_VALUE, DR.CONFIG.NINJA.NAME]] // v3.4
         .map(([v, t]) => h('option', { value: v, selected: v === cur }, t)));
     // return group('look', 'Appearance',
     //   field('Theme', theme, 'Saved on this device only.'),
@@ -128,7 +129,9 @@
         h('span.dot', { style: { '--c': hex }, 'aria-hidden': 'true' }), h('span.swatch-name', null, name))));
     const custom = DR.CONFIG.ACCENT_PRESETS.some(([, x]) => x === S.accent.toLowerCase()) ? '' : ' (custom colour in use)';
     return group('look', 'Appearance',
-      field('Theme', theme, 'Saved on this device only.'),
+      // field('Theme', theme, 'Saved on this device only.'),  (v1.2)
+      field('Theme', theme, `Saved on this device only. ${DR.CONFIG.NINJA.NAME} has its own neon-green colours (the accent below is not used there).`), // v3.4
+      h('label.check', null, settingInput('ninjaRain', { type: 'checkbox' }), ` Code rain in the background (${DR.CONFIG.NINJA.NAME} only; off when the phone asks for less motion)`), // v3.4
       swatches,
       field('Or pick any colour' + custom, settingInput('accent', { type: 'color' }), 'Very dark or very light colours make buttons hard to read — the ready-made ones above are safe.'),
       field('Text size %', settingInput('fontScale', { type: 'number', min: 80, max: 140, step: 5 }, num(80, 140))),

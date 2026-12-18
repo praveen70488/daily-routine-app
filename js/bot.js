@@ -43,7 +43,10 @@
     const c = DR.coach, g = c.greeting(), k = DR.store.today();
     // return [`${g.title} ${g.emoji} ${g.sub}`, c.coachLine(k), '💭 ' + c.thought(), DR.coach.t('cheer.step', { pct: DR.store.dayScore(k).pct })];  (v2.3)
     const V = DR.variety, q = V && V.quote(); // v2.8: online quote (no repeats) and generated lines
-    return [`${g.title} ${g.emoji} ${g.sub}`, c.coachLine(k), q ? '💬 ' + q : '💭 ' + c.thought(), c.mix(), DR.store.dayScore(k).pct > 0 ? DR.coach.t('cheer.step', { pct: DR.store.dayScore(k).pct }) : c.mix(), c.mix()]; // no "0%! keep going"
+    // return [`${g.title} ${g.emoji} ${g.sub}`, c.coachLine(k), q ? '💬 ' + q : '💭 ' + c.thought(), c.mix(), …, c.mix()];  (v2.8)
+    const L = [`${g.title} ${g.emoji} ${g.sub}`, c.coachLine(k), q ? '💬 ' + q : '💭 ' + c.thought(), c.mix(), DR.store.dayScore(k).pct > 0 ? DR.coach.t('cheer.step', { pct: DR.store.dayScore(k).pct }) : c.mix(), c.mix()]; // no "0%! keep going"
+    if (DR.ninja && DR.ninja.on()) L.splice(1, 0, c.t('ninja.lines'), c.t('ninja.lines')); // v3.4: mission lines in Cyber Ninja
+    return L;
   }
   function nextLine() { const L = lines(); const t = L[turn % L.length]; turn++; return t; }
 

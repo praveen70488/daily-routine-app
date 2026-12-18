@@ -52,6 +52,8 @@
         if (node.nodeName === 'H2') { cardEl = h('section.card.help-sec'); node.id = 'help-' + node.id; cardEl.append(node); body.append(cardEl); }
         else if (cardEl) cardEl.append(node); else body.append(node);
       }
+      // v3.4: wide tables scroll sideways — let keyboard users focus and scroll them too
+      body.querySelectorAll('table').forEach((t) => { t.tabIndex = 0; t.setAttribute('aria-label', 'Table — scroll sideways if needed'); });
       // in-guide #links would change the app route: scroll inside the help page instead
       body.addEventListener('click', (e) => {
         const a = e.target.closest('a[href^="#"]'); if (!a) return;

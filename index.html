@@ -4,7 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light dark">
-  <script>try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark'; } catch (e) {}</script>
+  <!-- <script>try { document.querySelector('meta[name="color-scheme"]').content = localStorage.getItem('color-scheme') ?? 'light dark'; } catch (e) {}</script>  (v3.3) -->
+  <!-- v3.4: 'ninja' = Cyber Ninja theme (dark + class) -->
+  <script>try { const t = localStorage.getItem('color-scheme'); document.querySelector('meta[name="color-scheme"]').content = t === 'ninja' ? 'dark' : t ?? 'light dark'; if (t === 'ninja') document.documentElement.classList.add('theme-ninja'); } catch (e) {}</script>
   <!-- v2.7: skip the welcome animation before first paint when it is turned off -->
   <script>try { const d = JSON.parse(localStorage.getItem('dr.data.v1') || '{}'); if (d.settings && d.settings.splash === false) document.documentElement.classList.add('no-splash'); } catch (e) {}</script>
   <title>Daily Routine</title>
@@ -120,6 +122,7 @@
   <script src="js/variety.js"></script>
   <script src="js/sound.js"></script>
   <script src="js/install.js"></script>
+  <script src="js/ninja.js"></script>
   <script src="js/views/today.js"></script>
   <script src="js/views/month.js"></script>
   <script src="js/views/stats.js"></script>
