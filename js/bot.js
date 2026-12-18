@@ -38,7 +38,21 @@
 </svg>`;
 
   // ---------- what Buddy says ----------
-  const clean = (t) => t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim(); // for the voice
+  // const clean = (t) => t.replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}]/gu, '').replace(/\s+/g, ' ').trim(); // for the voice  (v2.3)
+  // v3.6: only words are spoken — emojis and symbols (= + → / · * < > { } # …) are dropped or become a short pause (comma),
+  // so "Discipline + Consistency = Transformation" sounds like "Discipline, Consistency, Transformation".
+  const clean = (t) => t
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2190}-\u{21FF}\u{2300}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}\u{20E3}]/gu, ', ') // emojis, arrows, signs → pause
+    .replace(/(\d(?:\s*[AP]M)?)\s*[–—-]\s*(?=\d)/gi, '$1 to ') // "10 AM – 1 PM" → "10 AM to 1 PM"
+    .replace(/\s[-–—]+\s/g, ', ')                       // spaced dashes → pause
+    .replace(/[=+|/\\·•»«>]+/g, ', ')                      // joining symbols → pause
+    .replace(/[*_#~^`"“”{}[\]<]+/g, ' ')                   // decoration → nothing
+    .replace(/[()]/g, ', ')                               // brackets → pause
+    .replace(/\.{2,}|…/g, '. ')                           // "..." → full stop
+    .replace(/\s+([,.!?])/g, '$1')                        // no space before punctuation
+    .replace(/([,.!?])(\s*,)+/g, '$1')                    // no double pauses
+    .replace(/^[\s,.!?]+|[\s,]+$/g, '')
+    .replace(/\s+/g, ' ').trim();
   function lines() {
     const c = DR.coach, g = c.greeting(), k = DR.store.today();
     // return [`${g.title} ${g.emoji} ${g.sub}`, c.coachLine(k), '💭 ' + c.thought(), DR.coach.t('cheer.step', { pct: DR.store.dayScore(k).pct })];  (v2.3)
@@ -81,7 +95,11 @@
       // v3.3: best-sounding voice — right language first, then the most natural (Google/Natural/Neural) one
       const score = (x) => (norm(x.lang) === lang.toLowerCase() ? 6 : norm(x.lang).startsWith(lang.slice(0, 2)) ? 4 : norm(x.lang) === 'en-in' ? 2 : 0) + (C().BOT_VOICE_PREFER.test(x.name) ? 1 : 0);
       u.voice = vs.filter((x) => score(x) >= 2).sort((a, b) => score(b) - score(a))[0] || null;
-      s.resume(); s.speak(u);
+      // s.resume(); s.speak(u);  (v3.5: one long flat line)
+      // v3.6: one utterance per sentence, each with a tiny change in speed and pitch — sounds more like a person talking
+      const parts = (u.text.match(/[^.!?]+[.!?]*/g) || [u.text]).map((x) => x.trim()).filter((x) => /[\p{L}\p{N}]/u.test(x)), j = C().BOT_SPEAK_JITTER;
+      s.resume();
+      parts.forEach((p) => { const w = new SpeechSynthesisUtterance(p); w.lang = u.lang; w.voice = u.voice; w.rate = u.rate * (1 + (Math.random() - 0.5) * j); w.pitch = u.pitch * (1 + (Math.random() - 0.5) * j); s.speak(w); });
     };
     if (s.speaking || s.pending) { s.cancel(); setTimeout(go, C().BOT_SPEAK_GAP_MS); } else go();
   }

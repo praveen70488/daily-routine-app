@@ -141,6 +141,7 @@
     const up = it.type === 'count' ? Number(v || 0) > Number(prev || 0) : v === true && prev !== true;
     checkCelebrate(k, before, up); // v2.0: every step %, 100%, and every extra tick after 100%
     if (S.haptics && navigator.vibrate) { try { navigator.vibrate(DR.CONFIG.HAPTIC_MS); } catch (e) { /* not allowed: ignore */ } }
+    if (S.tickSound !== false) tickFeedback(up); // v3.6: sound + emoji on tick, soft sound on untick
     if (!S.undoToast) return;
     // v2.4: const msg = it.type === 'count' ? `${it.text}: ${v || 0} ${it.unit || ''}` : (v ? '✓ ' : 'Unticked: ') + it.text;
     const msg = it.type === 'count' ? DR.coach.t('say.count', { item: it.text, v: v || 0, unit: it.unit || '' }) : DR.coach.t(v ? 'say.tick' : 'say.untick', { item: it.text });
@@ -264,6 +265,19 @@
     // if (DR.sound) DR.sound.pop();  (v3.0)
     if (DR.sound && DR.store.S().tapSound !== false) DR.sound.tap(tapN++, DR.ninja && DR.ninja.on()); // v3.5: a different sound each tap, rising notes
     if (navigator.vibrate) { try { navigator.vibrate(12); } catch (x) { /* ignore */ } }
+  }
+
+  // v3.6: tick feedback in every theme — a sound, and on a tick a small emoji pops up from the box you touched.
+  // One small element with a CSS animation, removed after 900 ms (no work left running).
+  function tickFeedback(up) {
+    const ninja = !!(DR.ninja && DR.ninja.on()), C = DR.CONFIG;
+    if (DR.sound) DR.sound.tick(up, ninja);
+    if (!up || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const src = document.activeElement && document.activeElement !== document.body ? document.activeElement.getBoundingClientRect() : null;
+    const x = src && src.width ? src.left + src.width / 2 : innerWidth / 2, y = src && src.height ? src.top : innerHeight / 2;
+    const list = ninja ? C.TICK_EMOJIS_NINJA : C.TICK_EMOJIS;
+    const n = DR.h('span.tick-pop', { 'aria-hidden': 'true', style: { left: x + 'px', top: y + 'px' } }, list[Math.floor(Math.random() * list.length)]);
+    document.body.append(n); setTimeout(() => n.remove(), 900);
   }
 
   // Called after any change that made progress on day k (before = % before the change).

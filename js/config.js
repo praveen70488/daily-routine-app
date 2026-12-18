@@ -23,7 +23,8 @@
     // APP_VERSION: '3.2',
     // APP_VERSION: '3.3',
     // APP_VERSION: '3.4',
-    APP_VERSION: '3.5',
+    // APP_VERSION: '3.5',
+    APP_VERSION: '3.6',
     // APP_VERSION: '2.9',
     // APP_VERSION: '2.8',
     // APP_VERSION: '2.7',
@@ -154,6 +155,7 @@
     // BOT_SPEAK_PITCH: 1.3,         // v3.1: voice pitch (robot-ish)
     BOT_SPEAK_RATE: 0.97,             // v3.3: natural speaking speed
     BOT_SPEAK_PITCH: 1.0,             // v3.3: normal human pitch
+    BOT_SPEAK_JITTER: 0.04,           // v3.6: tiny speed/pitch change per sentence so it sounds less flat
     BOT_VOICE_PREFER: /google|natural|neural|enhanced|premium|online/i, // v3.3: voice names that sound most human
     BOT_FIRST_MS: 900,                // first greeting after opening
     NINJA: {                          // v3.4: "Cyber Ninja" theme (Settings → Theme); colours are in css/app.css (v3.4 block)
@@ -167,8 +169,12 @@
       PETAL_HUES: [120, 135, 150],     // green petals
       BOOT_TYPE_MS: 28,                // splash "booting…" typing speed per letter
       SOUND: {                         // v3.5: background "hacker" sound (ninja-sound.js) — all made live, no files
-        MASTER: 0.6,                   // loudness at 100% volume
-        HUM: 0.035,                    // soft low background hum (0 = no hum)
+        // MASTER: 0.6,                // loudness at 100% volume  (v3.5: too quiet on phone speakers)
+        // HUM: 0.035,                 // soft low background hum (0 = no hum)  (v3.5)
+        MASTER: 4,                     // v3.6: loudness at 100% volume (~4x v3.5; the limiter below keeps it from crackling)
+        HUM: 0.05,                     // v3.6: soft low background hum (0 = no hum)
+        LIMIT_DB: -18,                 // v3.6: limiter threshold — loud parts are squeezed so quiet ones can be turned up
+        LIMIT_RATIO: 12,               // v3.6: limiter strength
         DUCK: 0.3,                     // volume share while Buddy is speaking
         GAP_MS: [1200, 4500],          // random pause between sound events
         ROOT_HZ: 220,                  // notes come from this root…
@@ -201,6 +207,9 @@
     TAP_SOUNDS_NINJA: ['blip', 'laser', 'coin', 'glitch', 'chime', 'zap'], // v3.5: digital set in Cyber Ninja
     TAP_SCALE: [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24], // v3.5: each tap goes one note higher (pentatonic), so taps make a tune
     TAP_ROOT_HZ: 523.25,              // v3.5: C5
+    TICK_EMOJIS: ['✨', '💪', '🔥', '⭐', '✅', '🎯', '👏', '🌟', '🙌', '💯'], // v3.6: one pops up when you tick an item
+    TICK_EMOJIS_NINJA: ['✓', '⚡', '</>', '1', '🥷', '💾', '[OK]'],         // v3.6: Cyber Ninja set
+    TICK_SOUND_VOL: 0.2,              // v3.6: loudness of the tick / untick sound (0-1)
     PIECE_SPARKS: 7,                  // v3.0: sparks when a falling petal/emoji is touched
     BOT_MINI_SCROLL: 140,             // v2.9: scrolled further than this → Buddy tucks into the edge (tap brings it back)
     BOT_BUBBLE_MIN_W: 170,            // v2.6: narrower space beside Buddy → the bubble goes above/below instead
@@ -243,6 +252,7 @@
     installBar: true,       // v3.0: show the 'Install app' bar when opened in a browser
     petalTouch: true,       // v3.0: falling petals/emojis burst when touched
     tapSound: true,         // v3.5: a sound on each petal tap
+    tickSound: true,        // v3.6: a sound + small emoji when you tick (softer sound when you untick)
     fallSpeed: 'slow',      // v3.5: 'slow' | 'normal' | 'fast' falling petals
     onlineQuotes: true,     // v2.8: fetch fresh quotes when online (kept on this device for offline)
     splash: true,           // v2.7: animated welcome when the app opens

@@ -5,7 +5,8 @@
   const { h } = DR;
   // const open = new Set(['general']);  (v1.2)
   // const open = new Set(['general', 'routine', 'remind']);  (v1.3)
-  const open = new Set(['status', 'general', 'routine', 'remind']); // which groups are expanded (kept across re-renders)
+  // const open = new Set(['status', 'general', 'routine', 'remind']); // which groups are expanded (kept across re-renders)  (v3.5)
+  const open = new Set(); // v3.6: every group starts closed; the ones you open stay open while the app runs
 
   // Field edits save without re-rendering (keeps focus); structure changes re-render.
   const quiet = (fn) => { DR.app.skipRender = true; fn(); };
@@ -52,6 +53,7 @@
       // v1.6
       h('label.check', null, settingInput('undoToast', { type: 'checkbox' }), ' Show "Undo" after each tick'),
       h('label.check', null, settingInput('haptics', { type: 'checkbox' }), ' Short vibration on tick (Android)'),
+      h('label.check', null, settingInput('tickSound', { type: 'checkbox' }), ' Sound when you tick or untick an item, and a small emoji on a tick ✨'), // v3.6
       // h('label.check', null, settingInput('celebrate', { type: 'checkbox' }), ' Celebrate a 100% day (confetti)')); // v1.8
       // v2.0: celebrations at every step, at 100% and for each extra tick after 100%
       h('label.check', null, settingInput('celebrate', { type: 'checkbox' }), ' Celebrations (falling petals, hearts, smileys…)'),
@@ -135,9 +137,11 @@
     return group('look', 'Appearance',
       // field('Theme', theme, 'Saved on this device only.'),  (v1.2)
       field('Theme', theme, `Saved on this device only. ${DR.CONFIG.NINJA.NAME} has its own neon-green colours (the accent below is not used there).`), // v3.4
+      // v3.6: the three ninja options sit in a box that is shown only while Cyber Ninja is the theme (CSS .ninja-only)
+      h('div.ninja-only', null,
       h('label.check', null, settingInput('ninjaRain', { type: 'checkbox' }), ` Code rain in the background (${DR.CONFIG.NINJA.NAME} only; off when the phone asks for less motion)`), // v3.4
       h('label.check', null, settingInput('ninjaSound', { type: 'checkbox' }), ` Hacker sounds in the background 🎧 (${DR.CONFIG.NINJA.NAME} only; endless random typing, beeps, modem, glitch, sonar — starts after your next tap)`), // v3.5
-      field('Hacker sound volume %', settingInput('ninjaSoundVol', { type: 'range', min: 0, max: 100, step: 5 }, num(0, 100)), 'Gets quieter while Buddy speaks and stops when the app is hidden.'), // v3.5
+      field('Hacker sound volume %', settingInput('ninjaSoundVol', { type: 'range', min: 0, max: 100, step: 5 }, num(0, 100)), 'Gets quieter while Buddy speaks and stops when the app is hidden.')), // v3.5
       swatches,
       field('Or pick any colour' + custom, settingInput('accent', { type: 'color' }), 'Very dark or very light colours make buttons hard to read — the ready-made ones above are safe.'),
       field('Text size %', settingInput('fontScale', { type: 'number', min: 80, max: 140, step: 5 }, num(80, 140))),

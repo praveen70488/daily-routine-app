@@ -59,6 +59,16 @@
     }
     return kind;
   }
+  // v3.6: tick sound — a bright two-note "ding" when an item is ticked, a soft falling note when unticked
+  function tick(up, ninja) {
+    const a = ac(); if (!a) return;
+    const t = a.currentTime, v = C().TICK_SOUND_VOL, f = C().TAP_ROOT_HZ;
+    if (ninja) { if (up) { note(a, f * 1.5, t, 0.06, v * 0.6, 'square'); note(a, f * 2, t + 0.06, 0.12, v * 0.6, 'square'); } else note(a, f, t, 0.1, v * 0.4, 'square'); return; }
+    if (up) { note(a, f * 1.5, t, 0.18, v, 'sine'); note(a, f * 2, t + 0.08, 0.35, v, 'sine'); note(a, f * 4, t + 0.08, 0.2, v * 0.25, 'sine'); }
+    else { const o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(f / 2, t + 0.15);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v * 0.6, t + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.16); o.connect(g).connect(a.destination); o.start(t); o.stop(t + 0.18); }
+  }
   // DR.sound = { tune, pop };  (v3.0)
-  DR.sound = { tune, pop, tap }; // v3.5
+  // DR.sound = { tune, pop, tap }; // v3.5
+  DR.sound = { tune, pop, tap, tick }; // v3.6
 })();

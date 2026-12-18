@@ -18,7 +18,12 @@
   function audio() {
     if (!ctx) {
       try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; }
-      master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);
+      // master = ctx.createGain(); master.gain.value = 0; master.connect(ctx.destination);  (v3.5: too quiet)
+      // v3.6: master → limiter → speaker, so the volume can go much higher without crackling
+      master = ctx.createGain(); master.gain.value = 0;
+      const lim = ctx.createDynamicsCompressor ? ctx.createDynamicsCompressor() : null;
+      if (lim) { lim.threshold.value = K().LIMIT_DB; lim.ratio.value = K().LIMIT_RATIO; lim.knee.value = 6; lim.attack.value = 0.003; lim.release.value = 0.2; master.connect(lim).connect(ctx.destination); }
+      else master.connect(ctx.destination);
     }
     return ctx;
   }

@@ -783,3 +783,17 @@ body.has-install-bar { padding-bottom: calc(var(--install-h, 0px) + 16px); } /* 
   body { padding: 0; }
   .grid-wrap { max-block-size: none; overflow: visible; }
 }
+
+/* ===== v3.6 ===== */
+/* Cyber Ninja: sharper, brighter text — whiter text, lighter grey-green notes, almost no scan lines, fainter rain, no blur glow on headings */
+html.theme-ninja { --text: #ffffff; --muted: #dcffe6; --ninja-scan: .02; --ninja-rain-opacity: .12; }
+html.theme-ninja body { font-weight: 600; letter-spacing: .02em; }
+html.theme-ninja h1, html.theme-ninja h2, html.theme-ninja #app-title { text-shadow: none; }
+html.theme-ninja .muted, html.theme-ninja .small:not(.btn), html.theme-ninja .field-hint { color: var(--muted); }
+/* the ninja options in Settings show only while Cyber Ninja is the theme */
+html:not(.theme-ninja) .ninja-only { display: none; }
+.ninja-only { display: grid; gap: inherit; }
+/* emoji that pops up from a ticked box */
+.tick-pop { position: fixed; z-index: 73; pointer-events: none; translate: -50% -50%; font-size: 1.5rem; font-weight: 800; color: var(--accent-ink); animation: tick-pop .9s ease-out forwards; }
+html.theme-ninja .tick-pop { font-family: var(--ninja-font); color: var(--accent); }
+@keyframes tick-pop { 0% { transform: scale(.4); opacity: 0; } 25% { transform: translateY(-10px) scale(1.3); opacity: 1; } 100% { transform: translateY(-60px) scale(1); opacity: 0; } }

@@ -123,6 +123,13 @@ The user approved all 9 suggestions plus putting back "Go to list". They are spl
 ## v2.9 — DONE (user screenshots at 12 AM)
 - Today follows the new day at midnight; weekly item shows a 'Done this week' chip instead of a strike; Buddy tucks into the edge while scrolling; night greeting 'Raat ka check-in' instead of 'Good night'; step modes Normal (default) / Strict — strict + GPS cap indoors stopped counting.
 
+## v3.6 — DONE
+- Cyber Ninja: clearer text (white text, brighter notes, bolder code font, no blur glow, fainter rain and scan lines); ninja options in Settings show only while that theme is on (CSS `.ninja-only`).
+- Hacker sounds ~4x louder at the same slider (CONFIG `NINJA.SOUND.MASTER 4` + limiter `LIMIT_DB`/`LIMIT_RATIO`, no crackle).
+- Settings: every group starts closed.
+- Tick sound + small emoji in every theme (`sound.tick`, `app.tickFeedback`, CONFIG `TICK_EMOJIS(_NINJA)`, `TICK_SOUND_VOL`, setting `tickSound`).
+- Buddy speaks only words (emojis/signs skipped or a short pause, "10 AM – 1 PM" → "10 AM to 1 PM"), one sentence at a time with a tiny speed/pitch change (`BOT_SPEAK_JITTER`).
+
 ## v3.5 — DONE
 - Cyber Ninja: brighter text (less glow, lighter scan lines, fainter rain, solid cards); optional background hacker sounds (ninja-sound.js, endless random, volume).
 - All themes: petals fall in slow motion (Falling speed setting), ⏩ Clear button, different sound per tap with rising notes (tap sound setting).
