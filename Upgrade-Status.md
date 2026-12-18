@@ -123,6 +123,11 @@ The user approved all 9 suggestions plus putting back "Go to list". They are spl
 ## v2.9 — DONE (user screenshots at 12 AM)
 - Today follows the new day at midnight; weekly item shows a 'Done this week' chip instead of a strike; Buddy tucks into the edge while scrolling; night greeting 'Raat ka check-in' instead of 'Good night'; step modes Normal (default) / Strict — strict + GPS cap indoors stopped counting.
 
+## v3.1 — DONE
+- Buddy voice: picks a Hindi/Indian-English voice, waits after cancel (Chrome Android was silent), Settings → Test Buddy 🔊. Voice needs Settings → Buddy sound → Speaks aloud.
+- Double tap on Buddy: no double message, goes home, speaks inside the greeting line.
+- Install: Android fires 'installed' when install starts → message now says "installing…"; then the "already installed" note. A browser tab cannot open the installed app by itself (browser limit).
+
 ## v3.0 — DONE
 - Messages (black strip) stay longer: time grows with text length (CONFIG `TOAST_MIN_MS 4500`, `TOAST_PER_CHAR_MS 55`, `TOAST_MAX_MS 10000`), Undo 7 s, Back-exit hint 3.5 s; tap closes.
 - Install bar leaves room at page bottom; step-mode options shortened for small phones.

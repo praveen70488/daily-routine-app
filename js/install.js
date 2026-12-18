@@ -51,7 +51,8 @@
   function init() {
     if (standalone()) return; // already running as the app
     addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); deferred = e; setTimeout(() => show('prompt'), C().INSTALL_SHOW_DELAY_MS); });
-    addEventListener('appinstalled', () => { deferred = null; hide(); DR.toast(DR.coach.t('say.installDone'), 'ok'); });
+    // addEventListener('appinstalled', () => { deferred = null; hide(); DR.toast(DR.coach.t('say.installDone'), 'ok'); });
+    addEventListener('appinstalled', () => { deferred = null; hide(); DR.toast(DR.coach.t('say.installDone'), 'ok'); setTimeout(() => { if (!bar) show('installed'); }, C().INSTALL_SHOW_DELAY_MS * 4); }); // v3.1: fires when install starts; then say how to open it
     setTimeout(async () => {
       if (deferred || bar) return;
       if (await checkInstalled()) show('installed');

@@ -1,10 +1,10 @@
-# Daily Routine v3.0
+# Daily Routine v3.1
 
 By **Praveen Sharma**. © 2026 Praveen Sharma. All rights reserved. No one may use, copy, modify or share this code without written permission — see [`LICENSE`](LICENSE).
 
 A mobile-friendly web app (PWA) to track a daily routine: checklist by time blocks, Excel-like month grid, streaks and stats. Works on desktop, Android and iPhone, offline too. Everything is editable in Settings. Optional sync to a **private** GitHub repo.
 
-- **User guide (English + Hinglish):** inside the app (**?** button in the top bar, or Settings → About & help), or [`docs/Guide-v3.0.html`](docs/Guide-v3.0.html).
+- **User guide (English + Hinglish):** inside the app (**?** button in the top bar, or Settings → About & help), or [`docs/Guide-v3.1.html`](docs/Guide-v3.1.html).
 - **Developers:** read [`CODEMAP.md`](CODEMAP.md) first.
 
 ## Quick start

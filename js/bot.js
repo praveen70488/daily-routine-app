@@ -50,11 +50,12 @@
   function sound(text) {
     const v = S().botVoice || 'beep';
     if (v === 'off') return;
-    if (v === 'speak' && 'speechSynthesis' in window) {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(clean(text)); u.lang = DR.coach.lang() === 'english' ? 'en-IN' : 'hi-IN'; u.rate = 1.02; u.pitch = 1.3;
-      speechSynthesis.speak(u); return;
-    }
+    // if (v === 'speak' && 'speechSynthesis' in window) {
+    //   speechSynthesis.cancel();
+    //   const u = new SpeechSynthesisUtterance(clean(text)); u.lang = DR.coach.lang() === 'english' ? 'en-IN' : 'hi-IN'; u.rate = 1.02; u.pitch = 1.3;
+    //   speechSynthesis.speak(u); return;
+    // }  (v2.3: on Chrome Android speak() right after cancel() was often silent, and no voice was chosen)
+    if (v === 'speak' && 'speechSynthesis' in window) { speak(text); return; } // v3.1
     try { // two-tone "beep-boop"
       audio = audio || new (window.AudioContext || window.webkitAudioContext)();
       const now = audio.currentTime;
@@ -66,6 +67,19 @@
       });
     } catch (e) { /* audio not available */ }
   }
+
+  // v3.1: pick a voice for the language (falls back to an Indian-English or any voice), and wait a moment after cancel().
+  function speak(text) {
+    const s = window.speechSynthesis, lang = DR.coach.lang() === 'english' ? 'en-IN' : 'hi-IN';
+    const go = () => {
+      const u = new SpeechSynthesisUtterance(clean(text)), vs = s.getVoices(), norm = (x) => x.replace('_', '-').toLowerCase();
+      u.lang = lang; u.rate = C().BOT_SPEAK_RATE; u.pitch = C().BOT_SPEAK_PITCH;
+      u.voice = vs.find((x) => norm(x.lang) === lang.toLowerCase()) || vs.find((x) => norm(x.lang).startsWith(lang.slice(0, 2))) || vs.find((x) => norm(x.lang) === 'en-in') || null;
+      s.resume(); s.speak(u);
+    };
+    if (s.speaking || s.pending) { s.cancel(); setTimeout(go, C().BOT_SPEAK_GAP_MS); } else go();
+  }
+  function stopTalk() { clearTimeout(hideT); clearInterval(typeT); clearInline(); if (bubble) bubble.hidden = true; if (el) el.classList.remove('talking'); } // v3.1
 
   // v2.6: in its home corner Buddy speaks *inside* the greeting line next to it (nothing gets covered);
   // dragged anywhere else it uses the floating bubble. The bubble element stays the screen-reader status either way.
@@ -156,8 +170,20 @@
       if (moved) { const r = el.getBoundingClientRect(); DR.store.local.ui.botPos = { x: Math.round(r.left), y: Math.round(r.top) }; DR.store.persistLocal(); }
     });
     // el.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; return; } cheer(); say(nextLine(), true); });  (v2.3)
-    el.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; return; } wake(); cheer(); say(nextLine(), true); }); // v2.9: a tap also brings a tucked Buddy back
-    el.addEventListener('dblclick', () => { DR.store.local.ui.botPos = null; DR.store.persistLocal(); apply(defaultPos()); }); // double tap: back home
+    // el.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; return; } wake(); cheer(); say(nextLine(), true); }); // v2.9: a tap also brings a tucked Buddy back
+    // el.addEventListener('dblclick', () => { DR.store.local.ui.botPos = null; DR.store.persistLocal(); apply(defaultPos()); }); // double tap: back home
+    // v3.1: a double tap fired two taps first (two messages started) and the bubble kept its old place → looked broken.
+    // Now a tap waits BOT_DBL_MS; a double tap cancels it, stops any talking, goes home, then talks in the right place.
+    let tapT = 0;
+    el.addEventListener('click', (e) => {
+      if (moved) { e.preventDefault(); moved = false; return; }
+      clearTimeout(tapT); tapT = setTimeout(() => { wake(); cheer(); say(nextLine(), true); }, C().BOT_DBL_MS);
+    });
+    el.addEventListener('dblclick', (e) => {
+      e.preventDefault(); clearTimeout(tapT); stopTalk();
+      DR.store.local.ui.botPos = null; DR.store.persistLocal(); apply(defaultPos());
+      setTimeout(() => say(DR.coach.t('say.botHome'), false), C().BOT_DBL_MS);
+    });
   }
 
   function mount() {
@@ -190,5 +216,6 @@
     if (first || p !== lastPart) { lastPart = p; const g = DR.coach.greeting(); setTimeout(() => say(`${g.title} ${g.emoji} ${g.sub}`, false), first ? C().BOT_FIRST_MS : 0); }
   }
 
-  DR.bot = { party, tick, say, cheer, mount, unmount, nextLine };
+  // DR.bot = { party, tick, say, cheer, mount, unmount, nextLine };
+  DR.bot = { party, tick, say, cheer, mount, unmount, nextLine, testVoice: () => { if (!el) mount(); say(DR.coach.t('say.voiceTest'), true); } }; // v3.1
 })();

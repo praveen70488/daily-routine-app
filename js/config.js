@@ -18,7 +18,8 @@
     // APP_VERSION: '2.0',
     // APP_VERSION: '2.1',
     // APP_VERSION: '2.2',
-    APP_VERSION: '3.0',
+    // APP_VERSION: '3.0',
+    APP_VERSION: '3.1',
     // APP_VERSION: '2.9',
     // APP_VERSION: '2.8',
     // APP_VERSION: '2.7',
@@ -138,6 +139,10 @@
     BOT_TYPE_MS: 22,                  // typing speed of the speech bubble
     BOT_SAY_MS: 4500,                 // bubble stays this long (+ typing time)
     BOT_DRAG_PX: 6,                   // finger movement that counts as a drag, not a tap
+    BOT_DBL_MS: 280,                  // v3.1: wait this long after a tap to see if it is a double tap
+    BOT_SPEAK_GAP_MS: 150,            // v3.1: pause after cancelling speech (Chrome Android drops a speak() right after cancel())
+    BOT_SPEAK_RATE: 1.02,             // v3.1: voice speed
+    BOT_SPEAK_PITCH: 1.3,             // v3.1: voice pitch (robot-ish)
     BOT_FIRST_MS: 900,                // first greeting after opening
     SPLASH_MS: 1700,                  // v2.7: welcome animation length on app open (tap skips it)
     BOT_DANCE_MS: 3200,               // v3.0: Buddy dances this long in the middle of the screen on an achievement
