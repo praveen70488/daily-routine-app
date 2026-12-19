@@ -19,8 +19,8 @@
   "onlineQuotes": true,
   "splash": true,
   "ninjaRain": true,
-  "ninjaSound": false,
-  "ninjaSoundVol": 45,
+  "ninjaSound": true,
+  "ninjaSoundVol": 100,
   "botVoice": "speak",
   "botVoiceV": 2,
   "greetStyle": "compact",
@@ -76,7 +76,7 @@
   "celebrateStep": 25,
   "celebrateStyle": "random",
   "tickerSeconds": 3,
-  "updatedAt": 1797663271051
+  "updatedAt": 1797673102041
  },
  "routine": {
   "updatedAt": 1797566870222,
