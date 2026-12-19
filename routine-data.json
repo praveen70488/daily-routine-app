@@ -672,7 +672,6 @@
     "i-reading": true,
     "i-milk-pm": true,
     "i-facepack": true,
-    "i-weekly-face": true,
     "i-norice": true,
     "i-dinner": true,
     "i-coconut": true,
@@ -682,10 +681,12 @@
     "i-dal": true,
     "i-05f60b44": 2,
     "i-water": 3,
-    "i-nojunk": true
+    "i-nojunk": true,
+    "i-weekly-face": true,
+    "i-sun": true
    },
    "note": "",
-   "u": 1797673231694
+   "u": 1797673235451
   }
  }
 }
