@@ -1,0 +1,660 @@
+{
+ "schema": 1,
+ "settings": {
+  "title": "Daily Routine",
+  "profile": {
+   "name": "Praveen",
+   "goal": "",
+   "birthday": ""
+  },
+  "msgLang": "hinglish",
+  "bot": true,
+  "botDance": true,
+  "danceMusic": true,
+  "installBar": true,
+  "petalTouch": true,
+  "tapSound": true,
+  "tickSound": true,
+  "fallSpeed": "slow",
+  "onlineQuotes": true,
+  "splash": true,
+  "ninjaRain": true,
+  "ninjaSound": false,
+  "ninjaSoundVol": 45,
+  "botVoice": "speak",
+  "botVoiceV": 2,
+  "greetStyle": "compact",
+  "runTracker": true,
+  "runItemId": "i-05f60b44",
+  "runAutoLock": false,
+  "runLockSound": true,
+  "stepMode": "normal",
+  "strideCm": 100,
+  "motto": "Discipline + Consistency = Transformation",
+  "startDate": "2026-12-13",
+  "weekStart": 1,
+  "dayStartHour": 0,
+  "goalPercent": 80,
+  "accent": "#2370cd",
+  "fontScale": 100,
+  "reminderMinutes": 5,
+  "pushKey": "BDdBLKuN_si1GKuwwZItw-ekQ8ta8MSssV1x-7jP25HvggOfLgHJKmJhruOQpDEkkQriUL3TQjddNjngBHqTh5I",
+  "pushExtra": 0,
+  "autoLockMinutes": 5,
+  "highlightCurrent": true,
+  "timeFormat": "12h",
+  "haptics": true,
+  "undoToast": true,
+  "backupReminderDays": 7,
+  "weekendDays": [
+   0,
+   6
+  ],
+  "measures": [
+   {
+    "id": "m_weight",
+    "name": "Weight",
+    "unit": "kg"
+   },
+   {
+    "id": "m_waist",
+    "name": "Waist",
+    "unit": "cm"
+   },
+   {
+    "id": "m_chest",
+    "name": "Chest",
+    "unit": "cm"
+   },
+   {
+    "id": "m_arms",
+    "name": "Arms",
+    "unit": "cm"
+   }
+  ],
+  "celebrate": true,
+  "celebrateStep": 25,
+  "celebrateStyle": "random",
+  "tickerSeconds": 3,
+  "updatedAt": 1797663271051
+ },
+ "routine": {
+  "updatedAt": 1797566870222,
+  "sections": [
+   {
+    "id": "s-morning",
+    "name": "Morning Routine",
+    "time": "04:00",
+    "icon": "🌅",
+    "items": [
+     {
+      "id": "i-wake",
+      "text": "Wake up (apply aloe vera gel on face)",
+      "time": "04:00",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     },
+     {
+      "id": "i-mandir",
+      "text": "Mandir",
+      "time": "04:30",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     },
+     {
+      "id": "i-water-lemon",
+      "text": "2 glasses warm water with lemon + honey",
+      "time": "05:00",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     }
+    ]
+   },
+   {
+    "id": "s-exercise",
+    "name": "Exercise",
+    "time": "05:15",
+    "icon": "💪",
+    "items": [
+     {
+      "id": "i-yoga",
+      "text": "1 hr yoga & breathing",
+      "time": "",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     },
+     {
+      "id": "i-cardio",
+      "text": "20 mins cardio (running, skipping, HIIT)",
+      "time": "",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     },
+     {
+      "id": "i-strength",
+      "text": "30 mins strength training (push-ups / squats / planks / dumbbells)",
+      "time": "",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     },
+     {
+      "id": "i-05f60b44",
+      "text": "Running",
+      "time": "",
+      "type": "count",
+      "target": 2,
+      "unit": "km",
+      "step": 0.5,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": "2026-12-18"
+     }
+    ]
+   },
+   {
+    "id": "s-breakfast",
+    "name": "Breakfast + Newspaper",
+    "time": "07:30",
+    "icon": "🍳",
+    "items": [
+     {
+      "id": "i-eggs",
+      "text": "4–5 eggs / paneer",
+      "time": "",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     },
+     {
+      "id": "i-roti",
+      "text": "1 roti / oats / daliya / poha + fruits",
+      "time": "",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     },
+     {
+      "id": "i-nuts",
+      "text": "5 almonds + 2 walnuts + 1 tsp chia seeds",
+      "time": "",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     },
+     {
+      "id": "i-milk-am",
+      "text": "1 glass warm turmeric milk",
+      "time": "",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     },
+     {
+      "id": "i-news",
+      "text": "Newspaper",
+      "time": "",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     }
+    ]
+   },
+   {
+    "id": "s-work",
+    "name": "Start Work",
+    "time": "08:00",
+    "icon": "💼",
+    "items": [
+     {
+      "id": "i-work",
+      "text": "Start work",
+      "time": "08:00",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     }
+    ]
+   },
+   {
+    "id": "s-snack",
+    "name": "Snack",
+    "time": "10:00",
+    "icon": "🍊",
+    "items": [
+     {
+      "id": "i-fruit",
+      "text": "1 seasonal fruit",
+      "time": "",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     },
+     {
+      "id": "i-tea",
+      "text": "Green tea / lemon water",
+      "time": "",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     }
+    ]
+   },
+   {
+    "id": "s-lunch",
+    "name": "Lunch",
+    "time": "13:00",
+    "icon": "🍛",
+    "items": [
+     {
+      "id": "i-rotis",
+      "text": "2 rotis (multigrain / brown)",
+      "time": "",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     },
+     {
+      "id": "i-dal",
+      "text": "1 bowl dal + 1 sabzi (green leafy preferred)",
+      "time": "",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     },
+     {
+      "id": "i-salad",
+      "text": "Salad (carrot, cucumber, beetroot, tomato, lemon)",
+      "time": "",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     },
+     {
+      "id": "i-curd",
+      "text": "1 bowl curd (good skin bacteria, protein)",
+      "time": "",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     }
+    ]
+   },
+   {
+    "id": "s-evening",
+    "name": "Evening Snack",
+    "time": "16:00",
+    "icon": "🥥",
+    "items": [
+     {
+      "id": "i-chana",
+      "text": "Roasted chana / makhana / sprouts",
+      "time": "",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     },
+     {
+      "id": "i-coconut",
+      "text": "Coconut water (hydrates skin, natural glow)",
+      "time": "",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     }
+    ]
+   },
+   {
+    "id": "s-dinner",
+    "name": "Dinner",
+    "time": "19:30",
+    "icon": "🥗",
+    "items": [
+     {
+      "id": "i-dinner",
+      "text": "Light dinner: 1 bowl soup + salad + boiled sabzi / grilled paneer / chicken / fish (if non-veg)",
+      "time": "",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     },
+     {
+      "id": "i-norice",
+      "text": "Avoid rice at night",
+      "time": "",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     }
+    ]
+   },
+   {
+    "id": "s-night",
+    "name": "Night Routine",
+    "time": "",
+    "icon": "🌙",
+    "items": [
+     {
+      "id": "i-facepack",
+      "text": "Face pack + hair oiling",
+      "time": "",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     },
+     {
+      "id": "i-milk-pm",
+      "text": "Warm milk with turmeric (before bed)",
+      "time": "21:30",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     },
+     {
+      "id": "i-reading",
+      "text": "Reading books",
+      "time": "22:00",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     },
+     {
+      "id": "i-sleep",
+      "text": "Sleep",
+      "time": "23:00",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     }
+    ]
+   },
+   {
+    "id": "s-rules",
+    "name": "Lifestyle Rules (Glow + Strength)",
+    "time": "",
+    "icon": "✅",
+    "items": [
+     {
+      "id": "i-nojunk",
+      "text": "No sugar / no junk food / no outside food",
+      "time": "",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     },
+     {
+      "id": "i-water",
+      "text": "Drink 3-4 litres water daily (clear skin)",
+      "time": "",
+      "type": "count",
+      "target": 3,
+      "unit": "L",
+      "step": 0.5,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     },
+     {
+      "id": "i-sun",
+      "text": "10 mins daily sunlight (Vitamin D > skin + muscles)",
+      "time": "",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "daily",
+      "days": [],
+      "active": true,
+      "since": ""
+     },
+     {
+      "id": "i-weekly-face",
+      "text": "Weekly face care: multani mitti + rose water face pack",
+      "time": "",
+      "type": "check",
+      "target": 1,
+      "unit": "",
+      "step": 1,
+      "freq": "weekly",
+      "days": [],
+      "active": true,
+      "since": ""
+     }
+    ]
+   }
+  ]
+ },
+ "logs": {
+  "2026-12-13": {
+   "v": {
+    "i-wake": true,
+    "i-water-lemon": true,
+    "i-mandir": true,
+    "i-yoga": true,
+    "i-cardio": true,
+    "i-strength": true,
+    "i-news": true,
+    "i-milk-am": true,
+    "i-nuts": true,
+    "i-roti": true,
+    "i-eggs": true,
+    "i-work": true,
+    "i-fruit": true,
+    "i-tea": true,
+    "i-rotis": true,
+    "i-dal": true,
+    "i-salad": true,
+    "i-curd": true,
+    "i-chana": true,
+    "i-coconut": true
+   },
+   "note": "",
+   "u": 1797161022495
+  },
+  "2026-12-14": {
+   "v": {},
+   "note": "",
+   "u": 1797255076825
+  },
+  "2026-12-17": {
+   "v": {
+    "i-chana": true,
+    "i-coconut": true,
+    "i-dinner": true,
+    "i-norice": true,
+    "i-facepack": true,
+    "i-milk-pm": true,
+    "i-reading": true,
+    "i-sleep": true,
+    "i-nojunk": true,
+    "i-water": 3,
+    "i-sun": true,
+    "i-weekly-face": true,
+    "i-water-lemon": true,
+    "i-mandir": true,
+    "i-yoga": true,
+    "i-cardio": true,
+    "i-strength": true,
+    "i-eggs": true,
+    "i-roti": true,
+    "i-nuts": true,
+    "i-milk-am": true,
+    "i-news": true,
+    "i-work": true,
+    "i-fruit": true,
+    "i-tea": true,
+    "i-curd": true,
+    "i-salad": true,
+    "i-dal": true,
+    "i-rotis": true,
+    "i-wake": true
+   },
+   "note": "",
+   "u": 1797528804847
+  },
+  "2026-12-18": {
+   "v": {
+    "i-05f60b44": 1,
+    "i-milk-am": true,
+    "i-nuts": true,
+    "i-roti": true,
+    "i-work": true,
+    "i-fruit": true,
+    "i-tea": true,
+    "i-eggs": true,
+    "i-water-lemon": true,
+    "i-cardio": true,
+    "i-strength": true
+   },
+   "note": "",
+   "u": 1797575583069
+  },
+  "2026-12-19": {
+   "v": {},
+   "note": "",
+   "u": 1797662147917
+  }
+ }
+}
