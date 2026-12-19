@@ -660,10 +660,17 @@
     "i-cardio": true,
     "i-strength": true,
     "i-eggs": true,
-    "i-roti": true
+    "i-roti": true,
+    "i-nuts": true,
+    "i-milk-am": true,
+    "i-news": true,
+    "i-work": true,
+    "i-fruit": true,
+    "i-tea": true,
+    "i-rotis": true
    },
    "note": "",
-   "u": 1797673131212
+   "u": 1797673146356
   }
  }
 }
