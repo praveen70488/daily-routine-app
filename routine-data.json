@@ -667,10 +667,18 @@
     "i-work": true,
     "i-fruit": true,
     "i-tea": true,
-    "i-rotis": true
+    "i-rotis": true,
+    "i-sleep": true,
+    "i-reading": true,
+    "i-milk-pm": true,
+    "i-facepack": true,
+    "i-nojunk": true,
+    "i-sun": true,
+    "i-weekly-face": true,
+    "i-norice": true
    },
    "note": "",
-   "u": 1797673146356
+   "u": 1797673196196
   }
  }
 }
