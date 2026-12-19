@@ -1,0 +1,1022 @@
+{
+ "v": 1,
+ "key": "BDdBLKuN_si1GKuwwZItw-ekQ8ta8MSssV1x-7jP25HvggOfLgHJKmJhruOQpDEkkQriUL3TQjddNjngBHqTh5I",
+ "lead": 0,
+ "dataFile": "routine-data.json",
+ "updated": "2026-12-19T07:33:47.681Z",
+ "subs": [
+  {
+   "device": "Android",
+   "added": "2026-12-19T07:33:47.681Z",
+   "endpoint": "https://fcm.googleapis.com/fcm/send/fYDUK1vzXfU:APA91bE5dM05Q7IjIBN65o3fKLOCnubf6CplQxPI5PIKL2V_lDIYBiQl_be25R-O_62KWX0lBSWPTdzkEuANpn8nt4WeGeCXtB3z2oLTQ8sLlLfYbKgPmLPTT5esIeh6-2aiLsfrr7t1",
+   "keys": {
+    "p256dh": "BL9aJgJ7TIRFLzHfP7tA-JEOP4OahH214Essg91omSLRATvfIaW7tyIyk58dPvhIixUwDBPd1XN5csjcDrl1gY8",
+    "auth": "DKG11jtGzqCZkHmt6jdppQ"
+   },
+   "key": "BDdBLKuN_si1GKuwwZItw-ekQ8ta8MSssV1x-7jP25HvggOfLgHJKmJhruOQpDEkkQriUL3TQjddNjngBHqTh5I"
+  }
+ ],
+ "plan": [
+  {
+   "id": "2026-12-19|03:55|Wake up (apply aloe vera gel on face)",
+   "at": 1797632700000,
+   "k": "2026-12-19",
+   "title": "Praveen, Wake up (apply aloe vera gel on face)",
+   "body": "🌅 Morning Routine · 4:00 AM",
+   "ids": [
+    "i-wake"
+   ]
+  },
+  {
+   "id": "2026-12-19|04:25|Mandir",
+   "at": 1797634500000,
+   "k": "2026-12-19",
+   "title": "Praveen, Mandir",
+   "body": "🌅 Morning Routine · 4:30 AM",
+   "ids": [
+    "i-mandir"
+   ]
+  },
+  {
+   "id": "2026-12-19|04:55|2 glasses warm water with lemon + honey",
+   "at": 1797636300000,
+   "k": "2026-12-19",
+   "title": "Praveen, 2 glasses warm water with lemon + honey",
+   "body": "🌅 Morning Routine · 5:00 AM",
+   "ids": [
+    "i-water-lemon"
+   ]
+  },
+  {
+   "id": "2026-12-19|05:10|💪 Exercise",
+   "at": 1797637200000,
+   "k": "2026-12-19",
+   "title": "Praveen, 💪 Exercise",
+   "body": "• 1 hr yoga & breathing\n• 20 mins cardio (running, skipping, HIIT)\n• 30 mins strength training (push-ups / squats / planks / dumbbells)\n• Running",
+   "ids": [
+    "i-yoga",
+    "i-cardio",
+    "i-strength",
+    "i-05f60b44"
+   ]
+  },
+  {
+   "id": "2026-12-19|07:25|🍳 Breakfast + Newspaper",
+   "at": 1797645300000,
+   "k": "2026-12-19",
+   "title": "Praveen, 🍳 Breakfast + Newspaper",
+   "body": "• 4–5 eggs / paneer\n• 1 roti / oats / daliya / poha + fruits\n• 5 almonds + 2 walnuts + 1 tsp chia seeds\n• 1 glass warm turmeric milk\n• Newspaper",
+   "ids": [
+    "i-eggs",
+    "i-roti",
+    "i-nuts",
+    "i-milk-am",
+    "i-news"
+   ]
+  },
+  {
+   "id": "2026-12-19|07:55|Start work",
+   "at": 1797647100000,
+   "k": "2026-12-19",
+   "title": "Praveen, Start work",
+   "body": "💼 Start Work · 8:00 AM",
+   "ids": [
+    "i-work"
+   ]
+  },
+  {
+   "id": "2026-12-19|09:55|🍊 Snack",
+   "at": 1797654300000,
+   "k": "2026-12-19",
+   "title": "Praveen, 🍊 Snack",
+   "body": "• 1 seasonal fruit\n• Green tea / lemon water",
+   "ids": [
+    "i-fruit",
+    "i-tea"
+   ]
+  },
+  {
+   "id": "2026-12-19|12:55|🍛 Lunch",
+   "at": 1797665100000,
+   "k": "2026-12-19",
+   "title": "Praveen, 🍛 Lunch",
+   "body": "• 2 rotis (multigrain / brown)\n• 1 bowl dal + 1 sabzi (green leafy preferred)\n• Salad (carrot, cucumber, beetroot, tomato, lemon)\n• 1 bowl curd (good skin bacteria, protein)",
+   "ids": [
+    "i-rotis",
+    "i-dal",
+    "i-salad",
+    "i-curd"
+   ]
+  },
+  {
+   "id": "2026-12-19|15:55|🥥 Evening Snack",
+   "at": 1797675900000,
+   "k": "2026-12-19",
+   "title": "Praveen, 🥥 Evening Snack",
+   "body": "• Roasted chana / makhana / sprouts\n• Coconut water (hydrates skin, natural glow)",
+   "ids": [
+    "i-chana",
+    "i-coconut"
+   ]
+  },
+  {
+   "id": "2026-12-19|19:25|🥗 Dinner",
+   "at": 1797688500000,
+   "k": "2026-12-19",
+   "title": "Praveen, 🥗 Dinner",
+   "body": "• Light dinner: 1 bowl soup + salad + boiled sabzi / grilled paneer / chicken / fish (if non-veg)\n• Avoid rice at night",
+   "ids": [
+    "i-dinner",
+    "i-norice"
+   ]
+  },
+  {
+   "id": "2026-12-19|21:25|Warm milk with turmeric (before bed)",
+   "at": 1797695700000,
+   "k": "2026-12-19",
+   "title": "Praveen, Warm milk with turmeric (before bed)",
+   "body": "🌙 Night Routine · 9:30 PM",
+   "ids": [
+    "i-milk-pm"
+   ]
+  },
+  {
+   "id": "2026-12-19|21:55|Reading books",
+   "at": 1797697500000,
+   "k": "2026-12-19",
+   "title": "Praveen, Reading books",
+   "body": "🌙 Night Routine · 10:00 PM",
+   "ids": [
+    "i-reading"
+   ]
+  },
+  {
+   "id": "2026-12-19|22:55|Sleep",
+   "at": 1797701100000,
+   "k": "2026-12-19",
+   "title": "Praveen, Sleep",
+   "body": "🌙 Night Routine · 11:00 PM",
+   "ids": [
+    "i-sleep"
+   ]
+  },
+  {
+   "id": "2026-12-20|03:55|Wake up (apply aloe vera gel on face)",
+   "at": 1797719100000,
+   "k": "2026-12-20",
+   "title": "Praveen, Wake up (apply aloe vera gel on face)",
+   "body": "🌅 Morning Routine · 4:00 AM",
+   "ids": [
+    "i-wake"
+   ]
+  },
+  {
+   "id": "2026-12-20|04:25|Mandir",
+   "at": 1797720900000,
+   "k": "2026-12-20",
+   "title": "Praveen, Mandir",
+   "body": "🌅 Morning Routine · 4:30 AM",
+   "ids": [
+    "i-mandir"
+   ]
+  },
+  {
+   "id": "2026-12-20|04:55|2 glasses warm water with lemon + honey",
+   "at": 1797722700000,
+   "k": "2026-12-20",
+   "title": "Praveen, 2 glasses warm water with lemon + honey",
+   "body": "🌅 Morning Routine · 5:00 AM",
+   "ids": [
+    "i-water-lemon"
+   ]
+  },
+  {
+   "id": "2026-12-20|05:10|💪 Exercise",
+   "at": 1797723600000,
+   "k": "2026-12-20",
+   "title": "Praveen, 💪 Exercise",
+   "body": "• 1 hr yoga & breathing\n• 20 mins cardio (running, skipping, HIIT)\n• 30 mins strength training (push-ups / squats / planks / dumbbells)\n• Running",
+   "ids": [
+    "i-yoga",
+    "i-cardio",
+    "i-strength",
+    "i-05f60b44"
+   ]
+  },
+  {
+   "id": "2026-12-20|07:25|🍳 Breakfast + Newspaper",
+   "at": 1797731700000,
+   "k": "2026-12-20",
+   "title": "Praveen, 🍳 Breakfast + Newspaper",
+   "body": "• 4–5 eggs / paneer\n• 1 roti / oats / daliya / poha + fruits\n• 5 almonds + 2 walnuts + 1 tsp chia seeds\n• 1 glass warm turmeric milk\n• Newspaper",
+   "ids": [
+    "i-eggs",
+    "i-roti",
+    "i-nuts",
+    "i-milk-am",
+    "i-news"
+   ]
+  },
+  {
+   "id": "2026-12-20|07:55|Start work",
+   "at": 1797733500000,
+   "k": "2026-12-20",
+   "title": "Praveen, Start work",
+   "body": "💼 Start Work · 8:00 AM",
+   "ids": [
+    "i-work"
+   ]
+  },
+  {
+   "id": "2026-12-20|09:55|🍊 Snack",
+   "at": 1797740700000,
+   "k": "2026-12-20",
+   "title": "Praveen, 🍊 Snack",
+   "body": "• 1 seasonal fruit\n• Green tea / lemon water",
+   "ids": [
+    "i-fruit",
+    "i-tea"
+   ]
+  },
+  {
+   "id": "2026-12-20|12:55|🍛 Lunch",
+   "at": 1797751500000,
+   "k": "2026-12-20",
+   "title": "Praveen, 🍛 Lunch",
+   "body": "• 2 rotis (multigrain / brown)\n• 1 bowl dal + 1 sabzi (green leafy preferred)\n• Salad (carrot, cucumber, beetroot, tomato, lemon)\n• 1 bowl curd (good skin bacteria, protein)",
+   "ids": [
+    "i-rotis",
+    "i-dal",
+    "i-salad",
+    "i-curd"
+   ]
+  },
+  {
+   "id": "2026-12-20|15:55|🥥 Evening Snack",
+   "at": 1797762300000,
+   "k": "2026-12-20",
+   "title": "Praveen, 🥥 Evening Snack",
+   "body": "• Roasted chana / makhana / sprouts\n• Coconut water (hydrates skin, natural glow)",
+   "ids": [
+    "i-chana",
+    "i-coconut"
+   ]
+  },
+  {
+   "id": "2026-12-20|19:25|🥗 Dinner",
+   "at": 1797774900000,
+   "k": "2026-12-20",
+   "title": "Praveen, 🥗 Dinner",
+   "body": "• Light dinner: 1 bowl soup + salad + boiled sabzi / grilled paneer / chicken / fish (if non-veg)\n• Avoid rice at night",
+   "ids": [
+    "i-dinner",
+    "i-norice"
+   ]
+  },
+  {
+   "id": "2026-12-20|21:25|Warm milk with turmeric (before bed)",
+   "at": 1797782100000,
+   "k": "2026-12-20",
+   "title": "Praveen, Warm milk with turmeric (before bed)",
+   "body": "🌙 Night Routine · 9:30 PM",
+   "ids": [
+    "i-milk-pm"
+   ]
+  },
+  {
+   "id": "2026-12-20|21:55|Reading books",
+   "at": 1797783900000,
+   "k": "2026-12-20",
+   "title": "Praveen, Reading books",
+   "body": "🌙 Night Routine · 10:00 PM",
+   "ids": [
+    "i-reading"
+   ]
+  },
+  {
+   "id": "2026-12-20|22:55|Sleep",
+   "at": 1797787500000,
+   "k": "2026-12-20",
+   "title": "Praveen, Sleep",
+   "body": "🌙 Night Routine · 11:00 PM",
+   "ids": [
+    "i-sleep"
+   ]
+  },
+  {
+   "id": "2026-12-21|03:55|Wake up (apply aloe vera gel on face)",
+   "at": 1797805500000,
+   "k": "2026-12-21",
+   "title": "Praveen, Wake up (apply aloe vera gel on face)",
+   "body": "🌅 Morning Routine · 4:00 AM",
+   "ids": [
+    "i-wake"
+   ]
+  },
+  {
+   "id": "2026-12-21|04:25|Mandir",
+   "at": 1797807300000,
+   "k": "2026-12-21",
+   "title": "Praveen, Mandir",
+   "body": "🌅 Morning Routine · 4:30 AM",
+   "ids": [
+    "i-mandir"
+   ]
+  },
+  {
+   "id": "2026-12-21|04:55|2 glasses warm water with lemon + honey",
+   "at": 1797809100000,
+   "k": "2026-12-21",
+   "title": "Praveen, 2 glasses warm water with lemon + honey",
+   "body": "🌅 Morning Routine · 5:00 AM",
+   "ids": [
+    "i-water-lemon"
+   ]
+  },
+  {
+   "id": "2026-12-21|05:10|💪 Exercise",
+   "at": 1797810000000,
+   "k": "2026-12-21",
+   "title": "Praveen, 💪 Exercise",
+   "body": "• 1 hr yoga & breathing\n• 20 mins cardio (running, skipping, HIIT)\n• 30 mins strength training (push-ups / squats / planks / dumbbells)\n• Running",
+   "ids": [
+    "i-yoga",
+    "i-cardio",
+    "i-strength",
+    "i-05f60b44"
+   ]
+  },
+  {
+   "id": "2026-12-21|07:25|🍳 Breakfast + Newspaper",
+   "at": 1797818100000,
+   "k": "2026-12-21",
+   "title": "Praveen, 🍳 Breakfast + Newspaper",
+   "body": "• 4–5 eggs / paneer\n• 1 roti / oats / daliya / poha + fruits\n• 5 almonds + 2 walnuts + 1 tsp chia seeds\n• 1 glass warm turmeric milk\n• Newspaper",
+   "ids": [
+    "i-eggs",
+    "i-roti",
+    "i-nuts",
+    "i-milk-am",
+    "i-news"
+   ]
+  },
+  {
+   "id": "2026-12-21|07:55|Start work",
+   "at": 1797819900000,
+   "k": "2026-12-21",
+   "title": "Praveen, Start work",
+   "body": "💼 Start Work · 8:00 AM",
+   "ids": [
+    "i-work"
+   ]
+  },
+  {
+   "id": "2026-12-21|09:55|🍊 Snack",
+   "at": 1797827100000,
+   "k": "2026-12-21",
+   "title": "Praveen, 🍊 Snack",
+   "body": "• 1 seasonal fruit\n• Green tea / lemon water",
+   "ids": [
+    "i-fruit",
+    "i-tea"
+   ]
+  },
+  {
+   "id": "2026-12-21|12:55|🍛 Lunch",
+   "at": 1797837900000,
+   "k": "2026-12-21",
+   "title": "Praveen, 🍛 Lunch",
+   "body": "• 2 rotis (multigrain / brown)\n• 1 bowl dal + 1 sabzi (green leafy preferred)\n• Salad (carrot, cucumber, beetroot, tomato, lemon)\n• 1 bowl curd (good skin bacteria, protein)",
+   "ids": [
+    "i-rotis",
+    "i-dal",
+    "i-salad",
+    "i-curd"
+   ]
+  },
+  {
+   "id": "2026-12-21|15:55|🥥 Evening Snack",
+   "at": 1797848700000,
+   "k": "2026-12-21",
+   "title": "Praveen, 🥥 Evening Snack",
+   "body": "• Roasted chana / makhana / sprouts\n• Coconut water (hydrates skin, natural glow)",
+   "ids": [
+    "i-chana",
+    "i-coconut"
+   ]
+  },
+  {
+   "id": "2026-12-21|19:25|🥗 Dinner",
+   "at": 1797861300000,
+   "k": "2026-12-21",
+   "title": "Praveen, 🥗 Dinner",
+   "body": "• Light dinner: 1 bowl soup + salad + boiled sabzi / grilled paneer / chicken / fish (if non-veg)\n• Avoid rice at night",
+   "ids": [
+    "i-dinner",
+    "i-norice"
+   ]
+  },
+  {
+   "id": "2026-12-21|21:25|Warm milk with turmeric (before bed)",
+   "at": 1797868500000,
+   "k": "2026-12-21",
+   "title": "Praveen, Warm milk with turmeric (before bed)",
+   "body": "🌙 Night Routine · 9:30 PM",
+   "ids": [
+    "i-milk-pm"
+   ]
+  },
+  {
+   "id": "2026-12-21|21:55|Reading books",
+   "at": 1797870300000,
+   "k": "2026-12-21",
+   "title": "Praveen, Reading books",
+   "body": "🌙 Night Routine · 10:00 PM",
+   "ids": [
+    "i-reading"
+   ]
+  },
+  {
+   "id": "2026-12-21|22:55|Sleep",
+   "at": 1797873900000,
+   "k": "2026-12-21",
+   "title": "Praveen, Sleep",
+   "body": "🌙 Night Routine · 11:00 PM",
+   "ids": [
+    "i-sleep"
+   ]
+  },
+  {
+   "id": "2026-12-22|03:55|Wake up (apply aloe vera gel on face)",
+   "at": 1797891900000,
+   "k": "2026-12-22",
+   "title": "Praveen, Wake up (apply aloe vera gel on face)",
+   "body": "🌅 Morning Routine · 4:00 AM",
+   "ids": [
+    "i-wake"
+   ]
+  },
+  {
+   "id": "2026-12-22|04:25|Mandir",
+   "at": 1797893700000,
+   "k": "2026-12-22",
+   "title": "Praveen, Mandir",
+   "body": "🌅 Morning Routine · 4:30 AM",
+   "ids": [
+    "i-mandir"
+   ]
+  },
+  {
+   "id": "2026-12-22|04:55|2 glasses warm water with lemon + honey",
+   "at": 1797895500000,
+   "k": "2026-12-22",
+   "title": "Praveen, 2 glasses warm water with lemon + honey",
+   "body": "🌅 Morning Routine · 5:00 AM",
+   "ids": [
+    "i-water-lemon"
+   ]
+  },
+  {
+   "id": "2026-12-22|05:10|💪 Exercise",
+   "at": 1797896400000,
+   "k": "2026-12-22",
+   "title": "Praveen, 💪 Exercise",
+   "body": "• 1 hr yoga & breathing\n• 20 mins cardio (running, skipping, HIIT)\n• 30 mins strength training (push-ups / squats / planks / dumbbells)\n• Running",
+   "ids": [
+    "i-yoga",
+    "i-cardio",
+    "i-strength",
+    "i-05f60b44"
+   ]
+  },
+  {
+   "id": "2026-12-22|07:25|🍳 Breakfast + Newspaper",
+   "at": 1797904500000,
+   "k": "2026-12-22",
+   "title": "Praveen, 🍳 Breakfast + Newspaper",
+   "body": "• 4–5 eggs / paneer\n• 1 roti / oats / daliya / poha + fruits\n• 5 almonds + 2 walnuts + 1 tsp chia seeds\n• 1 glass warm turmeric milk\n• Newspaper",
+   "ids": [
+    "i-eggs",
+    "i-roti",
+    "i-nuts",
+    "i-milk-am",
+    "i-news"
+   ]
+  },
+  {
+   "id": "2026-12-22|07:55|Start work",
+   "at": 1797906300000,
+   "k": "2026-12-22",
+   "title": "Praveen, Start work",
+   "body": "💼 Start Work · 8:00 AM",
+   "ids": [
+    "i-work"
+   ]
+  },
+  {
+   "id": "2026-12-22|09:55|🍊 Snack",
+   "at": 1797913500000,
+   "k": "2026-12-22",
+   "title": "Praveen, 🍊 Snack",
+   "body": "• 1 seasonal fruit\n• Green tea / lemon water",
+   "ids": [
+    "i-fruit",
+    "i-tea"
+   ]
+  },
+  {
+   "id": "2026-12-22|12:55|🍛 Lunch",
+   "at": 1797924300000,
+   "k": "2026-12-22",
+   "title": "Praveen, 🍛 Lunch",
+   "body": "• 2 rotis (multigrain / brown)\n• 1 bowl dal + 1 sabzi (green leafy preferred)\n• Salad (carrot, cucumber, beetroot, tomato, lemon)\n• 1 bowl curd (good skin bacteria, protein)",
+   "ids": [
+    "i-rotis",
+    "i-dal",
+    "i-salad",
+    "i-curd"
+   ]
+  },
+  {
+   "id": "2026-12-22|15:55|🥥 Evening Snack",
+   "at": 1797935100000,
+   "k": "2026-12-22",
+   "title": "Praveen, 🥥 Evening Snack",
+   "body": "• Roasted chana / makhana / sprouts\n• Coconut water (hydrates skin, natural glow)",
+   "ids": [
+    "i-chana",
+    "i-coconut"
+   ]
+  },
+  {
+   "id": "2026-12-22|19:25|🥗 Dinner",
+   "at": 1797947700000,
+   "k": "2026-12-22",
+   "title": "Praveen, 🥗 Dinner",
+   "body": "• Light dinner: 1 bowl soup + salad + boiled sabzi / grilled paneer / chicken / fish (if non-veg)\n• Avoid rice at night",
+   "ids": [
+    "i-dinner",
+    "i-norice"
+   ]
+  },
+  {
+   "id": "2026-12-22|21:25|Warm milk with turmeric (before bed)",
+   "at": 1797954900000,
+   "k": "2026-12-22",
+   "title": "Praveen, Warm milk with turmeric (before bed)",
+   "body": "🌙 Night Routine · 9:30 PM",
+   "ids": [
+    "i-milk-pm"
+   ]
+  },
+  {
+   "id": "2026-12-22|21:55|Reading books",
+   "at": 1797956700000,
+   "k": "2026-12-22",
+   "title": "Praveen, Reading books",
+   "body": "🌙 Night Routine · 10:00 PM",
+   "ids": [
+    "i-reading"
+   ]
+  },
+  {
+   "id": "2026-12-22|22:55|Sleep",
+   "at": 1797960300000,
+   "k": "2026-12-22",
+   "title": "Praveen, Sleep",
+   "body": "🌙 Night Routine · 11:00 PM",
+   "ids": [
+    "i-sleep"
+   ]
+  },
+  {
+   "id": "2026-12-23|03:55|Wake up (apply aloe vera gel on face)",
+   "at": 1797978300000,
+   "k": "2026-12-23",
+   "title": "Praveen, Wake up (apply aloe vera gel on face)",
+   "body": "🌅 Morning Routine · 4:00 AM",
+   "ids": [
+    "i-wake"
+   ]
+  },
+  {
+   "id": "2026-12-23|04:25|Mandir",
+   "at": 1797980100000,
+   "k": "2026-12-23",
+   "title": "Praveen, Mandir",
+   "body": "🌅 Morning Routine · 4:30 AM",
+   "ids": [
+    "i-mandir"
+   ]
+  },
+  {
+   "id": "2026-12-23|04:55|2 glasses warm water with lemon + honey",
+   "at": 1797981900000,
+   "k": "2026-12-23",
+   "title": "Praveen, 2 glasses warm water with lemon + honey",
+   "body": "🌅 Morning Routine · 5:00 AM",
+   "ids": [
+    "i-water-lemon"
+   ]
+  },
+  {
+   "id": "2026-12-23|05:10|💪 Exercise",
+   "at": 1797982800000,
+   "k": "2026-12-23",
+   "title": "Praveen, 💪 Exercise",
+   "body": "• 1 hr yoga & breathing\n• 20 mins cardio (running, skipping, HIIT)\n• 30 mins strength training (push-ups / squats / planks / dumbbells)\n• Running",
+   "ids": [
+    "i-yoga",
+    "i-cardio",
+    "i-strength",
+    "i-05f60b44"
+   ]
+  },
+  {
+   "id": "2026-12-23|07:25|🍳 Breakfast + Newspaper",
+   "at": 1797990900000,
+   "k": "2026-12-23",
+   "title": "Praveen, 🍳 Breakfast + Newspaper",
+   "body": "• 4–5 eggs / paneer\n• 1 roti / oats / daliya / poha + fruits\n• 5 almonds + 2 walnuts + 1 tsp chia seeds\n• 1 glass warm turmeric milk\n• Newspaper",
+   "ids": [
+    "i-eggs",
+    "i-roti",
+    "i-nuts",
+    "i-milk-am",
+    "i-news"
+   ]
+  },
+  {
+   "id": "2026-12-23|07:55|Start work",
+   "at": 1797992700000,
+   "k": "2026-12-23",
+   "title": "Praveen, Start work",
+   "body": "💼 Start Work · 8:00 AM",
+   "ids": [
+    "i-work"
+   ]
+  },
+  {
+   "id": "2026-12-23|09:55|🍊 Snack",
+   "at": 1797999900000,
+   "k": "2026-12-23",
+   "title": "Praveen, 🍊 Snack",
+   "body": "• 1 seasonal fruit\n• Green tea / lemon water",
+   "ids": [
+    "i-fruit",
+    "i-tea"
+   ]
+  },
+  {
+   "id": "2026-12-23|12:55|🍛 Lunch",
+   "at": 1798010700000,
+   "k": "2026-12-23",
+   "title": "Praveen, 🍛 Lunch",
+   "body": "• 2 rotis (multigrain / brown)\n• 1 bowl dal + 1 sabzi (green leafy preferred)\n• Salad (carrot, cucumber, beetroot, tomato, lemon)\n• 1 bowl curd (good skin bacteria, protein)",
+   "ids": [
+    "i-rotis",
+    "i-dal",
+    "i-salad",
+    "i-curd"
+   ]
+  },
+  {
+   "id": "2026-12-23|15:55|🥥 Evening Snack",
+   "at": 1798021500000,
+   "k": "2026-12-23",
+   "title": "Praveen, 🥥 Evening Snack",
+   "body": "• Roasted chana / makhana / sprouts\n• Coconut water (hydrates skin, natural glow)",
+   "ids": [
+    "i-chana",
+    "i-coconut"
+   ]
+  },
+  {
+   "id": "2026-12-23|19:25|🥗 Dinner",
+   "at": 1798034100000,
+   "k": "2026-12-23",
+   "title": "Praveen, 🥗 Dinner",
+   "body": "• Light dinner: 1 bowl soup + salad + boiled sabzi / grilled paneer / chicken / fish (if non-veg)\n• Avoid rice at night",
+   "ids": [
+    "i-dinner",
+    "i-norice"
+   ]
+  },
+  {
+   "id": "2026-12-23|21:25|Warm milk with turmeric (before bed)",
+   "at": 1798041300000,
+   "k": "2026-12-23",
+   "title": "Praveen, Warm milk with turmeric (before bed)",
+   "body": "🌙 Night Routine · 9:30 PM",
+   "ids": [
+    "i-milk-pm"
+   ]
+  },
+  {
+   "id": "2026-12-23|21:55|Reading books",
+   "at": 1798043100000,
+   "k": "2026-12-23",
+   "title": "Praveen, Reading books",
+   "body": "🌙 Night Routine · 10:00 PM",
+   "ids": [
+    "i-reading"
+   ]
+  },
+  {
+   "id": "2026-12-23|22:55|Sleep",
+   "at": 1798046700000,
+   "k": "2026-12-23",
+   "title": "Praveen, Sleep",
+   "body": "🌙 Night Routine · 11:00 PM",
+   "ids": [
+    "i-sleep"
+   ]
+  },
+  {
+   "id": "2026-12-24|03:55|Wake up (apply aloe vera gel on face)",
+   "at": 1798064700000,
+   "k": "2026-12-24",
+   "title": "Praveen, Wake up (apply aloe vera gel on face)",
+   "body": "🌅 Morning Routine · 4:00 AM",
+   "ids": [
+    "i-wake"
+   ]
+  },
+  {
+   "id": "2026-12-24|04:25|Mandir",
+   "at": 1798066500000,
+   "k": "2026-12-24",
+   "title": "Praveen, Mandir",
+   "body": "🌅 Morning Routine · 4:30 AM",
+   "ids": [
+    "i-mandir"
+   ]
+  },
+  {
+   "id": "2026-12-24|04:55|2 glasses warm water with lemon + honey",
+   "at": 1798068300000,
+   "k": "2026-12-24",
+   "title": "Praveen, 2 glasses warm water with lemon + honey",
+   "body": "🌅 Morning Routine · 5:00 AM",
+   "ids": [
+    "i-water-lemon"
+   ]
+  },
+  {
+   "id": "2026-12-24|05:10|💪 Exercise",
+   "at": 1798069200000,
+   "k": "2026-12-24",
+   "title": "Praveen, 💪 Exercise",
+   "body": "• 1 hr yoga & breathing\n• 20 mins cardio (running, skipping, HIIT)\n• 30 mins strength training (push-ups / squats / planks / dumbbells)\n• Running",
+   "ids": [
+    "i-yoga",
+    "i-cardio",
+    "i-strength",
+    "i-05f60b44"
+   ]
+  },
+  {
+   "id": "2026-12-24|07:25|🍳 Breakfast + Newspaper",
+   "at": 1798077300000,
+   "k": "2026-12-24",
+   "title": "Praveen, 🍳 Breakfast + Newspaper",
+   "body": "• 4–5 eggs / paneer\n• 1 roti / oats / daliya / poha + fruits\n• 5 almonds + 2 walnuts + 1 tsp chia seeds\n• 1 glass warm turmeric milk\n• Newspaper",
+   "ids": [
+    "i-eggs",
+    "i-roti",
+    "i-nuts",
+    "i-milk-am",
+    "i-news"
+   ]
+  },
+  {
+   "id": "2026-12-24|07:55|Start work",
+   "at": 1798079100000,
+   "k": "2026-12-24",
+   "title": "Praveen, Start work",
+   "body": "💼 Start Work · 8:00 AM",
+   "ids": [
+    "i-work"
+   ]
+  },
+  {
+   "id": "2026-12-24|09:55|🍊 Snack",
+   "at": 1798086300000,
+   "k": "2026-12-24",
+   "title": "Praveen, 🍊 Snack",
+   "body": "• 1 seasonal fruit\n• Green tea / lemon water",
+   "ids": [
+    "i-fruit",
+    "i-tea"
+   ]
+  },
+  {
+   "id": "2026-12-24|12:55|🍛 Lunch",
+   "at": 1798097100000,
+   "k": "2026-12-24",
+   "title": "Praveen, 🍛 Lunch",
+   "body": "• 2 rotis (multigrain / brown)\n• 1 bowl dal + 1 sabzi (green leafy preferred)\n• Salad (carrot, cucumber, beetroot, tomato, lemon)\n• 1 bowl curd (good skin bacteria, protein)",
+   "ids": [
+    "i-rotis",
+    "i-dal",
+    "i-salad",
+    "i-curd"
+   ]
+  },
+  {
+   "id": "2026-12-24|15:55|🥥 Evening Snack",
+   "at": 1798107900000,
+   "k": "2026-12-24",
+   "title": "Praveen, 🥥 Evening Snack",
+   "body": "• Roasted chana / makhana / sprouts\n• Coconut water (hydrates skin, natural glow)",
+   "ids": [
+    "i-chana",
+    "i-coconut"
+   ]
+  },
+  {
+   "id": "2026-12-24|19:25|🥗 Dinner",
+   "at": 1798120500000,
+   "k": "2026-12-24",
+   "title": "Praveen, 🥗 Dinner",
+   "body": "• Light dinner: 1 bowl soup + salad + boiled sabzi / grilled paneer / chicken / fish (if non-veg)\n• Avoid rice at night",
+   "ids": [
+    "i-dinner",
+    "i-norice"
+   ]
+  },
+  {
+   "id": "2026-12-24|21:25|Warm milk with turmeric (before bed)",
+   "at": 1798127700000,
+   "k": "2026-12-24",
+   "title": "Praveen, Warm milk with turmeric (before bed)",
+   "body": "🌙 Night Routine · 9:30 PM",
+   "ids": [
+    "i-milk-pm"
+   ]
+  },
+  {
+   "id": "2026-12-24|21:55|Reading books",
+   "at": 1798129500000,
+   "k": "2026-12-24",
+   "title": "Praveen, Reading books",
+   "body": "🌙 Night Routine · 10:00 PM",
+   "ids": [
+    "i-reading"
+   ]
+  },
+  {
+   "id": "2026-12-24|22:55|Sleep",
+   "at": 1798133100000,
+   "k": "2026-12-24",
+   "title": "Praveen, Sleep",
+   "body": "🌙 Night Routine · 11:00 PM",
+   "ids": [
+    "i-sleep"
+   ]
+  },
+  {
+   "id": "2026-12-25|03:55|Wake up (apply aloe vera gel on face)",
+   "at": 1798151100000,
+   "k": "2026-12-25",
+   "title": "Praveen, Wake up (apply aloe vera gel on face)",
+   "body": "🌅 Morning Routine · 4:00 AM",
+   "ids": [
+    "i-wake"
+   ]
+  },
+  {
+   "id": "2026-12-25|04:25|Mandir",
+   "at": 1798152900000,
+   "k": "2026-12-25",
+   "title": "Praveen, Mandir",
+   "body": "🌅 Morning Routine · 4:30 AM",
+   "ids": [
+    "i-mandir"
+   ]
+  },
+  {
+   "id": "2026-12-25|04:55|2 glasses warm water with lemon + honey",
+   "at": 1798154700000,
+   "k": "2026-12-25",
+   "title": "Praveen, 2 glasses warm water with lemon + honey",
+   "body": "🌅 Morning Routine · 5:00 AM",
+   "ids": [
+    "i-water-lemon"
+   ]
+  },
+  {
+   "id": "2026-12-25|05:10|💪 Exercise",
+   "at": 1798155600000,
+   "k": "2026-12-25",
+   "title": "Praveen, 💪 Exercise",
+   "body": "• 1 hr yoga & breathing\n• 20 mins cardio (running, skipping, HIIT)\n• 30 mins strength training (push-ups / squats / planks / dumbbells)\n• Running",
+   "ids": [
+    "i-yoga",
+    "i-cardio",
+    "i-strength",
+    "i-05f60b44"
+   ]
+  },
+  {
+   "id": "2026-12-25|07:25|🍳 Breakfast + Newspaper",
+   "at": 1798163700000,
+   "k": "2026-12-25",
+   "title": "Praveen, 🍳 Breakfast + Newspaper",
+   "body": "• 4–5 eggs / paneer\n• 1 roti / oats / daliya / poha + fruits\n• 5 almonds + 2 walnuts + 1 tsp chia seeds\n• 1 glass warm turmeric milk\n• Newspaper",
+   "ids": [
+    "i-eggs",
+    "i-roti",
+    "i-nuts",
+    "i-milk-am",
+    "i-news"
+   ]
+  },
+  {
+   "id": "2026-12-25|07:55|Start work",
+   "at": 1798165500000,
+   "k": "2026-12-25",
+   "title": "Praveen, Start work",
+   "body": "💼 Start Work · 8:00 AM",
+   "ids": [
+    "i-work"
+   ]
+  },
+  {
+   "id": "2026-12-25|09:55|🍊 Snack",
+   "at": 1798172700000,
+   "k": "2026-12-25",
+   "title": "Praveen, 🍊 Snack",
+   "body": "• 1 seasonal fruit\n• Green tea / lemon water",
+   "ids": [
+    "i-fruit",
+    "i-tea"
+   ]
+  },
+  {
+   "id": "2026-12-25|12:55|🍛 Lunch",
+   "at": 1798183500000,
+   "k": "2026-12-25",
+   "title": "Praveen, 🍛 Lunch",
+   "body": "• 2 rotis (multigrain / brown)\n• 1 bowl dal + 1 sabzi (green leafy preferred)\n• Salad (carrot, cucumber, beetroot, tomato, lemon)\n• 1 bowl curd (good skin bacteria, protein)",
+   "ids": [
+    "i-rotis",
+    "i-dal",
+    "i-salad",
+    "i-curd"
+   ]
+  },
+  {
+   "id": "2026-12-25|15:55|🥥 Evening Snack",
+   "at": 1798194300000,
+   "k": "2026-12-25",
+   "title": "Praveen, 🥥 Evening Snack",
+   "body": "• Roasted chana / makhana / sprouts\n• Coconut water (hydrates skin, natural glow)",
+   "ids": [
+    "i-chana",
+    "i-coconut"
+   ]
+  },
+  {
+   "id": "2026-12-25|19:25|🥗 Dinner",
+   "at": 1798206900000,
+   "k": "2026-12-25",
+   "title": "Praveen, 🥗 Dinner",
+   "body": "• Light dinner: 1 bowl soup + salad + boiled sabzi / grilled paneer / chicken / fish (if non-veg)\n• Avoid rice at night",
+   "ids": [
+    "i-dinner",
+    "i-norice"
+   ]
+  },
+  {
+   "id": "2026-12-25|21:25|Warm milk with turmeric (before bed)",
+   "at": 1798214100000,
+   "k": "2026-12-25",
+   "title": "Praveen, Warm milk with turmeric (before bed)",
+   "body": "🌙 Night Routine · 9:30 PM",
+   "ids": [
+    "i-milk-pm"
+   ]
+  },
+  {
+   "id": "2026-12-25|21:55|Reading books",
+   "at": 1798215900000,
+   "k": "2026-12-25",
+   "title": "Praveen, Reading books",
+   "body": "🌙 Night Routine · 10:00 PM",
+   "ids": [
+    "i-reading"
+   ]
+  },
+  {
+   "id": "2026-12-25|22:55|Sleep",
+   "at": 1798219500000,
+   "k": "2026-12-25",
+   "title": "Praveen, Sleep",
+   "body": "🌙 Night Routine · 11:00 PM",
+   "ids": [
+    "i-sleep"
+   ]
+  }
+ ]
+}
